@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>أسئلة الدورات محلولة</title>
+<meta name="description" content="48 سؤالاً و4 برامج من ملف الأسئلة المجمّع، محلولة ومشروحة، مع تحويل الأسئلة إلى أوامر تكتبها على الجهاز.">
+<meta property="og:title" content="أسئلة الدورات محلولة">
+<meta property="og:description" content="48 سؤالاً و4 برامج من ملف الأسئلة المجمّع، محلولة ومشروحة، مع تحويل الأسئلة إلى أوامر تكتبها على الجهاز.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'6'%20fill%3D'%230B6B60'%2F%3E%3Cpath%20d%3D'M8%2010l6%206-6%206M16%2022h8'%20fill%3D'none'%20stroke%3D'%23fff'%20stroke-width%3D'3'%2F%3E%3C%2Fsvg%3E">
+<script>(function(){try{var q=new URLSearchParams(location.search).get('theme');var p=q||localStorage.getItem('study:theme')||'auto';var d=p==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;document.documentElement.dataset.theme=d;document.documentElement.dataset.pref=p;}catch(e){document.documentElement.dataset.theme='light';}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ================= TOKENS ================= */
+:root{
+  --bg:#EEF2F0; --surface:#FAFCFB; --surface-2:#E3E9E6; --line:#CBD4D0; --ctl:#7C8984;
+  --text:#14201B; --muted:#4F5E58;
+  --accent:#0B6B60; --accent-soft:#D6EEE9; --on-accent:#FFFFFF;
+  --tok:#1F4FB5; --tok-soft:#E1E9FB; --dat:#B3261E; --dat-soft:#FBE4E1; --hs:#6A3BB0; --hs-soft:#ECE3FA;
+  --ok:#1B6E45; --ok-soft:#DCF0E4; --bad:#B3261E; --bad-soft:#FBE4E1; --memo:#5E4700; --memo-soft:#FAEFC4;
+  --shadow:0 12px 36px rgb(10 24 18/.18); --grid:rgb(20 32 27/.05);
+  --r-ctl:6px; --r-card:10px; --ease:cubic-bezier(.2,.7,.2,1);
+  --f-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif; --f-head:"Readex Pro","IBM Plex Sans Arabic","Segoe UI",sans-serif; --f-mono:"IBM Plex Mono",Consolas,monospace;
+}
+[data-theme=dark]{
+  --bg:#111514; --surface:#181D1B; --surface-2:#212826; --line:#303936; --ctl:#6C7A75;
+  --text:#E3E9E6; --muted:#9BA9A3;
+  --accent:#5CC7B6; --accent-soft:#143029; --on-accent:#06201B;
+  --tok:#93B2FF; --tok-soft:#1B2643; --dat:#FF8F86; --dat-soft:#3B1D1A; --hs:#C6A6FF; --hs-soft:#2A2042;
+  --ok:#6FD6A0; --ok-soft:#14301F; --bad:#FF8F86; --bad-soft:#3B1D1A; --memo:#E8C95E; --memo-soft:#33290E;
+  --shadow:0 12px 36px rgb(0 0 0/.55); --grid:rgb(255 255 255/.035);
+}
+/* ================= BASE ================= */
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.9 var(--f-body);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;}
+h1,h2,h3{font-family:var(--f-head);line-height:1.4;margin:0}
+h2{font-size:28px;font-weight:600}
+h3{font-size:19px;font-weight:600;margin:32px 0 10px}
+p{margin:8px 0}
+a{color:var(--accent)}
+.en{direction:ltr;unicode-bidi:isolate}
+.mono,code{font-family:var(--f-mono);direction:ltr;unicode-bidi:isolate;font-size:.9em}
+td.mono,code,.prose .mono{white-space:nowrap}
+td.en:not(.c),td.mono:not(.c){text-align:right}
+@media(max-width:500px){.tw td,.tw th{padding-inline:8px} td code,td.mono:not(.c){white-space:normal}}
+.muted{color:var(--muted)} .small{font-size:14px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+::selection{background:var(--accent-soft)}
+
+/* ================= SHELL ================= */
+.shell{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--surface-2);border-inline-start:1px solid var(--line);padding:22px 16px 40px}
+.side .brand{font-family:var(--f-head);font-size:19px;font-weight:600;line-height:1.45}
+.side .course{font-size:13.5px;color:var(--muted);margin-bottom:16px}
+.meter{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface)}
+.meter svg{flex:none}
+.meter b{font-family:var(--f-mono);font-size:15px}
+.meter .muted{font-size:13px;line-height:1.5}
+.navgrp{font-size:13px;color:var(--muted);margin:16px 8px 4px;font-weight:600}
+.navlink{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;padding:5px 8px;border-radius:var(--r-ctl);font-size:15px;line-height:1.6}
+.navlink:hover{background:color-mix(in srgb,var(--text) 7%,transparent)}
+.navlink.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.navlink .st{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ctl);flex:none;position:relative}
+.navlink.visited .st{border-color:var(--accent)}
+.navlink.done .st{background:var(--accent);border-color:var(--accent)}
+.navlink.weak .st::after{content:"";position:absolute;inset-inline-end:-6px;top:-4px;width:6px;height:6px;border-radius:50%;background:var(--dat)}
+.navlink .n{font-family:var(--f-mono);font-size:12px;color:var(--muted);width:18px}
+
+.main{min-width:0}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px;padding:8px 28px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .cur{font-family:var(--f-head);font-weight:500;font-size:15.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .prog{position:absolute;inset-inline:0;bottom:-1px;height:2px}
+.bar .prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s var(--ease)}
+.menu-btn{display:none!important}
+.content{max-width:1000px;margin:0 auto;padding:12px 40px 120px}
+.scrim{display:none}
+
+@media (max-width:960px){
+  .shell{grid-template-columns:1fr}
+  .side{position:fixed;inset-block:0;inset-inline-start:0;width:min(86vw,320px);z-index:40;transform:translateX(105%);transition:transform .24s var(--ease);box-shadow:var(--shadow)}
+  body.navopen .side{transform:none}
+  body.navopen .scrim{display:block;position:fixed;inset:0;background:rgb(0 0 0/.35);z-index:30}
+  .menu-btn{display:inline-flex!important}
+  .bar{padding:6px 12px}
+  .bar .lbl{display:none}
+  .content{padding:8px 16px 100px}
+  h2{font-size:23px}
+}
+
+/* ================= CONTROLS ================= */
+.btn{font:500 14.5px/1 var(--f-body);display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:var(--r-ctl);border:1px solid var(--ctl);background:var(--surface);color:var(--text);cursor:pointer;transition:background .12s,transform .12s;white-space:nowrap;text-decoration:none}
+.btn:hover{background:color-mix(in srgb,var(--text) 8%,var(--surface))}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.pri:hover{background:color-mix(in srgb,var(--text) 12%,var(--accent))}
+.btn.quiet{border-color:transparent;background:transparent}
+.btn.quiet:hover{background:color-mix(in srgb,var(--text) 8%,transparent)}
+.btn[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.btn:disabled{color:var(--muted);background:var(--surface-2);border-color:var(--line);cursor:not-allowed;transform:none}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.icon{padding:0;width:36px;justify-content:center}
+@media (pointer:coarse){.btn{height:44px}.btn.icon{width:44px}}
+kbd{font-family:var(--f-mono);font-size:12px;padding:1px 6px;border:1px solid var(--ctl);border-bottom-width:2px;border-radius:5px;background:var(--surface);color:var(--muted)}
+
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--ctl);border-radius:8px;background:var(--surface)}
+.seg button{font:500 14px/1 var(--f-body);height:30px;padding:0 12px;border:0;border-radius:5px;background:transparent;color:var(--text);cursor:pointer}
+.seg button:hover{background:color-mix(in srgb,var(--text) 7%,transparent)}
+.seg button[aria-checked=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+
+.switch{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:15px;user-select:none}
+.switch input{appearance:none;width:38px;height:22px;border-radius:999px;background:var(--surface-2);border:1px solid var(--ctl);position:relative;cursor:pointer;margin:0;transition:background .12s;flex:none}
+.switch input::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:16px;height:16px;border-radius:50%;background:var(--muted);transition:inset-inline-start .16s var(--ease),background .16s}
+.switch input:checked{background:var(--accent)}
+.switch input:checked::after{inset-inline-start:18px;background:var(--on-accent)}
+.switch input:disabled{opacity:.5}
+
+.chip{display:inline-flex;align-items:center;gap:4px;padding:0 10px;height:24px;border-radius:999px;font-size:13.5px;font-weight:500;background:var(--surface-2);color:var(--text);border:1px solid var(--line);white-space:nowrap}
+.chip.tok{background:var(--tok-soft);color:var(--tok);border-color:transparent}
+.chip.dat{background:var(--dat-soft);color:var(--dat);border-color:transparent}
+.chip.hs{background:var(--hs-soft);color:var(--hs);border-color:transparent}
+.chip.acc{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0}
+.row.end{justify-content:flex-end}
+.spacer{flex:1}
+input[type=range]{accent-color:var(--accent);width:220px;max-width:100%}
+
+/* ================= SECTIONS ================= */
+section.sec{padding:52px 0 36px;border-top:1px solid var(--line)}
+section.sec:first-of-type{border-top:0;padding-top:28px}
+.sh{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.sh .no{font-family:var(--f-mono);font-size:15px;color:var(--accent);font-weight:600}
+.lead{color:var(--muted);max-width:68ch;margin:6px 0 18px}
+.prose{max-width:72ch}
+.sf{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:28px;padding-top:16px;border-top:1px dashed var(--line)}
+
+.co{border-inline-start:3px solid var(--line);padding:10px 16px;margin:16px 0;border-radius:var(--r-card);border-start-start-radius:0;border-end-start-radius:0;max-width:80ch}
+.co > .t{font-weight:600;display:block;margin-bottom:2px}
+.co.exam{background:var(--accent-soft);border-color:var(--accent)} .co.exam>.t{color:var(--accent)}
+.co.warn{background:var(--dat-soft);border-color:var(--dat)} .co.warn>.t{color:var(--dat)}
+.co.memo{background:var(--memo-soft);border-color:var(--memo)} .co.memo>.t{color:var(--memo)}
+.co.note>.t{color:var(--muted)}
+
+.lab{border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);padding:16px 18px;margin:18px 0}
+.lab-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.lab-h .ttl{font-family:var(--f-head);font-weight:600;font-size:16px;display:flex;align-items:center;gap:8px}
+.lab-h .ttl svg{width:18px;height:18px;color:var(--accent)}
+.say{min-height:48px;padding:10px 14px;border-radius:var(--r-ctl);background:var(--surface-2);font-size:15.5px;margin-top:12px}
+
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:14px 0}
+.card{border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);padding:14px 16px}
+.card h4{margin:0 0 6px;font-family:var(--f-head);font-weight:600;font-size:16.5px}
+.card ol,.card ul{margin:0;padding-inline-start:20px}
+.card li{margin:3px 0}
+
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 12px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-weight:600;font-size:14px;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+td.c,th.c{text-align:center}
+
+body.recall [data-answer]:not(.shown){position:relative;cursor:pointer;color:transparent!important;border-radius:5px;
+  background:repeating-linear-gradient(-45deg,var(--surface-2) 0 6px,color-mix(in srgb,var(--surface-2) 65%,var(--line)) 6px 12px)!important}
+body.recall [data-answer]:not(.shown) *{visibility:hidden}
+body.recall [data-answer]:not(.shown)::after{content:"اكشف";position:absolute;inset:0;display:grid;place-items:center;color:var(--text);font-size:13px;font-weight:600;visibility:visible}
+
+/* ================= WIDGETS ================= */
+
+
+.dg{overflow-x:auto}
+.dg svg{display:block;width:100%;min-width:640px;height:auto;direction:ltr;font-family:var(--f-body)}
+.dg .box{fill:var(--surface);stroke:var(--ctl);stroke-width:1.4}
+.dg .hostbox{fill:var(--accent);stroke:var(--accent)}
+.dg .tx{fill:var(--text);font-size:12.5px}
+.dg .tx.hosttx{fill:var(--on-accent);font-weight:600}
+.dg .ln{stroke:var(--ctl);stroke-width:1.6;fill:none;transition:stroke .2s,stroke-width .2s}
+.dg .ln.hot{stroke:var(--accent);stroke-width:3.4}
+.dg .spd{font-size:11px;font-weight:600;font-family:var(--f-mono)}
+.dg .spd.High{fill:var(--tok)} .dg .spd.Full{fill:var(--hs)} .dg .spd.Low{fill:var(--dat)}
+.dg .node{cursor:pointer;outline:none}
+.dg .node:hover .box,.dg .node.hot .box,.dg .node:hover .hub,.dg .node.hot .hub{stroke:var(--accent);stroke-width:2.6}
+.dg .node:focus-visible .box,.dg .node:focus-visible .hub,.dg .node:focus-visible .hostbox{stroke:var(--accent);stroke-width:3.5}
+.dg .hub{fill:var(--accent-soft);stroke:var(--accent)}
+.dg .fnbox{stroke:var(--hs)}
+
+
+
+.ctrls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.predict{margin-top:12px;padding:12px 14px;border:1px dashed var(--accent);border-radius:var(--r-ctl)}
+.predict .row{margin:6px 0}
+
+
+.bits{display:inline-flex;gap:3px;direction:ltr;font:600 15px var(--f-mono);flex-wrap:wrap}
+.bits .b{width:28px;height:32px;display:grid;place-items:center;border-radius:5px;background:var(--surface-2);border:1px solid var(--line);color:var(--text);padding:0}
+button.b{cursor:pointer;font:inherit}
+.bits .b.c{background:var(--dat-soft);color:var(--dat);border-color:transparent}
+.bits .b.p{background:var(--tok-soft);color:var(--tok);border-color:transparent}
+.bits .b.e{background:var(--memo-soft);color:var(--memo);border-color:transparent}
+.bits .sep{width:8px}
+.verdict{display:inline-flex;align-items:center;gap:6px;font-weight:600;padding:3px 12px;border-radius:999px;margin:0}
+.verdict.ok{background:var(--ok-soft);color:var(--ok)} .verdict.no{background:var(--bad-soft);color:var(--bad)}
+
+
+.qq{font-family:var(--f-head);font-weight:500;font-size:18px;margin:4px 0 12px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:640px){.opts{grid-template-columns:1fr}}
+.opt{font:inherit;font-size:15.5px;text-align:start;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:8px;border:1px solid var(--ctl);background:var(--surface);color:var(--text);cursor:pointer;line-height:1.6}
+.opt:hover:not(:disabled){background:color-mix(in srgb,var(--text) 6%,var(--surface))}
+.opt .k{font:600 12px var(--f-mono);border:1px solid var(--ctl);border-radius:4px;padding:0 5px;color:var(--muted);margin-top:3px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.ok::after{content:"✓";margin-inline-start:auto;color:var(--ok);font-weight:700}
+.opt.no::after{content:"✗";margin-inline-start:auto;color:var(--bad);font-weight:700}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 14px;border-radius:var(--r-ctl);display:none}
+.fb.ok{display:block;background:var(--ok-soft)} .fb.no{display:block;background:var(--bad-soft)}
+.fb b.h{display:block}
+.fb.ok b.h{color:var(--ok)} .fb.no b.h{color:var(--bad)}
+.qmeta{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px;margin-bottom:6px;flex-wrap:wrap}
+.timer{font-family:var(--f-mono);font-weight:600;color:var(--text)}
+.mc{margin-top:22px;border:1px dashed var(--ctl);border-radius:var(--r-card);padding:14px 16px}
+.mc .mch{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.mc .mch b{font-family:var(--f-head)}
+.mcq+.mcq{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.mcq .qq{font-size:16.5px}
+.mcr{margin-top:10px}
+
+.why details{border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);margin:8px 0;padding:0 16px}
+.why summary{cursor:pointer;padding:12px 0;font-weight:500;list-style:none;display:flex;gap:10px}
+.why summary::-webkit-details-marker{display:none}
+.why summary::before{content:"؟";font-family:var(--f-head);color:var(--accent);font-weight:700}
+.why details[open] summary{color:var(--accent)}
+.why .ans{padding:0 0 14px}
+
+.deck{max-width:640px;margin-inline:auto}
+.fc{display:block;cursor:pointer;perspective:1000px;border:0;background:none;padding:0;width:100%;font:inherit;color:inherit}
+.fc .in{display:grid;transition:transform .45s var(--ease);transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc.noanim .in{transition:none}
+.fc .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;display:grid;place-items:center;padding:24px;text-align:center;border:1px solid var(--line);min-height:220px}
+.fc .front{background:var(--surface-2);font-family:var(--f-head);font-size:24px;font-weight:600;color:var(--accent)}
+.fc .back{background:var(--text);color:var(--bg);transform:rotateY(180deg);font-size:17px;line-height:1.9}
+.boxes{display:flex;gap:8px;justify-content:center;margin:0 0 12px;flex-wrap:wrap}
+.boxes span{font-size:13.5px;padding:2px 10px;border-radius:999px;background:var(--surface-2)}
+
+.fix{border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);margin:10px 0;overflow:hidden}
+.fix h4{margin:0;padding:10px 16px;font-family:var(--f-head);font-weight:600;font-size:16px;background:var(--dat-soft)}
+.fix .bd{padding:8px 16px 12px}
+.fix .bd p{margin:4px 0}
+.fix .lb2{font-weight:600}
+
+.ov{position:fixed;inset:0;z-index:60;display:none;align-items:flex-start;justify-content:center;padding:10vh 16px;background:rgb(0 0 0/.4)}
+.ov.open{display:flex}
+.panel{width:min(640px,100%);background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.panel input{width:100%;font:inherit;font-size:17px;padding:14px 18px;border:0;border-bottom:1px solid var(--line);background:var(--surface);color:var(--text);outline:none}
+.res{max-height:52vh;overflow:auto;padding:6px}
+.res button{all:unset;box-sizing:border-box;display:block;width:100%;padding:8px 12px;border-radius:var(--r-ctl);cursor:pointer}
+.res button small{display:block;color:var(--muted);font-size:13px}
+.res button.on,.res button:hover{background:var(--accent-soft)}
+.panel .pb{padding:16px 20px}
+.keys{display:grid;grid-template-columns:max-content 1fr;gap:10px 18px;font-size:15px;align-items:center}
+.keys>span:nth-child(odd){display:inline-flex;gap:4px;align-items:center;direction:ltr;justify-content:flex-end}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:70;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw}
+.toast.show{opacity:1;pointer-events:auto}
+.toast .btn{height:30px;background:var(--bg);color:var(--text);border-color:var(--bg)}
+.flash{animation:flash 1.4s var(--ease)}
+@keyframes flash{0%,40%{background:var(--accent-soft)}100%{background:transparent}}
+
+.hero h1{font-size:40px;font-weight:700;margin:6px 0 4px;max-width:20ch}
+@media (max-width:600px){.hero h1{font-size:30px}}
+.map{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.map a{display:block;text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:var(--r-card);padding:12px 14px;background:var(--surface)}
+.map a:hover{border-color:var(--accent)}
+.map a b{display:block;font-family:var(--f-head);font-weight:600}
+.map a span{font-size:14px;color:var(--muted)}
+.howto{counter-reset:h;list-style:none;padding:0;margin:14px 0;display:grid;gap:8px;max-width:72ch}
+.howto li{counter-increment:h;display:flex;gap:12px}
+.howto li::before{content:counter(h);font:600 14px var(--f-mono);color:var(--accent);border:1px solid var(--accent);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;flex:none;margin-top:3px}
+
+body.focus .side{position:fixed;inset-block:0;inset-inline-start:0;width:min(86vw,320px);z-index:40;transform:translateX(105%);transition:transform .24s var(--ease);box-shadow:var(--shadow)}
+body.focus.navopen .side{transform:none}
+body.focus.navopen .scrim{display:block;position:fixed;inset:0;background:rgb(0 0 0/.35);z-index:30}
+body.focus .menu-btn{display:inline-flex!important}
+body.focus .shell{grid-template-columns:1fr}
+body.focus section.sec:not(.cur){display:none}
+body.focus section.sec{border-top:0}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}}
+
+@media print{
+  :root,[data-theme=dark]{--bg:#fff;--surface:#fff;--surface-2:#f1f1f1;--line:#ccc;--text:#000;--muted:#444;--accent:#0B6B60;--accent-soft:#eef7f5;--memo:#5E4700;--memo-soft:#fff6d6;--dat:#B3261E;--dat-soft:#fdeeee;--tok:#1F4FB5;--tok-soft:#eef2fc;--hs:#6A3BB0;--hs-soft:#f3eefc;--grid:transparent}
+  body{background:#fff;font-size:12.5px;line-height:1.6}
+  .side,.bar,.lab,.sf,.mc,.no-print,#quiz,#cards,#map,.toast,.ov{display:none!important}
+  .shell{display:block} .content{max-width:none;padding:0}
+  section.sec{padding:14px 0;display:block!important}
+  .tw,.co,.card,.fix{break-inside:avoid}
+  h2{font-size:18px} h3{font-size:14px;margin:10px 0 4px}
+  body.recall [data-answer]{color:inherit!important;background:none!important}
+  body.recall [data-answer] *{visibility:visible!important}
+  body.recall [data-answer]::after{display:none!important}
+}
+pre.code{direction:ltr;text-align:left;font:500 14px/1.7 var(--f-mono);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-ctl);padding:14px 16px;overflow-x:auto;margin:12px 0 0;white-space:pre}
+pre.code .cm{color:var(--muted)} pre.code .kw{color:var(--tok)} pre.code .st{color:var(--dat)} pre.code .nu{color:var(--hs)}
+pre.code .ln{display:block;padding:1px 8px;border-radius:5px}
+pre.code .ln i{display:inline-block;width:22px;color:var(--muted);font-style:normal}
+pre.code .ln.cur{background:var(--dat-soft);outline:1px solid var(--accent)}
+.nb{text-decoration:overline;text-decoration-thickness:1.5px;text-underline-offset:2px}
+pre.code .ln.skip{opacity:.42}
+pre.code .ln.cur{background:var(--accent-soft);outline:none;box-shadow:inset 3px 0 0 var(--accent);border-radius:0}
+pre.code .cm bdi{font-family:var(--f-body)}
+/* ================= SITE LINKS ================= */
+.side .home{display:inline-flex;align-items:center;gap:6px;min-height:32px;margin-bottom:8px;font-size:14.5px;font-weight:600;text-decoration:none}
+.side .home:hover,.lecnav a:hover{text-decoration:underline}
+.side .home svg{width:16px;height:16px}
+.lecnav{margin:22px 8px 0;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font-size:14.5px;line-height:1.6}
+.lecnav a{text-decoration:none}.lecnav small{display:block;color:var(--muted);font-size:13px}
+@media print{.side .home,.lecnav{display:none}}
+/* ================= OS WIDGETS ================= */
+:root{--pa:#1F4FB5;--pa-soft:#E1E9FB;--ch:#9A4A06;--ch-soft:#FBE9D7}
+[data-theme=dark]{--pa:#93B2FF;--pa-soft:#1B2643;--ch:#FFB878;--ch-soft:#3A2510}
+.cp{color:var(--pa)} .cc{color:var(--ch)}
+pre.code .fn{color:var(--accent);font-weight:600}
+pre.code{white-space:pre-wrap} pre.code .ln{padding-left:36px;text-indent:-28px} pre.code .ln i,pre.code .ln em{text-indent:0}
+table code,p code,li code,td code{background:color-mix(in srgb,var(--text) 7%,transparent);border-radius:4px;padding:1px 6px;white-space:nowrap}
+pre.code .ln i{width:26px}
+
+/* terminal */
+.term{border-radius:var(--r-card);overflow:hidden;background:#1E1E26;color:#E8E6E3;position:relative;font:500 14px/1.65 var(--f-mono)}
+.term .tabs{display:flex;gap:4px;align-items:center;padding:6px 8px;background:#2B2B36}
+.term .tabs span:first-child{display:flex;gap:4px;flex-wrap:wrap}
+.term button{font:500 12.5px/1 var(--f-mono);height:30px;padding:0 10px;border:1px solid #4A4A5A;border-radius:6px;background:transparent;color:#D5D3D0;cursor:pointer}
+.term button:hover{background:#3A3A48} .term button[aria-pressed=true]{background:#1E1E26;border-color:#8A8AA0;color:#fff}
+.term .scr{height:330px;overflow:auto;padding:10px 12px;cursor:text;overscroll-behavior:contain}
+.term .buf{white-space:pre-wrap;overflow-wrap:anywhere}
+.term .inl{display:flex;margin:0} .term .inl label{white-space:pre;flex:none}
+.term .inl input{flex:1;min-width:60px;background:transparent;border:0;outline:0;color:#fff;font:inherit;padding:0;caret-color:#7CE38B}
+.term .pr{color:#7CE38B} .term .in{color:#fff} .term .err{color:#FF9C93} .term .warn{color:#E5B8FF} .term .cmt{color:#A5A3B0;direction:rtl;unicode-bidi:plaintext;display:block;font-family:var(--f-body)}
+.term .dir{color:#8FB4FF} .term .exe{color:#7CE38B}
+.term .keys2{display:flex;gap:6px;flex-wrap:wrap;padding:8px;background:#2B2B36}
+.term .ed{background:#FDFDFB;color:#1B1B1B;display:flex;flex-direction:column;height:330px}
+.term .ed:not([hidden])+.scr{height:170px}
+.term .ed[hidden]{display:none}
+.term .ed-h{display:flex;gap:6px;padding:6px 8px;background:#E7E5E1} .term .ed-h input{flex:1;min-width:80px;border:1px solid #9A9893;border-radius:6px;padding:0 10px;font:500 14px var(--f-mono);background:#fff;color:#111}
+.term .ed-h button{color:#222;border-color:#8d8a85} .term .ed-h button:hover{background:#d5d2cc}
+.term .ed textarea{flex:1;border:0;outline:0;resize:none;padding:10px 12px;font:500 14px/1.6 var(--f-mono);background:#FDFDFB;color:#1B1B1B}
+.term .ed-m{min-height:26px;padding:2px 12px;font:500 13px/1.7 var(--f-body);background:#E7E5E1;direction:rtl}
+@media (pointer:coarse){.term button{height:38px}.term,.term .ed textarea,.term .ed-h input,.fsrc,.num{font-size:16px!important}}
+.tasks{margin-bottom:14px} .tk-h{display:flex;align-items:center;gap:10px}
+.tasks ol{margin:6px 0 0;padding:0;list-style:none;counter-reset:t;display:grid;gap:6px}
+.tasks li{counter-increment:t;position:relative;padding:8px 42px 8px 12px;border:1px solid var(--line);border-radius:8px;color:var(--muted)}
+.tasks li::before{content:counter(t);position:absolute;inset-inline-start:10px;top:10px;width:22px;height:22px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font:600 12px var(--f-mono)}
+.tasks li.now{border-color:var(--accent);background:var(--accent-soft);color:var(--text)} .tasks li.ok{color:var(--text)} .tasks li.ok::before{content:"✓";background:var(--ok);color:var(--surface);border-color:var(--ok)}
+.tasks details{font-size:14.5px} .tasks summary{cursor:pointer;color:var(--accent)} .tasks pre.code{margin:6px 0;background:var(--surface)}
+
+/* fork lab */
+.fl{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:800px){.fl{grid-template-columns:minmax(0,1fr)}}
+.fl>*{min-width:0} pre.fcode{margin:0;padding:10px 8px;font-size:13.5px}
+pre.code .ln em{font:600 12px/1.6 var(--f-body);margin-left:8px;padding:0 8px;border-radius:999px;display:inline-block;vertical-align:middle;direction:rtl}
+pre.code .ln em.cp{background:var(--pa);color:var(--surface)} pre.code .ln em.cc{background:var(--ch);color:var(--surface)}
+pre.code .ln.pa{background:var(--pa-soft)} pre.code .ln.ch{background:var(--ch-soft)} pre.code .ln.pa.ch{background:linear-gradient(90deg,var(--pa-soft),var(--ch-soft))}
+.fsrc{width:100%;font:500 14px/1.7 var(--f-mono);padding:12px;border:1px solid var(--ctl);border-radius:var(--r-ctl);background:var(--surface);color:var(--text);white-space:pre;overflow:auto;resize:vertical}
+.procs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.pc{border:2px solid currentColor;border-radius:8px;padding:8px 12px;background:var(--surface)} .pc>*{color:var(--text)} .pc .muted{color:var(--muted)}
+.pc.cp{background:var(--pa-soft)} .pc.cc{background:var(--ch-soft)} .pc .ph b{color:inherit}.pc.cp .ph b{color:var(--pa)}.pc.cc .ph b{color:var(--ch)}
+.pc.off{border-style:dashed;background:transparent}
+.pc .ph{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap} .pc .ph .mono{font-size:13.5px;font-weight:600}
+.vars{display:flex;flex-wrap:wrap;gap:6px;direction:ltr;margin-top:4px} .vars span{font:600 14px/1 var(--f-mono);background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:5px 8px} .vars i{font-style:normal;color:var(--muted);margin-right:6px}.vars i::after{content:" ="}
+.pc .row{margin:8px 0 2px;gap:6px} .pc .btn{height:32px;padding:0 10px;font-size:13.5px}
+.fout{margin-top:10px;background:#1E1E26;color:#E8E6E3;border-radius:8px;padding:8px 12px} .fout small{color:#A5A3B0} .fout pre{margin:0;font:500 14px/1.6 var(--f-mono);white-space:pre-wrap;min-height:48px} .fout .cp{color:#93B2FF}.fout .cc{color:#FFB878} .fout .muted{color:#A5A3B0}
+.num{width:130px;height:36px;font:600 16px var(--f-mono);padding:0 12px;border:1px solid var(--ctl);border-radius:var(--r-ctl);background:var(--surface);color:var(--text)} .num.wide{width:190px}
+.wb{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px} .wb>div{border:2px solid var(--line);border-radius:8px;padding:8px 12px;text-align:center} .wb small{direction:rtl;display:block;color:var(--muted);margin-bottom:4px} .wb .bits{flex-wrap:nowrap} .wb .b.on{background:var(--accent);color:var(--on-accent)}
+@media (max-width:480px){.wb .b{width:25px}} .wbv{text-align:center;font-size:22px}
+.bl{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--ctl);border-radius:4px;padding:0 1ch} .bl.ok{border-color:var(--ok);background:var(--ok-soft)} .bl.no{border-color:var(--bad);background:var(--bad-soft)}
+.pool{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px} .pool .btn{font-size:13px;white-space:normal;height:auto;min-height:36px;text-align:left;line-height:1.5} .shake{animation:shk .35s;border-color:var(--bad)}
+@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.chunks{margin:12px 0}
+/* permissions */
+.pm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0} .pm>div{border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center;background:var(--bg)}
+.pmh small{display:block;color:var(--muted)} .pmb{display:flex;gap:6px;justify-content:center;margin:8px 0} .pmb button{width:46px;height:52px;border:1px solid var(--ctl);border-radius:8px;background:var(--surface);color:var(--muted);font:600 18px/1.1 var(--f-mono);cursor:pointer} .pmb small{display:block;font-size:11px} .pmb button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.pmn{font:500 15px var(--f-mono)} .pmline{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;font:600 22px var(--f-mono)} .pmline span{background:var(--surface-2);padding:2px 10px;border-radius:6px} .pmline em{font:500 15px var(--f-mono);color:var(--muted)}
+@media (max-width:560px){.pm{gap:6px}.pm>div{padding:8px 4px}.pmb{gap:3px}.pmb button{width:30px}}
+/* file tree */
+.tree{direction:ltr;font:500 14.5px/1.8 var(--f-mono);background:var(--surface-2);border-radius:8px;padding:12px 16px;margin:12px 0;white-space:pre;overflow-x:auto} .tree b{color:var(--accent)} .tree i{font:400 14px var(--f-body);color:var(--muted)}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0} .steps3>div{border:1px solid var(--line);border-radius:var(--r-card);padding:12px 14px;background:var(--surface)} .steps3 b{display:block;font-family:var(--f-head)} .steps3 code{display:block;margin:6px 0;text-align:left}
+@media print{.term-lab{display:none!important}}
+
+</style>
+</head>
+<body data-lecture="os1-q">
+<div class="shell">
+<aside class="side" id="side" aria-label="أقسام المحاضرة">
+  <a class="home" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg>كل الصفحات</a>
+  <div class="brand">أسئلة الدورات محلولة</div><div class="course">نظم التشغيل 1</div>
+  <div class="meter"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="var(--line)" stroke-width="5"/><circle id="ring" cx="22" cy="22" r="18" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1" transform="rotate(-90 22 22)"/></svg><div><b id="mDone">0/0</b> <span class="muted">قسم متقن</span><div class="muted" id="mQuiz"></div></div></div>
+  <nav id="nav"></nav><nav class="lecnav" aria-label="الصفحات"><a href="practice-exam.html"><small>التالي</small>الملخص والامتحان التجريبي</a><a href="../practical/4-fork.html"><small>السابق</small>لغة C والتابع fork</a></nav>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="main"><div class="bar" role="toolbar" aria-label="أدوات الدراسة">
+  <button class="btn icon quiet menu-btn" id="bMenu" aria-label="القائمة"></button><div class="cur" id="curTitle"></div>
+  <button class="btn quiet" id="bSearch" title="بحث (Ctrl+K)" aria-label="بحث"><span data-i="search"></span><span class="lbl">بحث</span><kbd class="lbl">Ctrl K</kbd></button>
+  <button class="btn quiet" id="bRecall" aria-pressed="false" title="إخفاء الأجوبة (H)" aria-label="تسميع"><span data-i="eye"></span><span class="lbl">تسميع</span></button>
+  <button class="btn quiet" id="bFocus" aria-pressed="false" title="وضع التركيز (F)" aria-label="تركيز"><span data-i="focus"></span><span class="lbl">تركيز</span></button>
+  <button class="btn quiet icon" id="bTheme" title="المظهر (T)"></button><button class="btn quiet icon" id="bPrint" title="ورقة المراجعة للطباعة" aria-label="ورقة المراجعة للطباعة"><span data-i="print"></span></button><button class="btn quiet icon" id="bHelp" title="الاختصارات (?)" aria-label="الاختصارات"><span data-i="key"></span></button>
+  <div class="prog"><i id="progbar"></i></div></div>
+<div class="content">
+<section class="sec" id="map" data-title="خريطة الصفحة" data-group="ابدأ هنا" data-nomaster><div class="hero"><h1>أسئلة الدورات: من الخيارات إلى الجهاز</h1><p class="lead">حل كامل لملف «نظم تشغيل عملي 2026» الذي جمعه الطلاب. الدورات السابقة كانت خيارات على الورق، وامتحانك كتابة على الجهاز. لذلك تجاوب السؤال أولاً، ثم تكتبه بيدك في Terminal.</p></div><div class="map" id="mapGrid"></div><h3>طريقة الدراسة</h3><ol class="howto"><li><div>حل النماذج الثلاثة. بعد كل جواب يظهر السبب وماذا ترى على الجهاز.</div></li><li><div>اكتب مهام قسمي «على الجهاز» بدون النظر إلى الحل.</div></li><li><div>احفظ البرامج الأربعة. سؤال الكود موجود في كل نموذج.</div></li><li><div>وقتك ضيق؟ ابدأ بقسم البرامج، ثم «على الجهاز».</div></li></ol></section>
+<section class="sec" id="how" data-title="من سؤال خيارات إلى أمر تكتبه" data-group="الأسئلة">
+<div class="sh"><span class="no">01</span><h2>من سؤال خيارات إلى أمر تكتبه</h2></div>
+  <p class="lead">الأفكار نفسها. الذي تغيّر أن الخيارات اختفت، وصرت تكتب الأمر من راسك.</p>
+  <div class="tw"><table><thead><tr><th>على الورق</th><th>على الجهاز</th><th>تكتب</th></tr></thead><tbody>
+   <tr><td>لحذف المجلد الفارغ dir نستخدم...</td><td>احذف المجلد dir</td><td data-answer><code>rmdir dir</code></td></tr>
+   <tr><td>للحصول على سطر السماحيات rw-r-xr-x...</td><td>اجعل صلاحيات file هكذا</td><td data-answer><code>chmod 655 file</code></td></tr>
+   <tr><td>لإنشاء ملف خرج باسم exam.out...</td><td>ترجم prog.c باسم exam.out وشغّله</td><td data-answer><code>gcc -o exam.out prog.c</code> ثم <code>./exam.out</code></td></tr></tbody></table></div>
+  <h3>قبل كل جواب اسأل: أين أنا؟</h3>
+  <p class="prose">كثير من الأسئلة تختلف خياراتها بالمسار فقط. عندما يقول السؤال «سطح مكتب المستخدم الحالي» فاعتبر أنك في مجلدك <code>/home/student</code>.</p>
+  <div class="tw"><table><thead><tr><th>الشكل</th><th>من أين يبدأ</th><th>يعمل؟</th></tr></thead><tbody>
+   <tr><td><code>Desktop/file</code></td><td>من المجلد الحالي</td><td data-answer>نعم، إذا كنت في مجلدك</td></tr>
+   <tr><td><code>/home/student/Desktop/file</code></td><td>من Root</td><td data-answer>نعم، من أي مكان</td></tr>
+   <tr><td><code>~/Desktop/file</code></td><td>من مجلدك</td><td data-answer>نعم، من أي مكان</td></tr>
+   <tr><td><code>/Desktop/file</code></td><td>من Root</td><td data-answer>لا. لا يوجد Desktop داخل Root</td></tr>
+   <tr><td><code>home/student/Desktop</code></td><td>من المجلد الحالي</td><td data-answer>لا. ناقصه / في الأول</td></tr></tbody></table></div>
+  <div class="co memo"><span class="t">للحفظ</span>السؤال ذكر student بالاسم؟ اكتب المسار الكامل <code>/home/student/Desktop</code>.</div>
+</section>
+
+<section class="sec" id="b1" data-title="النموذج الأول: 20 سؤالاً" data-group="الأسئلة">
+<div class="sh"><span class="no">02</span><h2>النموذج الأول: 20 سؤالاً</h2></div><p class="lead">اضغط الجواب. يظهر السبب، وتحت بعض الأسئلة ما تراه على Linux حقيقي.</p><div id="q1"></div></section>
+<section class="sec" id="b2" data-title="النموذج الثاني: صح أو خطأ مع التصحيح" data-group="الأسئلة">
+<div class="sh"><span class="no">03</span><h2>النموذج الثاني: صح أو خطأ مع التصحيح</h2></div><p class="lead">13 عبارة. إذا كانت خطأ فاختر التصحيح أيضاً، لأن السؤال يطلبه.</p><div id="q2"></div></section>
+<section class="sec" id="b3" data-title="التجميع: 15 سؤالاً" data-group="الأسئلة">
+<div class="sh"><span class="no">04</span><h2>التجميع: 15 سؤالاً</h2></div><p class="lead">أسئلة من نماذج غير كاملة.</p><div id="q3"></div></section>
+
+<section class="sec" id="t1" data-title="على الجهاز: النموذج الأول" data-group="على الجهاز">
+<div class="sh"><span class="no">05</span><h2>على الجهاز: النموذج الأول</h2></div>
+  <p class="lead">أسئلة الأوامر من النموذج الأول، بدون خيارات. أنت في مجلدك، والملفات جاهزة.</p>
+  <div class="lab"><div id="x1"></div></div>
+</section>
+<section class="sec" id="t2" data-title="على الجهاز: الثاني والتجميع" data-group="على الجهاز">
+<div class="sh"><span class="no">06</span><h2>على الجهاز: الثاني والتجميع</h2></div>
+  <p class="lead">عبارات النموذج الثاني وأسئلة التجميع كطلبات مباشرة.</p>
+  <div class="lab"><div id="x2"></div></div>
+</section>
+
+<section class="sec" id="sig" data-title="signal: ربط زر بتابع" data-group="البرامج">
+<div class="sh"><span class="no">07</span><h2>signal: ربط زر بتابع</h2></div>
+  <p class="lead">سؤال الكود عن <span class="en mono">Ctrl+\</span> جاء مرتين في الملف، ومعه أسئلة خيارات. هذا الموضوع غير موجود في الملفات الداعمة الأربعة، لذلك نبدأ من الصفر.</p>
+  <div class="co note"><span class="t">هل هو مطلوب هذه السنة؟</span>غير مؤكد. الأسئلة من نماذج سابقة، وإعلان الطلاب يقول إن الجلسة الرابعة اختلفت قليلاً هذه السنة. اسأل من حضر الجلسة الرابعة.</div>
+  <p class="prose">عندما تضغط <kbd>Ctrl</kbd>+<kbd>C</kbd> يرسل النظام <b>إشارة</b> (signal) إلى البرنامج. الإشارة رقم، مثل التي ترسلها <code>kill</code>. التصرف العادي: البرنامج ينتهي. التابع <code>signal</code> يغيّر هذا التصرف: «إذا وصلت هذه الإشارة، نفّذ تابعي».</p>
+  <div class="tw"><table><thead><tr><th>الزر</th><th>اسم الإشارة</th><th>رقمها</th></tr></thead><tbody>
+   <tr><td><span class="en mono">Ctrl+C</span></td><td class="en mono" data-answer>SIGINT</td><td data-answer>2</td></tr>
+   <tr><td><span class="en mono">Ctrl+\</span></td><td class="en mono" data-answer>SIGQUIT</td><td data-answer>3</td></tr></tbody></table></div>
+  <div class="co memo"><span class="t">للحفظ</span>INT من interrupt (مقاطعة) وهي مع C، ورقمها 2. و QUIT (خروج) مع الشرطة المائلة، ورقمها 3.</div>
+  <h3>ثلاث قطع فقط</h3>
+  <ol class="prose">
+   <li><b>التابع</b> فوق main، ويستقبل رقم الإشارة: <code>void hand(int s){ ... }</code></li>
+   <li><b>الربط</b> أول main، واسم التابع بدون قوسين: <code>signal(SIGQUIT,hand);</code></li>
+   <li><b>الانتظار</b>، حتى يبقى البرنامج حياً إلى أن تضغط: <code>while(1) pause();</code></li>
+  </ol>
+  <p class="prose">والمكتبة هي <code>signal.h</code>. اسم التابع حر: hand أو sig4 أو أي اسم.</p>
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="play"></span>اضغط الزرين وقارن</span></div><div id="sl"></div></div>
+  <div class="co warn"><span class="t">كيف تخرج من البرنامج؟</span>ربطت <span class="en mono">Ctrl+\</span> فقط، فـ <span class="en mono">Ctrl+C</span> ما زال ينهيه. إذا ربطت الاثنين فاقتله من Terminal ثانٍ بـ <code>kill -9 pid</code>. الإشارة 9 لا يمكن ربطها.</div>
+</section>
+
+<section class="sec" id="c1" data-title="برنامج 1: عبارة عند الضغط على زر" data-group="البرامج">
+<div class="sh"><span class="no">08</span><h2>برنامج 1: عبارة عند الضغط على زر</h2></div>
+  <div class="co note"><span class="t">السؤال</span>اكتب برنامجاً يطبع good luck operating system عند الضغط على <span class="en mono">^\</span>. (النموذج الثاني، وسؤال الكود 1 في التجميع)</div>
+  <p class="prose"><span class="en mono">^\</span> تعني <span class="en mono">Ctrl+\</span>، إذن الإشارة SIGQUIT. لو طلب <span class="en mono">Ctrl+C</span> تغيّر كلمة واحدة: SIGINT.</p>
+  <div class="lab"><div id="w1"></div></div>
+  <h3>الخرج على Linux حقيقي</h3>
+<pre class="code">$ ./a.out
+^\good luck operating system
+^\good luck operating system
+^C</pre>
+  <div class="co warn"><span class="t">فخ</span>ضع <span class="en mono">\n</span> في آخر الـ printf. بدونها يبقى النص في الذاكرة ولا يظهر عند الضغط، فتظن أن البرنامج لا يعمل.</div>
+</section>
+
+<section class="sec" id="c2" data-title="برنامج 2: الأب والابن مع الأرقام" data-group="البرامج">
+<div class="sh"><span class="no">09</span><h2>برنامج 2: الأب والابن مع الأرقام</h2></div>
+  <div class="co note"><span class="t">السؤال</span>اكتب برنامجاً يطبع اسم الأب مع pid الخاص به و pid أبيه، ويطبع اسم الابن مع pid الخاص به و pid الأب. (النموذج الأول)</div>
+  <p class="prose">كل عملية تطبع سطراً بنفس الشكل: <code>getpid()</code> رقمي، و <code>getppid()</code> رقم أبي. سطر الابن داخل if، وسطر الأب داخل else.</p>
+  <div class="lab"><div id="w2"></div></div>
+  <h3>الخرج على Linux حقيقي</h3>
+<pre class="code">Son: My Id=626 , My parent Id=625
+Dad: My Id=625 , My parent Id=590</pre>
+  <div class="co exam"><span class="t">كيف تتأكد من الجواب؟</span>رقم أبي الابن (625) يساوي رقم الأب (625). ورقم أبي الأب (590) هو bash، وتراه بالأمر <code>ps</code>.</div>
+</section>
+
+<section class="sec" id="c3" data-title="برنامج 3: الابن يعدّ من 1 إلى 5" data-group="البرامج">
+<div class="sh"><span class="no">10</span><h2>برنامج 3: الابن يعدّ من 1 إلى 5</h2></div>
+  <div class="co note"><span class="t">السؤال</span>الابن يطبع الأرقام من 1 إلى 5، رقماً كل ثانية. الأب ينتظر انتهاء الابن ثم يطبع «انتهى الابن». (سؤال الكود 2 في التجميع)</div>
+  <div class="tw"><table><thead><tr><th>العبارة في السؤال</th><th>السطر في الكود</th></tr></thead><tbody>
+   <tr><td>ينشئ عملية ابن</td><td data-answer><code>n=fork();</code></td></tr>
+   <tr><td>من 1 إلى 5</td><td data-answer><code>for(i=1;i&lt;=5;i++)</code></td></tr>
+   <tr><td>كل ثانية</td><td data-answer><code>sleep(1);</code> داخل الـ for</td></tr>
+   <tr><td>ينتظر الأب انتهاء الابن</td><td data-answer><code>x=wait(&amp;y);</code> أول سطر في else</td></tr></tbody></table></div>
+  <div class="lab"><div id="w3"></div></div>
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="play"></span>شاهد التنفيذ سطراً سطراً</span></div><div id="l3"></div></div>
+  <div class="co warn"><span class="t">فخ</span>داخل الـ for سطران، printf و sleep، إذن لازم قوسان <span class="en mono">{ }</span>. بدونهما ينام الابن مرة واحدة بعد انتهاء العد.</div>
+</section>
+
+<section class="sec" id="c4" data-title="برنامج 4: مجموعان، للابن وللأب" data-group="البرامج">
+<div class="sh"><span class="no">11</span><h2>برنامج 4: مجموعان، للابن وللأب</h2></div>
+  <div class="co note"><span class="t">السؤال</span>الابن يطبع مجموع الأعداد من 1 إلى 10، والأب يطبع مجموع الأعداد من 11 إلى 20. (سؤال الكود 3 في التجميع)</div>
+  <p class="prose">نعرّف <code>s=0</code> مرة واحدة قبل fork. لكل عملية نسختها، فمجموع الابن لا يدخل في مجموع الأب.</p>
+  <div class="lab"><div id="w4"></div></div>
+  <h3>الخرج على Linux حقيقي</h3>
+<pre class="code">Son sum=55
+Dad sum=155</pre>
+  <div class="co exam"><span class="t">تأكد بالحساب</span>مجموع 1 إلى 10 هو 55. ومجموع 11 إلى 20 هو نفسه مع زيادة 10 على كل عدد من العشرة: 55 + 100 = 155.</div>
+  <p class="prose">السؤال لم يطلب ترتيباً. وضعنا <code>wait</code> في الأب حتى يظهر سطر الابن أولاً.</p>
+</section>
+
+<section class="sec" id="t3" data-title="على الجهاز: كل البرامج" data-group="البرامج">
+<div class="sh"><span class="no">12</span><h2>على الجهاز: كل البرامج</h2></div>
+  <p class="lead">اكتبها من الصفر بنفس خطوات الامتحان: gedit، حفظ، gcc، تشغيل.</p>
+  <div class="lab"><div id="x3"></div></div>
+</section>
+
+<section class="sec" id="fixes" data-title="خطأ في ملف الأسئلة" data-group="المراجعة">
+<div class="sh"><span class="no">13</span><h2>خطأ في ملف الأسئلة</h2></div>
+  <p class="lead">سؤال واحد لا يوجد له خيار صحيح. جرّبناه على Linux حقيقي.</p>
+  <div class="fix"><h3>التجميع، سؤال 10: <span class="en mono">pwd 1&lt;out</span></h3>
+  <p>الخيارات: كتابة المسار في out، أو عرضه على الشاشة، أو Command not found، أو تفريغ out. والذي يحصل فعلاً:</p>
+<pre class="code">$ pwd 1&lt;out
+bash: pwd: write error: Bad file descriptor</pre>
+  <p>السبب: <span class="en mono">1&lt;out</span> يفتح out للقراءة فقط ويضعه مكان الخرج، فلا يستطيع pwd الكتابة. وإذا لم يكن out موجوداً يظهر No such file or directory.</p>
+  <p>الخيار «عرض المسار على الشاشة لأن pwd لا يقرأ من الدخل» صحيح للأمر <code>pwd &lt; out</code> بدون 1. إذا جاءك السؤال خيارات بنفس هذا النص، فالأغلب أن الكاتب يقصد هذا الخيار.</p></div>
+</section>
+<section class="sec" id="why" data-title="أسئلة «علّل» و«اشرح»" data-group="المراجعة"><div class="sh"><span class="no">14</span><h2>أسئلة «علّل» و«اشرح»</h2></div><p class="lead">جاوب بصوتك أولاً، ثم افتح الجواب وقارن.</p><div class="row"><button class="btn" id="whyAll">افتح الكل</button><button class="btn quiet" id="whyNone">أغلق الكل</button></div><div class="why" id="whyList"></div></section>
+<section class="sec" id="quiz" data-title="الاختبار الشامل" data-group="المراجعة"><div class="sh"><span class="no">15</span><h2>الاختبار الشامل</h2></div><p class="lead">«تدريب» يشرح كل جواب فوراً. «امتحان» يعطيك 20 سؤالاً بـ 15 دقيقة بلا مساعدة، وتطلع النتيجة بالآخر مع تحليل لكل قسم.</p><div class="lab" id="quizLab"><div class="lab-h"><div class="seg" id="qzMode"></div><div class="seg" id="qzPool"></div><span class="spacer"></span><button class="btn pri" id="qzStart">ابدأ</button></div><div id="qzBody"><p class="muted">اختر الوضع واضغط «ابدأ». الأزرار 1 إلى 4 تختار الجواب، و Enter ينقلك للسؤال التالي.</p></div></div><p id="qzHistory" class="muted small"></p></section>
+<section class="sec" id="cards" data-title="بطاقات الحفظ" data-group="المراجعة"><div class="sh"><span class="no">16</span><h2>بطاقات الحفظ</h2></div><p class="lead">البطاقة التي تعرفها تنتقل للصندوق التالي وتطلع لك أقل. التي نسيتها ترجع للصندوق الأول.</p><div class="lab deck"><div class="boxes" id="boxes"></div><button class="fc" id="fc" aria-label="اقلب البطاقة"><div class="in"><div class="face front" id="fcF"></div><div class="face back" id="fcB"></div></div></button><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="fcAgain"><kbd>1</kbd>لسا ما حفظتها</button><button class="btn pri" id="fcKnow"><kbd>2</kbd>أعرفها</button></div><p class="muted small" style="text-align:center" id="fcPos"></p><div class="row" style="justify-content:center"><button class="btn quiet" id="fcAll">راجع كل البطاقات</button><button class="btn quiet" id="fcResetBoxes">صفّر الصناديق</button></div></div></section>
+</div></div></div>
+
+<div class="ov" id="pal" role="dialog" aria-modal="true" aria-label="بحث"><div class="panel"><input id="palIn" placeholder="ابحث عن فكرة أو أمر" autocomplete="off"><div class="res" id="palRes"></div></div></div>
+<div class="ov" id="help" role="dialog" aria-modal="true" aria-label="الاختصارات"><div class="panel"><div class="pb">
+  <h3 style="margin-top:0">اختصارات لوحة المفاتيح</h3>
+  <div class="keys">
+    <span><kbd>J</kbd></span><span>القسم السابق</span>
+    <span><kbd>K</kbd></span><span>القسم التالي</span>
+    <span><kbd>Ctrl</kbd>+<kbd>K</kbd></span><span>بحث، أو اضغط <kbd>/</kbd></span>
+    <span><kbd>H</kbd></span><span>تسميع: إخفاء الأجوبة وإظهارها</span>
+    <span><kbd>F</kbd></span><span>وضع التركيز: قسم واحد بالشاشة</span>
+    <span><kbd>T</kbd></span><span>المظهر: تلقائي، فاتح، داكن</span>
+    <span><kbd>M</kbd></span><span>علّم القسم الحالي «متقن»</span>
+    <span><kbd>Space</kbd></span><span>بالبطاقات: قلب البطاقة</span>
+    <span><kbd>1</kbd>–<kbd>4</kbd></span><span>بالاختبار: اختيار الجواب</span>
+    <span><kbd>Esc</kbd></span><span>إغلاق النوافذ</span>
+  </div>
+  <div class="row end"><button class="btn" data-close>إغلاق</button></div>
+</div></div></div>
+<div class="toast" id="toast" role="status"><span id="toastT"></span><span id="toastA"></span></div>
+
+<script>
+const DATA={
+why:[
+['ما الفرق بين `Desktop/file` و `/Desktop/file` ؟','الأول يبدأ من المجلد الحالي. الثاني يبدأ من Root، ولا يوجد Desktop داخل Root، فيظهر No such file or directory.'],
+['ما عمل التعليمة `signal(SIGINT,hand)` ؟','تربط الإشارة 2 التي يرسلها `Ctrl+C` بالتابع hand. عند الضغط ينفذ البرنامج hand بدل أن ينتهي.'],
+['لماذا نضع `while(1)` في برنامج signal؟','حتى يبقى البرنامج شغالاً وينتظر الضغط. بدونها يصل إلى نهاية main وينتهي فوراً.'],
+['لماذا لا يدخل مجموع الابن في مجموع الأب في برنامج 4؟','لأن fork تعطي الابن نسخة من المتحولات. كل عملية تجمع في نسختها من s.'],
+['لماذا `rm dir` لا تحذف المجلد الفارغ؟','لأن rm بدون `-r` تحذف ملفات فقط، وتعطي Is a directory. نستخدم `rmdir dir` أو `rm -r dir`.'],
+['ما محتوى eout بعد `aa 2>eout` ؟','رسالة الخطأ `aa: command not found`، لأن 2 هو مخرج الأخطاء والأمر aa غير موجود.']
+],
+quiz:[
+['how','السؤال يذكر سطح مكتب المستخدم student ولا تعرف المجلد الحالي. أي مسار يعمل من أي مكان؟',['`/home/student/Desktop`','`Desktop`','`/Desktop`','`home/student/Desktop`'],0,'يبدأ من Root ويمر على كل المجلدات، فلا يهم أين أنت.'],
+['how','أنت في `/home/student`. ماذا يعطي `cd /Desktop` ؟',['No such file or directory','يدخل إلى سطح المكتب','يرجع إلى Root','Permission denied'],0,'الشرطة في الأول تعني Root، ولا يوجد Desktop فيه.'],
+
+['b1','للسماح لباقي المستخدمين باستعراض محتويات المجلد dir الموجود في المجلد الحالي',['`chmod g+r dir`','`chmod o+w dir`','`chmod o+r dir`','`chmod g+w dir`'],2,'الباقي = o من others، والاستعراض = قراءة r. الحرف g للمجموعة، و w للكتابة.','$ chmod 750 dir\n$ chmod o+r dir\n$ ls -ld dir\ndrwxr-xr-- ... dir'],
+['b1','لعرض تفاصيل محتويات مجلد dir الموجود في المجلد الحالي',['`ls -l dir`','`ls -l /dir`','`ls dir`','`ls /dir`'],0,'التفاصيل تحتاج `-l`. والمجلد dir في المجلد الحالي، إذن بدون شرطة في الأول.'],
+['b1','في التابع `n=fork()` في العملية الأب قيمة n تساوي:',['pid العملية الابن','0','1','`-1`'],0,'الأب يستلم رقم ابنه، والابن يستلم 0، وعند الفشل `-1`.'],
+['b1','لإنشاء مجلد فارغ باسم new على سطح مكتب المستخدم student',['`mkdir new`','`mkdir /Desktop/new`','`mkdir /home/student/Desktop/new`','`mkdir home/student/Desktop/new`'],2,'المسار الكامل يبدأ من Root ويمر بـ home ثم student. الأمر `mkdir new` ينشئه في المجلد الحالي.','$ mkdir /Desktop/new\nmkdir: cannot create directory \'/Desktop/new\': No such file or directory\n$ mkdir /home/student/Desktop/new\n$'],
+['b1','في التابع `x=wait(&m)` قيمة m هي',['pid العملية الابن','`-1`','رقم يعبر عن كيفية انتهاء العملية الابن','لا شيء مما سبق'],2,'الذي بين القوسين يأخذ طريقة الانتهاء: 256 بعد `exit(1)`، و 9 بعد `kill -9`. أما رقم الابن فيرجع في x.'],
+['b1','لحذف المجلد الفارغ dir الموجود في المجلد الحالي',['`remov dir`','`rm dir`','`delet dir`','`rmdir dir`'],3,'rmdir من remove directory. الأمر rm وحده للملفات.','$ rm dir\nrm: cannot remove \'dir\': Is a directory\n$ rmdir dir\n$'],
+['b1','التابع `getppid()` يعيد',['رقم pid العملية التي استدعت التابع','رقم pid العملية الأب للعملية التي استدعت التابع','رقم pid العملية التالية للعملية التي استدعت التابع','لا شيء مما سبق'],1,'حرف p الزائد من parent. رقم العملية نفسها يأتي من `getpid()`.'],
+['b1','لعرض مسار المجلد الحالي',['`pwd`','`wpd`','`dwp`','لا شيء مما سبق'],0,'print working directory، بنفس ترتيب الحروف.'],
+['b1','لربط الزر `Ctrl+C` بالمقاطعة hand',['`signal(SIGINT,hand)`','`signal(SIGQUIT,hand)`','`fork(SIGINT,hand)`','`fork(SIGQUIT,hand)`'],0,'التابع signal يربط، و `Ctrl+C` يرسل SIGINT. أما SIGQUIT فيرسلها `Ctrl+\\`.'],
+['b1','للانتقال إلى مجلد سطح المكتب للمستخدم الحالي',['`cd /Desktop`','`cd Desktop`','`cd /home/Desktop`','`cd home/Desktop`'],1,'أنت في مجلدك و Desktop بداخله. المسار `/home/Desktop` ناقصه اسم المستخدم.','$ cd /Desktop\nbash: cd: /Desktop: No such file or directory\n$ cd Desktop\n$ pwd\n/home/student/Desktop'],
+['b1','لإنشاء ملف خرج باسم exam.out من الملف prog.c نستخدم التعليمة',['`gcc -o exam.out prog.c`','`gcc prog.c`','`gcc -o prog.c exam.out`','`gcc exam.out`'],0,'بعد `-o` يأتي اسم الخرج مباشرة، ثم ملف الكود. الأمر `gcc prog.c` يعطي a.out.','$ gcc -o exam.out prog.c\n$ ./exam.out'],
+['b1','لإنشاء ملف نصي فارغ باسم file في المجلد الحالي',['`touch file`','`cat file`','`mkdir file`','لا شيء مما سبق'],0,'cat تقرأ ملفاً موجوداً، و mkdir تنشئ مجلداً.'],
+['b1','للحصول على سطر السماحيات `rw-r-xr-x` للملف file الموجود في المجلد الحالي نستخدم التعليمة',['`chmod a=rx file`','`chmod u+rw file`','`chmod g-w file`','`chmod 655 file`'],3,'`rw-` هي 6، و `r-x` هي 5، و `r-x` هي 5. الأمر `chmod a=rx` يعطي `r-xr-xr-x`.','$ chmod 655 file\n$ ls -l file\n-rw-r-xr-x ... file'],
+['b1','لنسخ الملف file1 الموجود في المجلد الحالي إلى سطح مكتب المستخدم الحالي باسم file2',['`cp file2 Desktop/file1`','`cp Desktop/file1 file2`','`cp Desktop/file2 file1`','`cp file1 Desktop/file2`'],3,'الترتيب: من، ثم إلى. المصدر file1، والهدف سطح المكتب مع الاسم الجديد.'],
+['b1','لحذف الملف file الموجود على سطح مكتب المستخدم student',['`rm file`','`rm /Desktop/file`','`rm /home/student/Desktop/file`','`rm Desktop/file`'],2,'السؤال حدد student بالاسم، فنكتب المسار الكامل. الأمر `rm Desktop/file` ينجح فقط إذا كنت في مجلد student.'],
+['b1','لتغيير اسم الملف file الموجود في المجلد الحالي إلى newfile',['`rename file newfile`','`rename newfile file`','`mv file newfile`','`mv newfile file`'],2,'mv مع اسم جديد تعيد التسمية، والاسم القديم أولاً.'],
+['b1','لتحويل خرج التعليمة pwd إلى ملف نصي باسم out في المجلد الحالي',['`pwd`','`pwd 1>out`','`pwd 2>out`','لا شيء مما سبق'],1,'1 للنتائج و 2 للأخطاء. مع 2 يظهر المسار على الشاشة ويبقى out فارغاً.','$ pwd 1>out\n$ cat out\n/home/student'],
+['b1','لقراءة ملف باسم text موجود على سطح مكتب المستخدم الحالي',['`cat Desktop/text`','`cat /Desktop/text`','`cat > Desktop/text`','`cat >/Desktop/text`'],0,'القراءة بدون سهم. السهم الواحد يفرغ الملف وينتظر كتابتك، فتخسر محتواه.'],
+['b1','عند تنفيذ التعليمة `cd ..` فإنه',['سيتم الانتقال إلى مجلد المستخدم الحالي','سيتم الانتقال إلى المجلد الأب للمجلد الحالي','سيتم الانتقال إلى المجلد `/`','لا شيء مما سبق'],1,'نقطتان تعني المجلد الأعلى. أما مجلد المستخدم فتصل إليه بـ cd وحدها.'],
+['b1','عند قراءة الملف eout بعد تنفيذ السطر `aa 2>eout` فإن النتيجة',['الملف فارغ','Command not found','`/home/student`','لا شيء مما سبق'],1,'aa ليس أمراً، فيخرج خطأ، و 2 تحفظ الأخطاء في eout بدل الشاشة.','$ aa 2>eout\n$ cat eout\naa: command not found'],
+
+['b2','في `chmod 244 dir` يمكن للمستخدم استعراض بيانات المجلد',['خطأ: المجموعة والباقي هم من يستطيع الاستعراض','صح','خطأ: لا أحد يستطيع','خطأ: الجميع يستطيع'],0,'2 للمالك تعني كتابة فقط، إذن لا قراءة. و 4 للمجموعة وللباقي تعني قراءة. ليستعرض المالك أيضاً نكتب `chmod 444 dir`.','$ chmod 244 dir\n$ ls -ld dir\nd-w-r--r-- ... dir\n$ ls dir\nls: cannot open directory \'dir\': Permission denied'],
+['b2','التعليمة `ls -lt` ترتب حسب الحجم من الأصغر حجماً',['خطأ: الصحيح `ls -lSr`','صح','خطأ: الصحيح `ls -lS`','خطأ: الصحيح `ls -la`'],0,'الحرف t من time، الأحدث أولاً. والحرف S من size، الأكبر أولاً. والحرف r يعكس فيصير الأصغر أولاً.','$ ls -lSr\n-rw-r--r-- ...  100 ... s1\n-rw-r--r-- ... 5000 ... s2'],
+['b2','يمكن عرض تفاصيل إضافية عن التعليمة ls باستخدام `man ls`',['صح','خطأ: الصحيح `help -ls`','خطأ: الصحيح `ls man`','خطأ: الصحيح `info > ls`'],0,'man من manual. زر q للخروج منها.'],
+['b2','يمكن إنشاء مجلد فارغ باسم new في المجلد dir باستخدام `create dir/new`',['خطأ: الصحيح `mkdir dir/new`','صح','خطأ: الصحيح `touch dir/new`','خطأ: الصحيح `mkdir dir new`'],0,'create ليس أمراً. touch تنشئ ملفاً. و `mkdir dir new` تتعامل مع اسمين منفصلين.','$ create dir/new\ncreate: command not found'],
+['b2','التعليمة `cd ..` تقوم بالعودة للمجلد الأب للمجلد الحالي',['صح','خطأ: الصحيح `cd -`','خطأ: الصحيح `cd /`','خطأ: الصحيح `cd ~`'],0,'أما `cd -` فترجع إلى المجلد السابق الذي كنت فيه، وقد لا يكون الأب.'],
+['b2','تقوم التعليمة `touch Desktop/file` بإنشاء ملف file على سطح المكتب للمستخدم الحالي',['صح','خطأ: الصحيح `touch /Desktop/file`','خطأ: الصحيح `mkdir Desktop/file`','خطأ: الصحيح `touch file Desktop`'],0,'ما دمت في مجلدك فالمسار صحيح.'],
+['b2','يمكن قراءة الملف file باستخدام التعليمة `read file`',['خطأ: الصحيح `cat file`','صح','خطأ: الصحيح `cat > file`','خطأ: الصحيح `touch file`'],0,'انتبه على الجهاز: read أمر موجود لشيء آخر، ينتظر أن تكتب سطراً. إذا علقت اضغط `Ctrl+C`.'],
+['b2','التعليمة `chmod 745` تقوم بوضع الصلاحيات `rwxr--r--`',['خطأ: 745 تعطي `rwxr--r-x`','صح','خطأ: 745 تعطي `rwxrw-r-x`','خطأ: 745 تعطي `rwxr-xr--`'],0,'7 هي `rwx`، و 4 هي `r--`، و 5 هي `r-x`. للحصول على `rwxr--r--` نكتب 744.','$ chmod 745 file\n$ ls -l file\n-rwxr--r-x ... file'],
+['b2','هل يمكن استخدام التابع `sig4()` كتابع للمقاطعة؟',['نعم، اسم التابع حر','لا، يجب أن يكون اسمه hand','لا، يجب أن يكون اسمه signal','لا، الإشارة 4 ممنوعة'],0,'أي تابع تعرّفه بالشكل `void sig4(int s)` يصلح، ثم تكتب `signal(SIGINT,sig4)`.'],
+['b2','إذا أردنا حذف المجلد dir والملفات التي داخله نستخدم `rmdir dir`',['خطأ: الصحيح `rm -r dir`','صح','خطأ: الصحيح `rm dir`','خطأ: الصحيح `rmdir -f dir`'],0,'rmdir للمجلد الفارغ فقط.','$ rmdir dir\nrmdir: failed to remove \'dir\': Directory not empty'],
+['b2','إذا أردنا الذهاب إلى المجلد dir الموجود على سطح المكتب نستخدم `cd Desktop/dir`',['صح','خطأ: الصحيح `cd /Desktop/dir`','خطأ: الصحيح `cd dir/Desktop`','خطأ: الصحيح `mv Desktop/dir`'],0,'من مجلدك: Desktop ثم dir.'],
+['b2','نستخدم `signal(SIGINT,hand)` لربط التابع hand بـ `Ctrl+C`',['صح','خطأ: الصحيح `signal(SIGQUIT,hand)`','خطأ: الصحيح `signal(hand,SIGINT)`','خطأ: الصحيح `kill(SIGINT,hand)`'],0,'الإشارة أولاً، ثم اسم التابع بدون قوسين.'],
+['b2','نستخدم التعليمة `gcc prog.c` لإنشاء ملف خرج a.out من الملف prog.c',['صح','خطأ: الخرج اسمه prog.out','خطأ: الخرج اسمه prog','خطأ: يجب كتابة a.out بعد gcc'],0,'بدون `-o` يكون الاسم a.out.'],
+
+['b3','لنسخ الملف file الموجود في المجلد الحالي إلى سطح مكتب المستخدم student نستخدم التعليمة:',['`cp file /home/student/Desktop`','`cp file /Desktop/student`','`cp /home/student/Desktop file`','`cp file Desktop`'],0,'ذكر student بالاسم، فالمسار كامل. الأمر `cp file Desktop` ينجح فقط من داخل مجلد student.'],
+['b3','لحذف مجلد باسم dir مع كافة محتوياته (الملفات والمجلدات الفرعية) نستخدم التعليمة:',['`rmdir dir`','`rm -r dir`','`del dir`','`rm dir`'],1,'r من recursive، تمر على كل ما بداخله. أما del فمن Windows.'],
+['b3','عند تنفيذ التعليمة cd بمفردها (بدون تحديد مسار بعدها) فإنه:',['سيتم الانتقال إلى المجلد الرئيسي للمستخدم الحالي','سيتم الانتقال إلى المجلد الأب للمجلد الحالي','سيتم الانتقال إلى المجلد الجذر','لن يتغير المجلد الحالي'],0,'cd وحدها ترجعك إلى `/home/student` من أي مكان.','$ pwd\n/home/student/Desktop/work\n$ cd\n$ pwd\n/home/student'],
+['b3','لإعطاء صلاحيات القراءة والتنفيذ (rx) للجميع على الملف file، التعليمة الصحيحة هي:',['`chmod a+rx file`','`chmod u+rx,g+rx,o+rx file`','`chmod 555 file`','جميع الخيارات السابقة صحيحة'],3,'الثلاثة تعطي الجميع r و x. الفرق أن 555 تلغي w أيضاً، وإشارة الزائد تترك الموجود.','$ chmod 644 file\n$ chmod a+rx file      # -rwxr-xr-x\n$ chmod 555 file       # -r-xr-xr-x'],
+['b3','الصلاحية x في نظام لينكس مسؤولة عن:',['صلاحية القراءة (Read)','صلاحية الكتابة (Write)','صلاحية التنفيذ (Execute)','جميع ما سبق'],2,'x من execute. وللمجلد تعني الدخول إليه بـ cd.'],
+['b3','لإنهاء أو قتل عملية (Process) معينة باستخدام رقمها نستخدم التعليمة:',['`stop pid`','`kill pid`','`end pid`','`terminate pid`'],1,'kill ثم الرقم. نعرف الرقم من ps. وإذا لم تنتهِ نكتب `kill -9 pid`.'],
+['b3','التابع `getppid()` في برنامج C يعيد:',['رقم pid العملية التي استدعت التابع','رقم pid العملية الأب للعملية التي استدعت التابع','رقم pid العملية الابن','`-1` دائماً'],1,'رقم الابن نأخذه من fork، وليس من getppid.'],
+['b3','لعرض جميع الملفات في المجلد الحالي (بما فيها الملفات المخفية) مع إظهار كافة التفاصيل نستخدم:',['`ls -l`','`ls -a`','`ls -la`','`ls`'],2,'l للتفاصيل، و a للمخفي. الترتيب لا يهم: `ls -al` نفسها.'],
+['b3','لعرض أسماء الملفات فقط في المجلد الحالي (بدون أي تفاصيل إضافية) نستخدم:',['`ls -l`','`ls -a`','`ls`','`ls -d`'],2,'بدون خيارات. أما `ls -d` فتطبع نقطة فقط، أي المجلد نفسه.','$ ls -d\n.'],
+['b3','عند تنفيذ التعليمة `pwd < out` والملف out موجود، فإن النتيجة هي:',['كتابة مسار المجلد الحالي داخل الملف out','عرض مسار المجلد الحالي على الشاشة (لأن pwd لا يقرأ من الدخل القياسي)','يحدث خطأ Command not found','تفريغ محتويات الملف out'],1,'صححنا الأمر هنا. المكتوب في الملف هو `pwd 1<out`، وهذا يعطي خطأ لا يوجد بين الخيارات. التفصيل في قسم «خطأ في ملف الأسئلة».','$ pwd < out\n/home/student\n$ pwd 1<out\nbash: pwd: write error: Bad file descriptor'],
+['b3','لإنشاء ملف نصي فارغ باسم file داخل المجلد dir الموجود في المجلد الحالي نستخدم:',['`touch dir/file`','`mkdir dir/file`','`cat file > dir`','`touch /dir/file`'],0,'المجلد dir في المجلد الحالي، إذن بدون شرطة في الأول.','$ cat file > dir\nbash: dir: Is a directory\n$ touch /dir/file\ntouch: cannot touch \'/dir/file\': No such file or directory'],
+['b3','لنسخ الملف text الموجود على سطح مكتب المستخدم الحالي إلى مجلد dir الموجود في المجلد الحالي نستخدم:',['`cp Desktop/text dir`','`cp dir Desktop/text`','`cp /Desktop/text dir`','`cp text/Desktop dir`'],0,'المصدر أولاً ثم الهدف. الهدف مجلد، فيبقى الاسم text.'],
+['b3','للانتقال إلى مجلد باسم work موجود على سطح مكتب المستخدم الحالي نستخدم التعليمة:',['`cd work/Desktop`','`cd Desktop/work`','`cd /Desktop/work`','`cd /work`'],1,'المجلد الخارجي أولاً: Desktop ثم work بداخله.'],
+['b3','في التابع `n=fork()`، عندما تحدث حالة فشل (فشل إنشاء العملية الابن)، فإن قيمة n تساوي:',['0','1','`-1`','رقم pid للعملية الأب'],2,'`-1` عند الفشل، و 0 عند الابن، ورقم الابن عند الأب.'],
+['b3','لحذف المجلد الفارغ test الموجود في المجلد الحالي نستخدم:',['`rmdir test`','`rm test`','`delete test`','`remove test`'],0,'`rm test` تعطي Is a directory، و delete و remove ليسا أمرين.'],
+
+['t1','نفّذت `cp file1 Desktop/file2` وسطح المكتب فارغ، ثم `ls Desktop`. ماذا يظهر؟',['file2','file1','file1 و file2','لا شيء'],0,'النسخة أخذت الاسم الجديد. الأصل file1 بقي في مجلدك.'],
+['t1','كتبت `cat > Desktop/text` بدل `cat Desktop/text`. ماذا يحصل؟',['يفرغ الملف وينتظر كتابتك','يظهر محتوى الملف','رسالة خطأ','ينسخ الملف'],0,'السهم الواحد يحذف القديم فوراً، حتى لو خرجت بـ `Ctrl+C`.'],
+['t2','ما رقم `rwxr--r--` ؟',['744','745','754','644'],0,'7 ثم 4 ثم 4.'],
+['t2','الأصغر حجماً أولاً مع التفاصيل:',['`ls -lSr`','`ls -lS`','`ls -lt`','`ls -ltr`'],0,'S تبدأ بالأكبر، و r تعكس.'],
+['sig','أي إشارة يرسلها الزر `Ctrl+\\` ؟',['SIGQUIT','SIGINT','SIGKILL','SIGTERM'],0,'`Ctrl+C` يرسل SIGINT، و kill العادي يرسل SIGTERM.'],
+['sig','أين نكتب التابع hand الذي تستدعيه signal؟',['فوق main','داخل main','داخل if الابن','في ملف signal.h'],0,'حتى يعرفه gcc قبل أن يصل إلى سطر signal.'],
+['sig','برنامج فيه `signal(SIGQUIT,hand)` فقط. ضغطنا `Ctrl+C`. ماذا يحصل؟',['ينتهي البرنامج','ينفذ hand','لا شيء','يظهر خطأ'],0,'ربطنا SIGQUIT وحدها. SIGINT بقيت على تصرفها العادي.'],
+['c1','برنامج signal بدون `while(1)` ولا أي انتظار. ماذا يحصل عند التشغيل؟',['ينتهي فوراً قبل أن تضغط','ينتظر الضغط','يطبع العبارة مرة','gcc يرفضه'],0,'بعد سطر signal يصل إلى نهاية main.'],
+['c1','المكتبة الخاصة بالتابع signal:',['signal.h','stdio.h','unistd.h','stdlib.h'],0,'نضيفها فوق مع stdio.h و unistd.h.'],
+['c2','طُبع: `Son: My Id=626 , My parent Id=625`. ما رقم الأب؟',['625','626','624','0'],0,'getppid عند الابن تعطي رقم الأب.'],
+['c2','في سطر الأب، ماذا ترجع `getppid()` ؟',['رقم bash','رقم الابن','0','رقم الأب نفسه'],0,'الأب شغّلته من الـ Terminal، فأبوه bash.'],
+['c3','نسينا قوسي الـ for حول printf و sleep. كم ثانية ينام الابن بالمجموع؟',['1','5','0','25'],0,'الـ for تأخذ سطر printf وحده. ثم ينفذ `sleep(1)` مرة واحدة.'],
+['c3','حذفنا wait من برنامج العد. متى تظهر جملة «انتهى الابن»؟',['في البداية، والابن ما زال يعد','بعد 5 ثوانٍ','لا تظهر','بعد الرقم 3'],0,'الأب لم يعد ينتظر، فيطبع من دون توقف.'],
+['c4','كتبنا `int s;` ولم نعط s قيمة، ثم بدأنا الجمع:',['المجموع غير مضمون','المجموع صحيح دائماً','gcc يرفض الكود','المجموع 0'],0,'قيمة المتحول المحلي قبل إعطائه قيمة غير معرّفة.'],
+['c4','لماذا طبع الأب 155 وليس 210 ؟',['لأن لكل عملية نسختها من s','لأن wait تصفّر s','لأن exit تحذف s','لأن الأب بدأ أولاً'],0,'210 هي 55 + 155، وتحصل لو كانت s مشتركة بينهما.'],
+['t3','ترجمت برنامج signal وشغّلته، ولا يرجع سطر الأوامر. ما المشكلة؟',['لا مشكلة، البرنامج ينتظر الضغط','الكود خطأ','نسيت gcc','الـ Terminal تعطل'],0,'`while(1)` تبقيه شغالاً. اضغط `Ctrl+\\` لترى العبارة، و `Ctrl+C` للخروج.'],
+['t3','كيف تتأكد من الخرج أن الأب انتظر الابن؟',['سطر الأب يظهر آخر شيء','سطر الأب يظهر أولاً','يظهر سطران فقط','تظهر كلمة wait'],0,'wait توقف الأب حتى ينتهي الابن.']
+],
+cards:[
+['`Ctrl+C` أي إشارة؟','SIGINT، رقمها 2'],['`Ctrl+\\` أي إشارة؟','SIGQUIT، رقمها 3'],['ربط `Ctrl+C` بالتابع hand','`signal(SIGINT,hand);`'],['شكل تابع المقاطعة','`void hand(int s){ ... }`'],['إبقاء البرنامج ينتظر','`while(1) pause();`'],
+['الأصغر حجماً أولاً','`ls -lSr`'],['رقم `rw-r-xr-x`','655'],['رقم `rwxr--r--`','744'],['cd وحدها','إلى `/home/student`'],['قيمة fork عند الفشل','`-1`'],['خرج pwd إلى ملف out','`pwd 1>out`'],['خطأ الأمر aa إلى ملف eout','`aa 2>eout`'],['مجموع 1 إلى 10، ومجموع 11 إلى 20','55، و 155'],['رقم كل ثانية','`sleep(1);` داخل الـ for مع القوسين']
+]};
+(()=>{const iso=s=>{s=s.split(/(`[^`]+`)/).map(p=>p[0]==='`'?'\u2066'+p.slice(1,-1)+'\u2069':p.replace(/[A-Za-z][\w =.&,;"%\-<>+]*(?:\([^()\u0600-\u06FF]*\)|\{[^\u0600-\u06FF]*\})+[;})]*/g,m=>'\u2066'+m+'\u2069')).join('');return /[\u0600-\u06FF\u2066]/.test(s)?s:'\u2066'+s+'\u2069'};DATA.why=DATA.why.map(a=>a.map(iso));DATA.cards=DATA.cards.map(a=>a.map(iso));DATA.quiz.forEach(q=>{q[1]=iso(q[1]);q[2]=q[2].map(iso);q[4]=iso(q[4])})})();
+</script>
+<script>
+/* Finds the code runs inside Arabic text that need a left-to-right wrapper: `cat >`, `-r`, `./k`, `n = fork()`, `Ctrl+C`, `D−`.
+   Returns [start, end] pairs. Plain words and sentence punctuation stay outside. Used by the page engine and by build.mjs. */
+const codeRuns=t=>{const out=[];
+  for(const m of t.matchAll(/[!-~−]+(?: [!-~−]+)*/g)){let at=m.index;
+    for(const piece of m[0].split(/(?<=[\w)][.:;!?]) (?=\S)/)){let s=piece,i=at;at+=piece.length+1;
+      for(let p=null;p!==s;){p=s;
+        const lead=s.match(/^(?:[,:;"'!?\s]+|[=+*\/−-] +)/)||(s[0]==='('&&!(s.includes(')')&&s.indexOf(')')<s.length-1)&&['(']);
+        if(lead){s=s.slice(lead[0].length);i+=lead[0].length}
+        s=s.replace(/(?: [=(]|[,:"'!?\s])+$/,'').replace(/\($/,'');
+        if(/\.$/.test(s)&&!/(^|[\s\/])\.+$/.test(s))s=s.slice(0,-1);
+        if(/;$/.test(s)&&!/[)\w];$/.test(s))s=s.slice(0,-1);
+        if(s.endsWith(')')&&s.split(')').length>s.split('(').length)s=s.slice(0,-1)}
+      if(s.length>1&&/[A-Za-z]|^[-+−]\d/.test(s)&&/[^A-Za-z0-9 ,]/.test(s))out.push([i,i+s.length])}}
+  return out};
+
+(()=>{
+'use strict';
+window.__errs=[];window.addEventListener('error',e=>{window.__errs.push(e.message);document.body.dataset.err=window.__errs.join(' | ')});
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const LEC=document.body.dataset.lecture;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k,d){try{const v=localStorage.getItem(`study:${LEC}:${k}`);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(`study:${LEC}:${k}`,JSON.stringify(v))}catch(e){}}};
+const gget=(k,d)=>{try{const v=localStorage.getItem('study:'+k);return v==null?d:v}catch(e){return d}}, gset=(k,v)=>{try{localStorage.setItem('study:'+k,v)}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const P={search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ focus:'<path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/>',
+ print:'<path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/>',key:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+ menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',play:'<path d="M7 4v16l13-8z" fill="currentColor"/>',pause:'<path d="M7 4h4v16H7zM13 4h4v16h-4z" fill="currentColor"/>',
+ next:'<path d="M15 6l-6 6 6 6"/>',prev:'<path d="M9 6l6 6-6 6"/>',restart:'<path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/>',
+ hand:'<path d="M8 13V5a2 2 0 0 1 4 0v6M12 11V4a2 2 0 0 1 4 0v7M16 11V7a2 2 0 0 1 4 0v7a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3-2l2 2"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',plug:'<path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/>',tree:'<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 5 16.5M12 11.5l7 5"/>',
+ wave:'<path d="M2 12h3l2-6 4 12 3-9 2 3h6"/>',route:'<circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/>',
+ game:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15 12h.01M18 13h.01"/>',bits:'<rect x="3" y="7" width="4" height="10" rx="1"/><rect x="10" y="7" width="4" height="10" rx="1"/><rect x="17" y="7" width="4" height="10" rx="1"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'};
+const icon=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
+$$('[data-i]').forEach(e=>e.outerHTML=icon(e.dataset.i));
+$('#bMenu').innerHTML=icon('menu');
+
+let tT;
+const hideToast=()=>$('#toast').classList.remove('show');
+function toast(msg,act,fn){$('#toastT').textContent=msg;const a=$('#toastA');a.innerHTML='';
+  if(act){const b=document.createElement('button');b.className='btn';b.textContent=act;b.onclick=()=>{fn();hideToast()};a.appendChild(b)}
+  $('#toast').classList.add('show');clearTimeout(tT);tT=setTimeout(hideToast,act?9000:2600)}
+
+function Seg(el,opts,val,onChange){el.setAttribute('role','radiogroup');let cur=String(val);
+  el.innerHTML=opts.map(([v,l])=>`<button type="button" role="radio" data-v="${esc(v)}">${l}</button>`).join('');
+  const btns=$$('button',el);
+  const set=(v,fire=true)=>{cur=String(v);btns.forEach(b=>{const on=b.dataset.v===cur;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1});
+    if(!btns.some(b=>b.tabIndex===0))btns[0].tabIndex=0;if(fire&&onChange)onChange(cur)};
+  btns.forEach((b,i)=>{b.onclick=()=>set(b.dataset.v);b.onkeydown=e=>{const d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(!d)return;e.preventDefault();e.stopPropagation();const n=btns[(i+d+btns.length)%btns.length];n.focus();set(n.dataset.v)}});
+  set(cur,false);return{set,get:()=>cur}}
+
+/* theme */
+const root=document.documentElement;
+function applyTheme(p){const d=p==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;root.dataset.theme=d;root.dataset.pref=p;
+  const lab={auto:'تلقائي',light:'فاتح',dark:'داكن'}[p];const b=$('#bTheme');b.innerHTML=icon(p==='auto'?'auto':p==='dark'?'moon':'sun');b.title=`المظهر: ${lab} (T)`;b.setAttribute('aria-label',`المظهر: ${lab}`)}
+function cycleTheme(){const o=['auto','light','dark'];const n=o[(o.indexOf(root.dataset.pref||'auto')+1)%3];gset('theme',n);applyTheme(n);toast('المظهر: '+{auto:'تلقائي حسب الجهاز',light:'فاتح',dark:'داكن'}[n])}
+applyTheme(root.dataset.pref||'auto');
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if((root.dataset.pref||'auto')==='auto')applyTheme('auto')});
+$('#bTheme').onclick=cycleTheme;
+
+/* sections, nav, progress */
+const secs=$$('section.sec');
+const masterable=secs.filter(s=>!s.hasAttribute('data-nomaster'));
+let done=store.get('done',null);
+if(!done)done={};
+const visited=store.get('visited',{});
+const qstats=store.get('quiz',{});
+const secTitle=s=>s.dataset.title;
+let g='',navH='';secs.forEach(s=>{if(s.dataset.group!==g){g=s.dataset.group;navH+=`<div class="navgrp">${g}</div>`}
+  const no=$('.no',s);navH+=`<a class="navlink" href="#${s.id}" data-s="${s.id}"><span class="st"></span><span class="n">${no?no.textContent:''}</span><span>${secTitle(s)}</span></a>`});
+$('#nav').innerHTML=navH;
+$('#mapGrid').innerHTML=secs.filter(s=>s.id!=='map').map(s=>`<a href="#${s.id}"><b>${$('.no',s).textContent} ${secTitle(s)}</b><span>${s.dataset.group}</span></a>`).join('');
+masterable.forEach(s=>{const f=document.createElement('div');f.className='sf';const ix=secs.indexOf(s),prev=secs[ix-1],next=secs[ix+1];
+  f.innerHTML=`<label class="switch"><input type="checkbox" data-master="${s.id}">أتقنت هذا القسم</label><span class="spacer"></span>`+
+   (prev?`<a class="btn quiet" href="#${prev.id}">${icon('prev')}${secTitle(prev)}</a>`:'')+(next?`<a class="btn" href="#${next.id}">${secTitle(next)}${icon('next')}</a>`:'');
+  s.appendChild(f)});
+$$('[data-master]').forEach(cb=>{cb.checked=!!done[cb.dataset.master];cb.onchange=()=>setDone(cb.dataset.master,cb.checked)});
+function setDone(id,v){done[id]=v;store.set('done',done);const cb=$(`[data-master="${id}"]`);if(cb)cb.checked=v;refresh();if(v)toast('أتقنت: '+secTitle($('#'+id)))}
+function secAcc(id){let r=0,w=0;DATA.quiz.forEach((q,i)=>{if(q[0]===id&&qstats[i]){r+=qstats[i].r;w+=qstats[i].w}});return{r,w}}
+const isWeak=id=>{const a=secAcc(id);return a.r+a.w>=2&&a.r/(a.r+a.w)<.7};
+function refresh(){const n=masterable.length,d=masterable.filter(s=>done[s.id]).length;
+  $('#mDone').textContent=`${d}/${n}`;$('#ring').style.strokeDashoffset=113.1*(1-d/n);$('#progbar').style.width=(d/n*100)+'%';
+  let R=0,W=0;Object.values(qstats).forEach(s=>{R+=s.r;W+=s.w});
+  $('#mQuiz').textContent=R+W?`دقة الاختبار: ${Math.round(R/(R+W)*100)}% من ${R+W} جواب`:'دقة الاختبار: لا يوجد بعد';
+  $$('.navlink').forEach(a=>{const id=a.dataset.s;a.classList.toggle('done',!!done[id]);a.classList.toggle('visited',!!visited[id]);
+    const wk=isWeak(id);a.classList.toggle('weak',wk);a.title=wk?'قسم ضعيف بالاختبار: راجعه':''})}
+refresh();
+let curId=secs[0].id;
+function setCur(id){if(!id||!$('#'+id))return;curId=id;const s=$('#'+id);secs.forEach(x=>x.classList.toggle('cur',x.id===id));
+  $$('.navlink').forEach(a=>a.classList.toggle('active',a.dataset.s===id));
+  $('#curTitle').textContent=($('.no',s)?$('.no',s).textContent+'  ':'')+secTitle(s);
+  if(!visited[id]){visited[id]=1;store.set('visited',visited);refresh()}store.set('pos',id)}
+const io=new IntersectionObserver(es=>{if(document.body.classList.contains('focus'))return;es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-35% 0px -60% 0px'});
+secs.forEach(s=>io.observe(s));
+setCur(curId);
+function go(id){const s=$('#'+id);if(!s)return;document.body.classList.remove('navopen');
+  if(document.body.classList.contains('focus')){setCur(id);scrollTo({top:0,behavior:'auto'})}else{s.scrollIntoView({behavior:RM?'auto':'smooth'});setCur(id)}
+  history.replaceState(null,'','#'+id)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!id||!$('#'+id))return;e.preventDefault();go(id)});
+const step=d=>{const i=secs.findIndex(s=>s.id===curId);go(secs[Math.min(secs.length-1,Math.max(0,i+d))].id)};
+$('#bMenu').onclick=()=>document.body.classList.toggle('navopen');$('#scrim').onclick=()=>document.body.classList.remove('navopen');
+function toggleFocus(){const on=document.body.classList.toggle('focus');$('#bFocus').setAttribute('aria-pressed',on);setCur(curId);if(on)scrollTo({top:0});else go(curId);toast(on?'وضع التركيز: قسم واحد بالشاشة. K للتالي، J للسابق، وزر القائمة يفتح الأقسام':'وضع التركيز متوقف')}
+$('#bFocus').onclick=toggleFocus;
+function setRecall(on){document.body.classList.toggle('recall',on);$('#bRecall').setAttribute('aria-pressed',on);
+  $$('[data-answer]').forEach(e=>{e.classList.remove('shown');if(on){e.tabIndex=0;e.setAttribute('role','button')}else{e.removeAttribute('tabindex');e.removeAttribute('role')}});gset('recall',on?'1':'0')}
+const toggleRecall=()=>{const on=!document.body.classList.contains('recall');setRecall(on);toast(on?'التسميع شغّال: اضغط أي جواب مخفي لتكشفه':'الأجوبة ظاهرة')};
+$('#bRecall').onclick=toggleRecall;
+if($('#cmpRecall'))$('#cmpRecall').onclick=()=>{setRecall(true);toast('التسميع شغّال. اضغط الخلايا بعد ما تقول الجواب')};
+document.addEventListener('click',e=>{if(!document.body.classList.contains('recall'))return;const a=e.target.closest('[data-answer]:not(.shown)');if(a){e.preventDefault();e.stopPropagation();a.classList.add('shown')}},true);
+document.addEventListener('keydown',e=>{const t=e.target;if((e.key==='Enter'||e.key===' ')&&t.matches&&t.matches('[data-answer]:not(.shown)')&&document.body.classList.contains('recall')){e.preventDefault();t.classList.add('shown')}});
+if(gget('recall','0')==='1')setRecall(true);
+$('#bPrint').onclick=()=>window.print();
+addEventListener('beforeprint',()=>$$('details').forEach(d=>{d.dataset.wo=d.open?'1':'0';d.open=true}));
+addEventListener('afterprint',()=>$$('details').forEach(d=>{if(d.dataset.wo)d.open=d.dataset.wo==='1'}));
+
+/* overlays + palette */
+const openOv=id=>$('#'+id).classList.add('open'), closeAll=()=>$$('.ov').forEach(o=>o.classList.remove('open'));
+$$('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))closeAll()}));
+$('#bHelp').onclick=()=>openOv('help');
+const norm=s=>s.toLowerCase().replace(/[ً-ْٰـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+const IDX=[];secs.forEach(s=>{IDX.push({t:secTitle(s),sub:'قسم',id:s.id});$$('h3,.card h4,.fix h4,.lab-h .ttl',s).forEach(h=>IDX.push({t:h.textContent.trim(),sub:secTitle(s),el:h}))});
+DATA.why.forEach(w=>IDX.push({t:w[0],sub:'علّل وقارن',why:w[0]}));DATA.cards.forEach((c,i)=>IDX.push({t:c[0]+': '+c[1].slice(0,70),sub:'بطاقة حفظ',card:i}));
+IDX.forEach(x=>x.n=norm(x.t+' '+x.sub));
+let palSel=0,palList=[];
+function palRender(){const terms=norm($('#palIn').value.trim()).split(/\s+/).filter(Boolean);
+  palList=(terms.length?IDX.filter(x=>terms.every(t=>x.n.includes(t))):IDX.filter(x=>x.sub==='قسم')).slice(0,14);palSel=0;
+  $('#palRes').innerHTML=palList.length?palList.map((x,i)=>`<button data-i="${i}" class="${i?'':'on'}">${esc(x.t)}<small>${esc(x.sub)}</small></button>`).join(''):'<p class="muted" style="padding:8px 12px">ما في نتيجة. جرّب كلمة أقصر.</p>';
+  $$('#palRes button').forEach(b=>b.onclick=()=>palGo(+b.dataset.i))}
+function flash(el){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
+function palGo(i){const x=palList[i];if(!x)return;closeAll();
+  if(x.id)return go(x.id);
+  if(x.why){go('why');const d=$$('#whyList details').find(d=>$('summary',d).textContent===x.why);if(d){d.open=true;setTimeout(()=>{d.scrollIntoView({block:'center'});flash(d)},RM?0:450)}return}
+  if(x.card!=null){go('cards');deckJump(x.card);return}
+  go(x.el.closest('section').id);setTimeout(()=>{x.el.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});flash(x.el)},RM?0:450)}
+function openPal(){openOv('pal');$('#palIn').value='';palRender();setTimeout(()=>$('#palIn').focus(),20)}
+$('#bSearch').onclick=openPal;$('#palIn').oninput=palRender;
+$('#palIn').onkeydown=e=>{const bs=$$('#palRes button');if(!bs.length)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();palSel=(palSel+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach((b,i)=>b.classList.toggle('on',i===palSel));bs[palSel].scrollIntoView({block:'nearest'})}if(e.key==='Enter'){e.preventDefault();palGo(palSel)}};
+
+/* keyboard */
+let keyScope=null;
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPal();return}
+  if(e.key==='Escape'){closeAll();document.body.classList.remove('navopen');return}
+  if($('.ov.open'))return;
+  const t=e.target instanceof Element?e.target:document.body;if(t.matches('input,select,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;
+  const inBtn=t.matches('button,a,[role=button],[role=radio]');
+  if(keyScope&&keyScope(e,inBtn))return;
+  const k=e.key.toLowerCase();
+  if(k==='j')step(-1);else if(k==='k')step(1);else if(k==='t')cycleTheme();else if(k==='f')toggleFocus();else if(k==='h')toggleRecall();
+  else if(k==='m'){if(!$('#'+curId).hasAttribute('data-nomaster'))setDone(curId,!done[curId])}
+  else if(k==='/'){e.preventDefault();openPal()}else if(e.key==='?')openOv('help')});
+
+/* questions */
+function renderQ(host,q,{feedback=true,onAnswer}={}){const order=shuffle([0,1,2,3]);
+  host.innerHTML=`<div class="qq">${esc(q[1])}</div><div class="opts">${order.map((k,i)=>`<button class="opt" data-k="${k}"><span class="k">${i+1}</span><span>${esc(q[2][k])}</span></button>`).join('')}</div><div class="fb" aria-live="polite"></div>`;
+  let answered=false;
+  const pick=b=>{if(answered)return;answered=true;const k=+b.dataset.k,ok=k===q[3];
+    if(feedback){b.classList.add(ok?'ok':'no');if(!ok)$$('.opt',host).find(x=>+x.dataset.k===q[3]).classList.add('ok');
+      const fb=$('.fb',host);fb.className='fb '+(ok?'ok':'no');fb.innerHTML=`<b class="h">${ok?'صح':'الجواب: '+esc(q[2][q[3]])}</b>${esc(q[4])}`}
+    else b.classList.add('sel');
+    $$('.opt',host).forEach(x=>x.disabled=true);onAnswer&&onAnswer(ok,k)};
+  $$('.opt',host).forEach(b=>b.onclick=()=>pick(b));
+  return{pickNum:n=>{const b=$$('.opt',host)[n-1];if(b)pick(b)}}}
+function record(i,ok){const s=qstats[i]||{r:0,w:0};ok?s.r++:s.w++;qstats[i]=s;store.set('quiz',qstats);refresh()}
+
+/* mini-checks */
+masterable.forEach(s=>{const pool=DATA.quiz.map((q,i)=>[q,i]).filter(([q])=>q[0]===s.id);if(pool.length<2)return;
+  const box=document.createElement('div');box.className='mc no-print';s.insertBefore(box,$('.sf',s));
+  const run=()=>{const pick=shuffle(pool).slice(0,2);let got=0,n=0;
+    box.innerHTML=`<div class="mch"><b>تحقق سريع</b><span class="muted small">جاوب السؤالين صح ليتعلّم القسم «متقن».</span><span class="spacer"></span><button class="btn quiet" data-re>أسئلة أخرى</button></div><div class="mcq"></div><div class="mcq"></div><div class="mcr" aria-live="polite"></div>`;
+    $('[data-re]',box).onclick=run;
+    $$('.mcq',box).forEach((h,j)=>renderQ(h,pick[j][0],{onAnswer:ok=>{record(pick[j][1],ok);n++;if(ok)got++;if(n===2){
+      $('.mcr',box).innerHTML=got===2?`<span class="verdict ok">2 من 2. علّمت القسم «متقن».</span>`:`<span class="verdict no">${got} من 2. راجع القسم ثم جرّب أسئلة أخرى.</span>`;if(got===2&&!done[s.id])setDone(s.id,true)}}}))};
+  run()});
+
+/* mini games */
+function miniGame(host,scoreEl,items,optsFor){let order=shuffle(items),i=0,sc=0,an=0;
+  const show=()=>{const [q,a,e]=order[i];const opts=optsFor(a);
+    host.innerHTML=`<div class="qmeta">${i+1} من ${order.length}</div><div class="qq">${q}</div><div class="opts">${opts.map((o,j)=>`<button class="opt" data-o="${o}"><span class="k">${j+1}</span><span class="en">${o}</span></button>`).join('')}</div><div class="fb" aria-live="polite"></div><div class="row end"><button class="btn" data-nx disabled>التالي</button></div>`;
+    const nx=$('[data-nx]',host);
+    $$('.opt',host).forEach(b=>b.onclick=()=>{const ok=b.dataset.o===a;an++;if(ok)sc++;b.classList.add(ok?'ok':'no');if(!ok)$$('.opt',host).find(x=>x.dataset.o===a).classList.add('ok');
+      $$('.opt',host).forEach(x=>x.disabled=true);const fb=$('.fb',host);fb.className='fb '+(ok?'ok':'no');fb.innerHTML=`<b class="h">${ok?'صح':'الجواب: '+a}</b>${e}`;
+      scoreEl.textContent=`${sc} من ${an}`;nx.disabled=false;nx.focus({preventScroll:true})});
+    nx.onclick=()=>{i++;if(i>=order.length){host.innerHTML=`<p class="qq">انتهت الجولة: ${sc} من ${an}.</p><button class="btn pri" data-again>جولة جديدة</button>`;$('[data-again]',host).onclick=()=>{order=shuffle(items);i=0;sc=0;an=0;scoreEl.textContent='';show()};return}show()}};
+  show()}
+/* minic: a tiny C compiler and a process machine, enough for fork/wait/exit/kill exercises.
+   MiniC.compile(src) -> {ok, errors:[{line,msg}], warnings:[{line,fn}], code, lines}
+   new Machine({pid, bash}) -> load(prog), step(pid), kill(pid,sig), tick(sec). Values follow real Linux (checked with gcc on Ubuntu 22.04). */
+const MiniC=(()=>{
+const HEAD={fork:'unistd.h',getpid:'unistd.h',getppid:'unistd.h',sleep:'unistd.h',exit:'stdlib.h',wait:'sys/wait.h',printf:'stdio.h',kill:'signal.h',signal:'signal.h',pause:'unistd.h'};
+const SIGN={SIGHUP:1,SIGINT:2,SIGQUIT:3,SIGKILL:9,SIGUSR1:10,SIGUSR2:12,SIGTERM:15,SIG_DFL:0,SIG_IGN:1};
+const ARGC={fork:[0,0],getpid:[0,0],getppid:[0,0],sleep:[1,1],exit:[1,1],wait:[1,1],kill:[2,2],signal:[2,2],pause:[0,0],printf:[1,99]};
+function lex(src){const T=[],heads=[],errs=[];let i=0,line=1;
+  const push=(t,v)=>T.push({t,v,line});
+  while(i<src.length){const c=src[i];
+    if(c==='\n'){line++;i++;continue}
+    if(/\s/.test(c)){i++;continue}
+    if(src.startsWith('//',i)){while(i<src.length&&src[i]!=='\n')i++;continue}
+    if(src.startsWith('/*',i)){const e=src.indexOf('*/',i+2);const s=src.slice(i,e<0?src.length:e+2);line+=(s.match(/\n/g)||[]).length;i+=s.length;continue}
+    if(c==='#'){let e=src.indexOf('\n',i);if(e<0)e=src.length;const d=src.slice(i,e);const m=d.match(/^#\s*include\s*[<"]\s*([^>"\s]+)\s*[>"]/);
+      if(m){if(/^(stdio|stdlib|unistd|string|signal|errno|sys\/types|sys\/wait|wait)\.h$/.test(m[1]))heads.push(m[1]==='wait.h'?'sys/wait.h':m[1]);else errs.push({line,msg:`fatal error: ${m[1]}: No such file or directory`})}
+      else if(!/^#\s*define/.test(d))errs.push({line,msg:'error: invalid preprocessing directive'});i=e;continue}
+    if(c==='"'){let s='',j=i+1;while(j<src.length&&src[j]!=='"'&&src[j]!=='\n'){if(src[j]==='\\'){const x=src[j+1];s+={n:'\n',t:'\t','\\':'\\','"':'"','0':''}[x]??x;j+=2}else s+=src[j++]}
+      if(src[j]!=='"'){errs.push({line,msg:'error: missing terminating " character'});i=j;continue}push('str',s);i=j+1;continue}
+    if(/[“”‘’]/.test(c)){errs.push({line,msg:`error: stray '${c}' in program`});i++;continue}
+    if(/\d/.test(c)){const m=src.slice(i).match(/^\d+/)[0];push('num',+m);i+=m.length;continue}
+    if(/[A-Za-z_]/.test(c)){const m=src.slice(i).match(/^\w+/)[0];push('id',m);i+=m.length;continue}
+    const o=['==','!=','<=','>=','&&','||','++','--','+=','-=','*=','/='].find(o=>src.startsWith(o,i))||c;
+    if(o.length===1&&!'(){}[];,=<>+-*/%!&|'.includes(o)){errs.push({line,msg:`error: stray '${o}' in program`});i++;continue}
+    push('op',o);i+=o.length}
+  T.push({t:'eof',v:'end of input',line});return{T,heads,errs}}
+
+function compile(src){const L=lex(src),T=L.T,errors=[...L.errs],warnings=[],code=[],fns={};let decl=new Set(),p=0,loops=[],entry=0;
+  const bail=m=>{throw m};
+  const peek=v=>T[p].t!=='str'&&T[p].v===v, at=()=>T[p];
+  const show=t=>t.t==='eof'?'end of input':t.t==='str'?'string constant':t.t==='num'?'numeric constant':`'${t.v}' token`;
+  const need=v=>{if(peek(v))return T[p++];const prev=T[p-1]||T[0];bail({line:v===';'||v===')'||v==='}'?prev.line:at().line,msg:`error: expected '${v}' ${at().t==='eof'?'at':'before'} ${at().t==='id'?`'${at().v}'`:show(at())}`})};
+  const emit=(op,a,b)=>code.push({op,a,b})-1;
+  const warn=(fn,line)=>{const h=HEAD[fn];if(h&&!L.heads.includes(h)&&!warnings.some(w=>w.fn===fn))warnings.push({line,fn,head:h})};
+  function primary(){const t=at();
+    if(t.t==='num'){p++;emit('PUSH',t.v);return}
+    if(t.t==='str'){p++;emit('PUSH',t.v);return}
+    if(peek('(')){p++;expr();need(')');return}
+    if(t.t==='id'){p++;
+      if(t.v==='NULL'){emit('PUSH',0);return}
+      if(peek('(')){p++;let n=0;if(!peek(')'))do{assign();n++}while(peek(',')&&++p);need(')');
+        if(fns[t.v]){emit('CALLF',t.v,n);return}
+        if(!ARGC[t.v])bail({line:t.line,msg:`undefined reference to '${t.v}'`,link:1});
+        const[a,b]=ARGC[t.v];if(n<a||n>b){if(!(t.v==='sleep'||t.v==='exit')||n)bail({line:t.line,msg:`error: too ${n<a?'few':'many'} arguments to function '${t.v}'`});bail({line:t.line,msg:`error: too few arguments to function '${t.v}'`})}
+        warn(t.v,t.line);emit('CALL',t.v,n);return}
+      if(!decl.has(t.v)&&t.v in SIGN&&(L.heads.includes('signal.h')||L.heads.includes('sys/wait.h'))){emit('PUSH',SIGN[t.v]);return}
+      if(!decl.has(t.v)&&fns[t.v]){emit('PUSH',{fn:t.v});return}
+      if(!decl.has(t.v))bail({line:t.line,msg:`error: '${t.v}' undeclared (first use in this function)`});
+      if(peek('++')||peek('--')){const d=T[p++].v==='++'?1:-1;emit('LOAD',t.v);emit('LOAD',t.v);emit('PUSH',d);emit('BIN','+');emit('STORE',t.v);emit('POP');return}
+      emit('LOAD',t.v);return}
+    bail({line:t.line,msg:`error: expected expression before ${t.t==='id'?`'${t.v}'`:show(t)}`})}
+  function unary(){if(peek('-')){p++;unary();emit('NEG');return}if(peek('+')){p++;unary();return}if(peek('!')){p++;unary();emit('NOT');return}
+    if(peek('&')){p++;const t=at();if(t.t!=='id')bail({line:t.line,msg:"error: lvalue required as unary '&' operand"});if(!decl.has(t.v))bail({line:t.line,msg:`error: '${t.v}' undeclared (first use in this function)`});p++;emit('PUSH',{ref:t.v});return}
+    if(peek('++')||peek('--')){const d=T[p++].v==='++'?1:-1,t=at();if(t.t!=='id'||!decl.has(t.v))bail({line:t.line,msg:'error: lvalue required'});p++;emit('LOAD',t.v);emit('PUSH',d);emit('BIN','+');emit('STORE',t.v);return}
+    primary()}
+  const LV=[['||'],['&&'],['==','!='],['<','>','<=','>='],['+','-'],['*','/','%']];
+  function bin(l){if(l===LV.length)return unary();bin(l+1);while(at().t==='op'&&LV[l].includes(at().v)){const o=T[p++].v;
+      if(l<2){/* short circuit */emit('BOOL');const j=emit(o==='&&'?'JZK':'JNZK');emit('POP');bin(l+1);emit('BOOL');code[j].a=code.length}
+      else{bin(l+1);emit('BIN',o)}}}
+  function assign(){const t=at(),n=T[p+1];if(t.t==='id'&&n&&n.t==='op'&&['=','+=','-=','*=','/='].includes(n.v)){if(!decl.has(t.v))bail({line:t.line,msg:`error: '${t.v}' undeclared (first use in this function)`});
+      p+=2;if(n.v!=='='){emit('LOAD',t.v);assign();emit('BIN',n.v[0])}else assign();emit('STORE',t.v);return}bin(0)}
+  function expr(){assign();while(peek(',')){p++;emit('POP');assign()}}
+  const line=l=>emit('LINE',l);
+  function decls(){p++;do{const t=at();if(t.t!=='id')bail({line:t.line,msg:`error: expected identifier before ${show(t)}`});p++;decl.add(t.v);emit('DECL',t.v);if(peek('=')){p++;assign();emit('STORE',t.v);emit('POP')}}while(peek(',')&&++p);need(';')}
+  function stmt(){const t=at();
+    if(t.t==='eof')bail({line:T[p-1].line,msg:'error: expected declaration or statement at end of input'});
+    if(peek('{')){p++;while(!peek('}'))stmt();p++;return}
+    if(peek(';')){p++;return}
+    if(peek('int')){line(t.line);decls();return}
+    if(peek('if')){p++;line(t.line);need('(');expr();need(')');const j=emit('JZ');stmt();if(peek('else')){p++;const k=emit('JMP');code[j].a=code.length;stmt();code[k].a=code.length}else code[j].a=code.length;return}
+    if(peek('else'))bail({line:t.line,msg:"error: 'else' without a previous 'if'"});
+    if(peek('while')){p++;const s=code.length;line(t.line);need('(');expr();need(')');const j=emit('JZ');loops.push([]);stmt();emit('JMP',s);code[j].a=code.length;loops.pop().forEach(b=>code[b].a=code.length);return}
+    if(peek('for')){p++;line(t.line);need('(');if(peek('int'))decls();else{if(!peek(';')){expr();emit('POP')}need(';')}
+      const s=code.length;line(t.line);let j=-1;if(!peek(';')){expr();j=emit('JZ')}need(';');
+      const save=code.length;if(!peek(')')){expr();emit('POP')}const inc=code.splice(save);need(')');loops.push([]);const bodyAt=code.length;stmt();
+      const off=code.length-bodyAt;inc.forEach(c=>{if(/^J/.test(c.op))c.a+=off;code.push(c)});emit('JMP',s);if(j>=0)code[j].a=code.length;loops.pop().forEach(b=>code[b].a=code.length);return}
+    if(peek('break')){p++;line(t.line);if(!loops.length)bail({line:t.line,msg:'error: break statement not within loop or switch'});loops[loops.length-1].push(emit('JMP'));need(';');return}
+    if(peek('return')){p++;line(t.line);if(peek(';'))emit('PUSH',0);else expr();emit('RET');need(';');return}
+    line(t.line);expr();emit('POP');need(';')}
+  /* functions other than main, such as a signal handler; a line like void hand(int s); is a prototype */
+  function func(){p++;const nm=T[p++].v,ps=[];need('(');while(!peek(')')){if(at().t==='eof')need(')');if(at().t==='id'&&!['int','void'].includes(at().v))ps.push(at().v);p++}p++;
+    const f=fns[nm]=fns[nm]||{line:at().line};if(peek(';')){p++;return}
+    decl=new Set(ps);f.ps=ps;f.pc=code.length;need('{');while(!peek('}'))stmt();line(T[p++].line);emit('PUSH',0);emit('RET');decl=new Set()}
+  const funcs=()=>{while(['int','void'].includes(at().v)&&T[p+1].t==='id'&&T[p+1].v!=='main'&&T[p+2].v==='(')func()};
+  try{funcs();while(!peek('main')){const t=at();if(t.t==='eof')bail({line:t.line,msg:"undefined reference to 'main'",link:1});if(!['int','void'].includes(t.v))bail({line:t.line,msg:`error: expected declaration before ${t.t==='id'?`'${t.v}'`:show(t)}`});p++}
+    p++;need('(');while(!peek(')')){if(at().t==='eof')need(')');p++}p++;entry=code.length;
+    if(!peek('{'))need('{');p++;
+    while(!peek('}'))stmt();const end=T[p++].line;line(end);emit('PUSH',0);emit('RET');funcs();
+    const nb=Object.keys(fns).find(k=>fns[k].pc==null);if(nb)bail({line:fns[nb].line,msg:`undefined reference to '${nb}'`,link:1});
+    if(at().t!=='eof')bail({line:at().line,msg:`error: expected identifier or '(' before ${at().t==='id'?`'${at().v}'`:show(at())}`})}
+  catch(e){if(!e.msg)throw e;errors.push(e)}
+  return{ok:!errors.length,errors,warnings,code,entry,fns,lines:src.split('\n'),src}}
+
+class Machine{
+  constructor({pid=5301,bash=4796,init=1}={}){this.next=pid;this.bash=bash;this.init=init;this.procs=[];this.out=[];this.clock=0;this.limit=64}
+  load(prog){this.prog=prog;const r=this.mk(this.bash,prog.entry||0,[],{});r.root=true;this.settle(r);return r}
+  mk(ppid,pc,stack,vars){const p={pid:this.next++,ppid,pc,stack,vars,state:'ready',line:0,status:null,gen:0,kids:0,label:'',sig:{},fr:[]};this.procs.push(p);return p}
+  get(pid){return this.procs.find(p=>p.pid===pid)}
+  alive(){return this.procs.filter(p=>!['zombie','dead'].includes(p.state))}
+  settle(p){/* run up to the next LINE marker so that p.line is the line about to run */
+    const c=this.prog.code;while(p.state==='ready'&&c[p.pc].op!=='LINE'){const r=this.op(p,c[p.pc]);if(r==='block')break}
+    if(p.state==='ready'&&c[p.pc].op==='LINE')p.line=c[p.pc].a}
+  step(pid){const p=this.get(pid);if(!p||p.state!=='ready')return[];this.ev=[];const c=this.prog.code;p.ran=p.line;if(c[p.pc].op==='LINE')p.pc++;this.settle(p);return this.ev}
+  op(p,i){const S=p.stack;p.pc++;switch(i.op){
+    case'LINE':break;case'PUSH':S.push(i.a);break;case'POP':S.pop();break;
+    case'DECL':p.vars[i.a]=null;break;
+    case'LOAD':S.push(p.vars[i.a]??0);break;
+    case'STORE':p.vars[i.a]=S[S.length-1];this.ev&&this.ev.push({k:'set',pid:p.pid,name:i.a,v:p.vars[i.a]});break;
+    case'NEG':S.push(-S.pop());break;case'NOT':S.push(S.pop()?0:1);break;case'BOOL':S.push(S.pop()?1:0);break;
+    case'BIN':{const b=S.pop(),a=S.pop();S.push({'+':a+b,'-':a-b,'*':a*b,'/':b?Math.trunc(a/b):0,'%':b?a%b:0,'==':+(a===b),'!=':+(a!==b),'<':+(a<b),'>':+(a>b),'<=':+(a<=b),'>=':+(a>=b)}[i.a]);break}
+    case'JMP':p.pc=i.a;break;case'JZ':{const v=S.pop();this.ev&&this.ev.push({k:'cond',pid:p.pid,v:!!v});if(!v)p.pc=i.a;break}
+    case'JZK':if(!S[S.length-1])p.pc=i.a;break;case'JNZK':if(S[S.length-1])p.pc=i.a;break;
+    case'CALLF':this.frame(p,this.prog.fns[i.a],S.splice(S.length-i.b,i.b),{push:1});break;
+    case'RET':if(p.fr.length)return this.unframe(p,S.pop());this.exit(p,S.pop()||0,'return');break;
+    case'CALL':return this.call(p,i)}}
+  call(p,i){const A=p.stack.splice(p.stack.length-i.b,i.b),S=p.stack,E=e=>this.ev&&this.ev.push({pid:p.pid,...e});
+    switch(i.a){
+    case'getpid':S.push(p.pid);break;case'getppid':S.push(p.ppid);E({k:'ppid',v:p.ppid,orphan:p.orphan});break;
+    case'printf':{let n=1;const t=String(A[0]).replace(/%(d|i|u|s|c|%)/g,(m,x)=>x==='%'?'%':String(A[n++]??0));this.out.push({pid:p.pid,t});E({k:'print',t});S.push(t.length);break}
+    case'fork':{if(this.alive().length>=this.limit){S.push(-1);E({k:'forkfail'});break}
+      const c=this.mk(p.pid,p.pc,[...S,0],{...p.vars});c.sig={...p.sig};c.fr=p.fr.map(f=>({...f,vars:{...f.vars}}));c.gen=p.gen+1;p.kids++;S.push(c.pid);E({k:'fork',child:c.pid});const ev=this.ev;this.settle(c);this.ev=ev;break}
+    case'exit':this.exit(p,A[0],'exit');break;
+    case'sleep':p.state='sleeping';p.wake=this.clock+Number(A[0]);S.push(0);E({k:'sleep',v:A[0]});return'block';
+    case'wait':{const kids=this.procs.filter(q=>q.ppid===p.pid&&q.state!=='dead');
+      if(!kids.length){S.push(-1);E({k:'waitfail'});break}
+      const z=kids.find(q=>q.state==='zombie');if(z){this.reap(p,z,A[0]);break}
+      p.state='waiting';p.ref=A[0];E({k:'wait'});return'block'}
+    case'signal':{const h=A[1];p.sig={...p.sig,[A[0]]:h&&h.fn?h.fn:h===1?1:0};S.push(0);E({k:'signal',sig:A[0],fn:h&&h.fn});break}
+    case'pause':p.state='paused';S.push(-1);E({k:'pause'});return'block';
+    case'kill':{const ev=this.ev;S.push(0);this.kill(A[0],A[1]);this.ev=ev;break}}}
+  frame(p,f,A,o){p.fr.push({pc:p.pc,vars:p.vars,...o});p.vars=Object.fromEntries(f.ps.map((n,i)=>[n,A[i]??0]));p.pc=f.pc}
+  /* back from a function. A wait that a signal interrupted goes on waiting; sleep and pause do not (real Linux, signal() with SA_RESTART) */
+  unframe(p,v){const f=p.fr.pop();p.pc=f.pc;p.vars=f.vars;this.ev&&this.ev.push({k:'ret',pid:p.pid,sig:f.sig});if(f.push)p.stack.push(v);
+    if(f.st==='waiting'){const z=this.procs.find(q=>q.ppid===p.pid&&q.state==='zombie');if(z)this.reap(p,z,p.ref);else{p.state='waiting';return'block'}}}
+  reap(p,z,ref){z.state='dead';if(ref&&ref.ref)p.vars[ref.ref]=z.status;p.stack.push(z.pid);this.ev&&this.ev.push({k:'reap',pid:p.pid,child:z.pid,v:z.status,name:ref&&ref.ref})}
+  end(p,status){p.state='zombie';p.status=status;
+    this.procs.forEach(q=>{if(q.ppid===p.pid&&q.state!=='dead'){q.ppid=this.init;q.orphan=true;if(q.state==='zombie')q.state='dead';else this.ev&&this.ev.push({k:'orphan',pid:q.pid})}});
+    const d=this.get(p.ppid);if(d&&d.state==='waiting'){d.state='ready';this.reap(d,p,d.ref);this.settle(d)}
+    else if(!d||['zombie','dead'].includes(d.state))p.state='dead'}
+  exit(p,v,how){const st=(v&255)<<8;this.ev&&this.ev.push({k:'exit',pid:p.pid,v,st,how});p.how={t:'exit',v:v&255};this.end(p,st)}
+  kill(pid,sig=15){const p=this.get(pid);if(!p||['zombie','dead'].includes(p.state))return false;if(!sig)return true;this.ev=[];const h=sig!==9&&p.sig[sig];if(h===1)return true;
+    if(h){this.ev.push({k:'caught',pid,sig,fn:h});this.frame(p,this.prog.fns[h],[sig],{sig,st:p.state});p.state='ready';this.settle(p);return true}
+this.ev.push({k:'kill',pid,sig});p.how={t:'kill',v:sig};this.end(p,sig);return true}
+  tick(dt){this.clock+=dt;this.procs.forEach(p=>{if(p.state==='sleeping'&&p.wake<=this.clock+1e-9){p.state='ready';this.settle(p)}})}
+  /* run to the end; order(list) picks who goes next. Returns text. */
+  run(order=l=>l[0],max=20000){while(max--){const r=this.procs.filter(p=>p.state==='ready');if(!r.length){const s=this.procs.filter(p=>p.state==='sleeping');if(!s.length)break;this.tick(Math.min(...s.map(p=>p.wake))-this.clock);continue}this.step(order(r).pid)}return this.out.map(o=>o.t).join('')}
+}
+return{compile,Machine,HEAD}})();
+
+/* shell: a small fake Linux (files, permissions, processes, gcc) used by the Term widget. No DOM here, so node can test it. */
+const SIGS='HUP INT QUIT ILL TRAP ABRT BUS FPE KILL USR1 SEGV USR2 PIPE ALRM TERM STKFLT CHLD CONT STOP TSTP TTIN TTOU URG XCPU XFSZ VTALRM PROF WINCH IO PWR SYS'.split(' ');
+const MAN={ls:'ls [OPTION]... [FILE]...\n  -a  do not ignore entries starting with .\n  -l  use a long listing format\n  -n  like -l, but list numeric user and group IDs\n  -r  reverse order while sorting\n  -t  sort by time, newest first\n  -S  sort by file size, largest first\n  -d  list directories themselves, not their contents',
+ chmod:'chmod MODE[,MODE]... FILE...\n  who: u g o a   operator: + - =   permission: r w x\n  or an octal number such as 654',rm:'rm [OPTION]... FILE...\n  -r  remove directories and their contents recursively\n  -f  ignore nonexistent files',cp:'cp [OPTION]... SOURCE DEST\n  -r  copy directories recursively',
+ mv:'mv SOURCE DEST\n  Rename SOURCE to DEST, or move SOURCE to DIRECTORY.',kill:'kill [-SIGNAL] PID...\n  -l  list signal names\n  default signal: 15 (TERM)',gcc:'gcc [-o OUTFILE] FILE.c\n  default output file: a.out',ps:'ps [OPTION]\n  -ef  every process, with the parent PID (PPID)'};
+const COMMANDS='pwd ls cd mkdir rmdir touch cat cp mv rm chmod echo ps kill gcc gedit man clear whoami history help'.split(' ');
+const esc0=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+class FakeOS{
+  constructor(init){this.pid=2600+(Math.random()*300|0);this.user='student';this.jobs=[];this.machines=[];this.shells=[];this.T=Date.now()-864e5;
+    this.root=this.dir(0o755,'root');for(const d of['bin','boot','etc','home','tmp','usr'])this.root.kids[d]=this.dir(0o755,'root');
+    const h=this.root.kids.home.kids.student=this.dir();for(const d of['Desktop','Documents','Downloads'])h.kids[d]=this.dir();
+    if(init)init(this)}
+  now(){return this.T+=61e3}
+  dir(mode=0o775,owner='student'){return{d:1,mode,owner,kids:{},m:this.now()}}
+  file(text='',mode=0o664){return{d:0,mode,owner:'student',text,m:this.now()}}
+  abs(p,cwd){if(p==='~'||p.startsWith('~/'))p='/home/student'+p.slice(1);if(p[0]!=='/')p=cwd+'/'+p;const o=[];for(const s of p.split('/')){if(!s||s==='.')continue;if(s==='..')o.pop();else o.push(s)}return'/'+o.join('/')}
+  can(n,b){const s=n.owner===this.user?6:0;return!!((n.mode>>s)&b)}
+  /* walk: {n,par,name} or {e:message} */
+  walk(abs){let n=this.root,par=null,name='';for(const s of abs.split('/').filter(Boolean)){if(!n)return{e:'No such file or directory'};if(!n.d)return{e:'Not a directory'};if(!this.can(n,1))return{e:'Permission denied'};par=n;name=s;n=n.kids[name]}return{n,par,name}}
+  get(abs){const r=this.walk(abs);return r.e?null:r.n}
+  put(abs,node){const r=this.walk(abs);if(!r.e&&r.par){r.par.kids[r.name]=node;r.par.m=this.now()}return node}
+  /* helpers for task checks; paths are relative to /home/student */
+  has(p){return this.get(this.abs(p,'/home/student'))||null}
+  text(p){const n=this.has(p);return n&&!n.d?n.text:null}
+  mode(p){const n=this.has(p);return n?(n.mode&0o777).toString(8).padStart(3,'0'):null}
+  procs(){const L=[{pid:1,ppid:0,cmd:'init',tty:'?'}];this.shells.forEach((s,i)=>L.push({pid:s.pid,ppid:1,cmd:'bash',tty:'pts/'+i,sh:s}));
+    this.jobs.forEach(j=>L.push({pid:j.pid,ppid:j.sh.pid,cmd:j.cmd,tty:'pts/'+this.shells.indexOf(j.sh),job:j}));
+    this.machines.forEach(m=>m.procs.forEach(p=>{if(p.state!=='dead')L.push({pid:p.pid,ppid:p.ppid,cmd:m.name+(p.state==='zombie'?' <defunct>':''),tty:'pts/'+this.shells.indexOf(m.sh),m,p})}));return L}
+  kill(pid,sig){const q=this.procs().find(p=>p.pid===pid);if(!q)return'No such process';if(pid===1)return'Operation not permitted';if(!sig)return'';
+    if(q.m){if(q.p===q.m.procs[0])q.m.killed=sig;q.m.kill(pid,sig);this.flush(q.m)}
+    else if(q.job){this.jobs=this.jobs.filter(j=>j!==q.job);q.job.done&&q.job.done(sig)}
+    else if(q.sh&&sig===9)q.sh.print('\n[أغلقت bash تبع هذه النافذة، وفتحنا واحدة جديدة]\n','err');
+    return''}
+  flush(m){while(m.seen<m.out.length)m.sh.print(m.out[m.seen++].t,'out');const r=m.procs[0];
+    if(!m.rootDone&&['zombie','dead'].includes(r.state)){m.rootDone=true;if(m.killed)m.sh.print(m.killed===9?'Killed\n':m.killed===15?'Terminated\n':m.killed===3?'Quit (core dumped)\n':'');if(m.sh.fg===m)m.sh.fg=null;m.sh.changed()}
+    if(!m.alive().length)this.machines=this.machines.filter(x=>x!==m)}
+  tick(dt){this.machines.slice().forEach(m=>{m.next=Math.max(m.next,this.pid);let budget=200;m.tick(dt);
+      for(;;){const r=m.procs.filter(p=>p.state==='ready');if(!r.length||budget<=0)break;for(const p of r){for(let k=0;k<25&&p.state==='ready';k++)m.step(p.pid);budget-=25}}
+      this.pid=Math.max(this.pid,m.next);this.flush(m)})}
+}
+
+class Shell{
+  constructor(os,{cwd='/home/student',print,changed,gedit,clear}={}){this.os=os;this.cwd=cwd;this.prev=null;this.print=print||(()=>{});this.changed=changed||(()=>{});this.openEd=gedit||(()=>{});this.clear=clear||(()=>{});this.hist=[];this.log=[];this.pid=os.pid++;this.fg=null;this.read=null;os.shells.push(this)}
+  get prompt(){return`student@ubuntu:${this.cwd.replace(/^\/home\/student/,'~')}$ `}
+  /* words and operators; a digit is a stream number only when it touches > */
+  lex(s){const T=[];let i=0;while(i<s.length){if(/\s/.test(s[i])){i++;continue}let m;
+      if((m=s.slice(i).match(/^([12]?)(>>|>)/))){T.push({op:m[2],fd:+(m[1]||1)});i+=m[0].length;continue}
+      if((m=s.slice(i).match(/^(&&|;|&|\|)/))){T.push({op:m[0]});i+=m[0].length;continue}
+      let w='';while(i<s.length&&!/[\s>;&|]/.test(s[i])){const c=s[i];
+        if(c==='"'||c==="'"){const e=s.indexOf(c,i+1);if(e<0)return{e:`bash: unexpected EOF while looking for matching \`${c}'`};w+=s.slice(i+1,e);i=e+1}
+        else if(c==='\\'){w+=s[i+1]||'';i+=2}else{w+=c;i++}}
+      T.push({w})}return{T}}
+  exec(line){if(line.trim())this.hist.push(line);this.log.push(line.trim().replace(/\s+/g,' '));const L=this.lex(line);if(L.e){this.print(L.e+'\n','err');return this.changed()}
+    let cmd={a:[],r:{}};const run=bg=>{const c=cmd;cmd={a:[],r:{}};return c.a.length||Object.keys(c.r).length?this.one(c,bg):0};
+    const T=L.T,bad=t=>{this.print(`bash: syntax error near unexpected token \`${t}'\n`,'err');this.changed()};
+    for(let i=0;i<T.length;i++){const t=T[i];if(t.w!=null){cmd.a.push(t.w);continue}
+      if(t.op[0]==='>'){const f=T[++i];if(!f||f.w==null)return bad('newline');cmd.r[t.fd]={f:f.w,app:t.op==='>>'};continue}
+      if(t.op==='|'){this.print('هذا المحاكي لا يدعم |\n','err');return this.changed()}
+      if(!cmd.a.length)return bad(t.op);
+      const e=run(t.op==='&');if(t.op==='&&'&&e)return this.changed()}
+    run(false);this.changed()}
+  openOut(f,app){const os=this.os,a=os.abs(f,this.cwd),r=os.walk(a);if(r.e)return{e:r.e};
+    if(r.n){if(r.n.d)return{e:'Is a directory'};if(!os.can(r.n,2))return{e:'Permission denied'};if(!app){r.n.text='';delete r.n.bin;r.n.m=os.now()}return{n:r.n}}
+    if(!os.can(r.par,2))return{e:'Permission denied'};return{n:os.put(a,os.file())}}
+  one(c,bg){const R={};for(const fd of[1,2])if(c.r[fd]){const o=this.openOut(c.r[fd].f,c.r[fd].app);if(o.e){this.print(`bash: ${c.r[fd].f}: ${o.e}\n`,'err');return 1}R[fd]=o.n}
+    let bad=0;const w=(t,html)=>{if(R[1]){R[1].text+=t;R[1].m=this.os.now()}else this.print(t,'out',html)},
+      e=t=>{bad=1;if(R[2]){R[2].text+=t+'\n';R[2].m=this.os.now()}else this.print(t+'\n','err')};
+    let[name,...a]=c.a;if(!name)return 0;name={nano:'gedit',vi:'gedit',vim:'gedit',cc:'gcc'}[name]||name;
+    if(name.includes('/'))this.prog(name,w,e,bg);else if(COMMANDS.includes(name))this['c_'+name](a,w,e,{out:R[1],bg});else e(`${name}: command not found`);
+    return bad}
+  split(a,allow,name,e){const o={},f=[];for(const x of a){if(/^-[A-Za-z0-9]+$/.test(x)){for(const ch of x.slice(1)){if(!allow.includes(ch)){e(`${name}: invalid option -- '${ch}'`);return null}o[ch]=1}}else if(x[0]!=='-'||x==='-')f.push(x);else{e(`${name}: unrecognized option '${x}'`);return null}}return{o,f}}
+  c_pwd(a,w){w(this.cwd+'\n')}
+  c_whoami(a,w){w('student\n')}
+  c_clear(){this.clear()}
+  c_echo(a,w){w(a.join(' ')+'\n')}
+  c_history(a,w){w(this.hist.map((h,i)=>`${String(i+1).padStart(4)}  ${h}`).join('\n')+'\n')}
+  c_help(a,w){w('Available here:\n'+COMMANDS.join('  ')+'\n')}
+  c_man(a,w,e){if(!a[0])return e('What manual page do you want?');MAN[a[0]]?w(MAN[a[0]]+'\n'):e(`No manual entry for ${a[0]}`)}
+  modeStr(n){return(n.d?'d':'-')+[...'rwxrwxrwx'].map((c,i)=>n.mode&(1<<(8-i))?c:'-').join('')}
+  c_ls(a,w,e,x){const s=this.split(a,'alnrtSdh1A','ls',e);if(!s)return;const{o,f}=s,os=this.os,long=o.l||o.n;if(!f.length)f.push('.');
+    const size=n=>n.d?4096:n.bin?16000:new TextEncoder().encode(n.text).length,key=p=>p.replace(/^\.+/,'');
+    const sort=L=>{L.sort((p,q)=>o.S?size(q[1])-size(p[1])||key(p[0]).localeCompare(key(q[0]),'en'):o.t?q[1].m-p[1].m:key(p[0]).localeCompare(key(q[0]),'en'));return o.r?L.reverse():L};
+    const col=(nm,n)=>{const h=esc0(/[\s'()&;]/.test(nm)?`'${nm}'`:nm);return n.d?`<b class="dir">${h}</b>`:n.mode&0o111?`<b class="exe">${h}</b>`:h};
+    const pr=L=>{if(!L.length)return;
+      if(long)for(const[nm,n]of L){const d=new Date(n.m),t=d.toLocaleString('en-US',{month:'short'})+' '+String(d.getDate()).padStart(2)+' '+d.toTimeString().slice(0,5);
+        const u=o.n?(n.owner==='root'?'0 0':'1000 1000'):`${n.owner} ${n.owner}`,h=`${this.modeStr(n)} ${n.d?2+Object.values(n.kids).filter(k=>k.d).length:1} ${u} ${String(size(n)).padStart(5)} ${t} `;w(h+nm+'\n',esc0(h)+col(nm,n)+'\n')}
+      else if(x.out||o['1'])w(L.map(l=>l[0]).join('\n')+'\n');
+      else w(L.map(l=>l[0]).join('  ')+'\n',L.map(l=>col(...l)).join('  ')+'\n')};
+    const files=[],dirs=[];for(const p of f){const r=os.walk(os.abs(p,this.cwd)),n=r.e?null:r.n;if(!n){e(`ls: cannot access '${p}': ${r.e||'No such file or directory'}`);continue}(n.d&&!o.d?dirs:files).push([p,n])}
+    pr(sort(files));
+    dirs.forEach(([p,n],i)=>{if(!os.can(n,4))return e(`ls: cannot open directory '${p}': Permission denied`);if(f.length>1)w((i||files.length?'\n':'')+p+':\n');
+      let L=Object.entries(n.kids);if(!o.a&&!o.A)L=L.filter(l=>l[0][0]!=='.');if(long)w('total '+L.filter(l=>l[1].d||size(l[1])).length*4+'\n');L=sort(L);
+      if(o.a){const u=os.get(os.abs(p+'/..',this.cwd))||n,dd=[['.',n],['..',u]];L=o.r?[...L,...dd.reverse()]:[...dd,...L]}pr(L)})}
+  c_cd(a,w,e){const os=this.os;if(a.length>1)return e('bash: cd: too many arguments');let p=a[0]??'~';if(p==='-'){if(!this.prev)return e('bash: cd: OLDPWD not set');p=this.prev;w(p+'\n')}
+    const ab=os.abs(p,this.cwd),r=os.walk(ab),F=m=>e(`bash: cd: ${p}: ${m}`);if(r.e)return F(r.e);if(!r.n)return F('No such file or directory');if(!r.n.d)return F('Not a directory');if(!os.can(r.n,1))return F('Permission denied');this.prev=this.cwd;this.cwd=ab}
+  c_mkdir(a,w,e){const s=this.split(a,'pv','mkdir',e);if(!s)return;const os=this.os;if(!s.f.length)return e("mkdir: missing operand\nTry 'mkdir --help' for more information.");
+    for(const p of s.f){const ab=os.abs(p,this.cwd),F=m=>e(`mkdir: cannot create directory '${p}': ${m}`);
+      if(s.o.p){let c='';for(const x of ab.split('/').filter(Boolean)){c+='/'+x;const r=os.walk(c);if(r.n)continue;if(r.e||!os.can(r.par,2)){F(r.e||'Permission denied');break}os.put(c,os.dir())}continue}
+      const r=os.walk(ab);if(r.n)F('File exists');else if(r.e)F(r.e);else if(!os.can(r.par,2))F('Permission denied');else os.put(ab,os.dir())}}
+  c_rmdir(a,w,e){const os=this.os;if(!a.length)return e("rmdir: missing operand\nTry 'rmdir --help' for more information.");
+    for(const p of a){const r=os.walk(os.abs(p,this.cwd)),F=m=>e(`rmdir: failed to remove '${p}': ${m}`);if(r.e||!r.n)F(r.e||'No such file or directory');else if(!r.n.d)F('Not a directory');else if(p==='.'||!r.par)F('Invalid argument');else if(Object.keys(r.n.kids).length)F('Directory not empty');else if(!os.can(r.par,2))F('Permission denied');else{delete r.par.kids[r.name];r.par.m=os.now()}}}
+  c_touch(a,w,e){const os=this.os;if(!a.length)return e("touch: missing file operand\nTry 'touch --help' for more information.");
+    for(const p of a){const ab=os.abs(p,this.cwd),r=os.walk(ab);if(r.e)e(`touch: cannot touch '${p}': ${r.e}`);else if(r.n)r.n.m=os.now();else if(!os.can(r.par,2))e(`touch: cannot touch '${p}': Permission denied`);else os.put(ab,os.file())}}
+  c_cat(a,w,e,x){const os=this.os;if(!a.length){const n=x.out;this.read={line:l=>{if(n){n.text+=l+'\n';n.m=os.now()}else this.print(l+'\n','out')}};return}
+    for(const p of a){const r=os.walk(os.abs(p,this.cwd));if(r.e||!r.n)e(`cat: ${p}: ${r.e||'No such file or directory'}`);else if(r.n.d)e(`cat: ${p}: Is a directory`);else if(!os.can(r.n,4))e(`cat: ${p}: Permission denied`);else w(r.n.bin?'\u007fELF\u0002\u0001\u0001...\n':r.n.text)}}
+  clone(n){const os=this.os;return n.d?{...n,m:os.now(),kids:Object.fromEntries(Object.entries(n.kids).map(([k,v])=>[k,this.clone(v)]))}:{...n,m:os.now()}}
+  c_cp(a,w,e){const s=this.split(a,'rRaf','cp',e);if(s)this.cpmv('cp',s,e)}
+  c_mv(a,w,e){const s=this.split(a,'fv','mv',e);if(s)this.cpmv('mv',s,e)}
+  cpmv(nm,{o,f},e){const os=this.os,T=`\nTry '${nm} --help' for more information.`;if(!f.length)return e(`${nm}: missing file operand${T}`);if(f.length<2)return e(`${nm}: missing destination file operand after '${f[0]}'${T}`);
+    const dst=f.pop(),multi=f.length>1,cant=nm==='cp'?'create regular file':'move to';
+    for(const p of f){const sa=os.abs(p,this.cwd),r=os.walk(sa);if(r.e||!r.n){e(`${nm}: cannot stat '${p}': ${r.e||'No such file or directory'}`);continue}
+      if(nm==='cp'&&r.n.d&&!(o.r||o.R||o.a)){e(`cp: -r not specified; omitting directory '${p}'`);continue}
+      if(nm==='cp'&&!os.can(r.n,4)){e(`cp: cannot open '${p}' for reading: Permission denied`);continue}
+      let ab=os.abs(dst,this.cwd),t=os.walk(ab);if(!t.e&&t.n&&t.n.d){ab=(ab==='/'?'':ab)+'/'+sa.split('/').pop();t=os.walk(ab)}
+      else if(multi){e(`${nm}: target '${dst}' is not a directory`);return}
+      else if(!t.e&&!t.n&&dst.endsWith('/')&&!r.n.d){e(`${nm}: cannot create regular file '${dst}': Not a directory`);continue}
+      if(t.e){e(`${nm}: cannot ${cant} '${dst}': ${t.e}`);continue}
+      if(ab===sa){e(`${nm}: '${p}' and '${dst}' are the same file`);continue}
+      if((ab+'/').startsWith(sa+'/')){e(nm==='cp'?`cp: cannot copy a directory, '${p}', into itself, '${dst}'`:`mv: cannot move '${p}' to a subdirectory of itself, '${dst}'`);continue}
+      if(!os.can(t.par,2)||(nm==='mv'&&!os.can(r.par,2))){e(nm==='cp'?`cp: cannot create regular file '${dst}': Permission denied`:`mv: cannot move '${p}' to '${dst}': Permission denied`);continue}
+      if(nm==='mv'){delete r.par.kids[r.name];os.put(ab,r.n)}else os.put(ab,this.clone(r.n))}}
+  c_rm(a,w,e){const s=this.split(a,'rRfi','rm',e);if(!s)return;const os=this.os,{o,f}=s;if(!f.length){if(!o.f)e("rm: missing operand\nTry 'rm --help' for more information.");return}
+    for(const p of f){const r=os.walk(os.abs(p,this.cwd));if(r.e||!r.n){if(!o.f)e(`rm: cannot remove '${p}': ${r.e||'No such file or directory'}`)}else if(r.n.d&&!(o.r||o.R))e(`rm: cannot remove '${p}': Is a directory`);else if(!r.par||/(^|\/)\.{1,2}\/?$/.test(p))e(`rm: refusing to remove '.' or '..' directory: skipping '${p}'`);else if(!os.can(r.par,2))e(`rm: cannot remove '${p}': Permission denied`);else{delete r.par.kids[r.name];r.par.m=os.now()}}}
+  static mode(spec,old){if(/^[0-7]{1,4}$/.test(spec))return parseInt(spec,8)&0o777;let m=old;
+    for(const part of spec.split(',')){const q=part.match(/^([ugoa]*)([+\-=])([rwx]*)$/);if(!q)return null;const who=q[1]===''||q[1].includes('a')?'ugo':q[1];let b=0;for(const c of q[3])b|={r:4,w:2,x:1}[c];
+      for(const c of who){const s={u:6,g:3,o:0}[c];if(q[2]==='+')m|=b<<s;else if(q[2]==='-')m&=~(b<<s);else m=(m&~(7<<s))|(b<<s)}}return m}
+  c_chmod(a,w,e){const os=this.os,T="\nTry 'chmod --help' for more information.";if(!a.length)return e('chmod: missing operand'+T);const[sp,...f]=a;if(!f.length)return e(`chmod: missing operand after '${sp}'`+T);if(Shell.mode(sp,0)==null)return e(`chmod: invalid mode: '${sp}'`+T);
+    for(const p of f){const r=os.walk(os.abs(p,this.cwd));if(r.e||!r.n)e(`chmod: cannot access '${p}': ${r.e||'No such file or directory'}`);else if(r.n.owner!==os.user)e(`chmod: changing permissions of '${p}': Operation not permitted`);else r.n.mode=Shell.mode(sp,r.n.mode)}}
+  c_ps(a,w){const all=/^-?(ef|fe|e|aux|A)$/.test(a[0]||''),L=this.os.procs(),tty='pts/'+this.os.shells.indexOf(this);L.push({pid:this.os.pid++,ppid:this.pid,cmd:'ps'+(a[0]?' '+a[0]:''),tty});
+    if(all)w('UID          PID    PPID TTY      CMD\n'+L.map(p=>`${(p.pid===1?'root':'student').padEnd(8)}${String(p.pid).padStart(8)}${String(p.ppid).padStart(8)} ${p.tty.padEnd(8)} ${p.cmd}`).join('\n')+'\n');
+    else w('    PID TTY          TIME CMD\n'+L.filter(p=>p.tty===tty).map(p=>`${String(p.pid).padStart(7)} ${p.tty.padEnd(8)} 00:00:00 ${p.cmd}`).join('\n')+'\n')}
+  c_kill(a,w,e){if(a[0]==='-l'){const L=[];for(let i=1;i<=64;i++){if(i===32||i===33)continue;L.push(`${String(i).padStart(2)}) SIG${i<=31?SIGS[i-1]:i===34?'RTMIN':i===64?'RTMAX':i<50?'RTMIN+'+(i-34):'RTMAX-'+(64-i)}`)}
+      return w(L.map((x,i)=>(i+1)%4&&i<L.length-1?x.padEnd(17):x+'\n').join(''))}
+    let sig=15;if(/^-/.test(a[0]||'')){const s=a.shift().slice(1).replace(/^SIG/,'');sig=/^\d+$/.test(s)?+s:SIGS.indexOf(s)+1;if(!sig||sig>64)return e(`bash: kill: ${s}: invalid signal specification`)}
+    if(!a.length)return e('kill: usage: kill [-s sigspec | -n signum | -sigspec] pid | jobspec ... or kill -l [sigspec]');
+    for(const p of a){if(!/^\d+$/.test(p)){e(`bash: kill: ${p}: arguments must be process or job IDs`);continue}const m=this.os.kill(+p,sig);if(m)e(`bash: kill: (${p}) - ${m}`)}}
+  c_gcc(a,w,e){const os=this.os;let o='a.out';const f=[];for(let i=0;i<a.length;i++){if(a[i]==='-o'){o=a[++i];if(!o)return e("gcc: error: missing filename after '-o'")}else if(!/^-(Wall|w|g)$/.test(a[i]))f.push(a[i])}
+    if(!f.length)return e('gcc: fatal error: no input files\ncompilation terminated.');const p=f[0],r=os.walk(os.abs(p,this.cwd));if(r.e||!r.n)return e(`gcc: error: ${p}: No such file or directory\ngcc: fatal error: no input files\ncompilation terminated.`);
+    if(!/\.c$/.test(p))return e(`/usr/bin/ld: ${p}: file format not recognized\ncollect2: error: ld returned 1 exit status`);
+    const c=MiniC.compile(r.n.text);if(!a.includes('-w'))c.warnings.forEach(x=>this.print(`${p}:${x.line}: warning: implicit declaration of function '${x.fn}'\n`,'warn'));
+    if(!c.ok){c.errors.forEach(x=>e(x.link?`/usr/bin/ld: ${x.msg}\ncollect2: error: ld returned 1 exit status`:`${p}:${x.line}: ${x.msg}`));return}
+    const n=os.file('',0o775);n.bin=c;n.src=p;os.put(os.abs(o,this.cwd),n)}
+  prog(name,w,e,bg){const os=this.os,r=os.walk(os.abs(name,this.cwd)),F=m=>e(`bash: ${name}: ${m}`);if(r.e||!r.n)return F(r.e||'No such file or directory');if(r.n.d)return F('Is a directory');if(!os.can(r.n,1))return F('Permission denied');
+    if(!r.n.bin)return r.n.text.split('\n').filter(l=>l.trim()&&l[0]!=='#').forEach(l=>{const t=(this.lex(l).T||[]).filter(t=>t.w).map(t=>t.w);if(t.length)this.one({a:t,r:{}})});
+    const m=new MiniC.Machine({pid:os.pid,bash:this.pid});m.sh=this;m.seen=0;m.name=name.replace(/.*\//,'');m.load(r.n.bin);os.pid=m.next;os.machines.push(m);if(bg)this.print(`[1] ${m.procs[0].pid}\n`);else this.fg=m;this.lastM=m;os.tick(0)}
+  c_gedit(a,w,e,x){const os=this.os,p=a[0],r=p?os.walk(os.abs(p,this.cwd)):{};if(r.e)return e(`gedit: ${p}: ${r.e}`);const j={pid:os.pid++,cmd:'gedit',sh:this};os.jobs.push(j);if(x.bg)this.print(`[1] ${j.pid}\n`);else this.fg=j;const cwd=this.cwd;
+    const close=this.openEd({name:p||'',text:r.n&&!r.n.d?r.n.text:'',
+      save:(nm,t)=>{const q=os.abs(nm,cwd),z=os.walk(q);if(z.e)return z.e;if(z.n){if(z.n.d)return'Is a directory';if(!os.can(z.n,2))return'Permission denied';z.n.text=t;z.n.m=os.now()}else if(!os.can(z.par,2))return'Permission denied';else os.put(q,os.file(t));this.changed();return''},
+      closed:()=>{os.jobs=os.jobs.filter(q=>q!==j);if(this.fg===j)this.fg=null;this.changed()}});
+    j.done=()=>{close&&close();if(this.fg===j)this.fg=null;this.print('Terminated\n');this.changed()}}
+  /* Ctrl+C sends 2 (SIGINT), Ctrl+\ sends 3 (SIGQUIT), to every process of the running program */
+  sigint(){this.sigkey(2)}
+  sigkey(sig){const g=this.fg,k=sig===3?'^\\':'^C';
+    if(!g||!g.procs){if(sig===3&&!g&&!this.read)return;this.print(k+(sig===3?'Quit (core dumped)':'')+'\n');if(this.read)this.read=null;else if(g){this.os.kill(g.pid,sig);this.fg=null}return this.changed()}
+    const r=g.procs[0],caught=g.procs.some(p=>p.sig[sig]&&!['zombie','dead'].includes(p.state));this.print(k+(caught||sig===3?'':'\n'));if(!r.sig[sig])g.killed=sig;
+    g.procs.slice().forEach(p=>g.kill(p.pid,sig));this.os.flush(g);this.changed()}
+  eof(){if(this.read){this.read=null;this.changed()}}
+  complete(s){const m=s.match(/^(.*?)([^\s>]*)$/),pre=m[1],w=m[2];let L;
+    if(!pre.trim()&&!w.includes('/'))L=COMMANDS.filter(c=>c.startsWith(w)).map(c=>c+' ');
+    else{const k=w.lastIndexOf('/')+1,d=this.os.get(this.os.abs(w.slice(0,k)||'.',this.cwd));if(!d||!d.d)return{s};L=Object.entries(d.kids).filter(([n])=>n.startsWith(w.slice(k))&&(w.slice(k)||n[0]!=='.')).map(([n,v])=>w.slice(0,k)+n+(v.d?'/':' '))}
+    if(!L.length)return{s};if(L.length===1)return{s:pre+L[0]};let c=L[0];for(const x of L)while(!x.startsWith(c))c=c.slice(0,-1);return{s:pre+c.trimEnd(),L}}
+}
+
+/* ===== OS widgets: Term, ForkLab, ForkDrill, WaitBox, Writer, PermLab ===== */
+const hlC=s=>esc(s).replace(/(&quot;.*?&quot;)|(\/\/.*)|\b(int|if|else|for|while|return|void)\b|(#\s*include)|\b(fork|wait|exit|sleep|getpid|getppid|printf|kill|signal|pause)(?=\s*\()|\b(\d+)\b/g,(m,a,b,c,d,e,f)=>a?`<span class="st">${a}</span>`:b?`<span class="cm">${b}</span>`:c||d?`<span class="kw">${m}</span>`:e?`<span class="fn">${e}</span>`:`<span class="nu">${f}</span>`);
+const ltr=s=>`<span class="en mono">${esc(s)}</span>`;
+/* static code blocks: <pre class="code c">...</pre> gets line numbers and colours */
+$$('pre.code.c').forEach(p=>{p.innerHTML=p.textContent.replace(/^\n|\s+$/g,'').split('\n').map((l,i)=>`<span class="ln"><i>${i+1}</i>${hlC(l)}</span>`).join('')});
+
+/* ---------- Term ----------
+   Term(host,{init(os),cwd,title,tasks:[{t:html,sol:'cmds',hint:html,ok:(os,shells)=>bool}],key,intro}) */
+function Term(host,opt={}){
+  host.classList.add('term-lab');const tasks=opt.tasks||[];
+  host.innerHTML=`${tasks.length?`<div class="tasks"><div class="tk-h"><b>المهام</b><span class="muted small" data-n></span><span class="spacer"></span><button class="btn quiet" data-reset>ابدأ من جديد</button></div><ol data-tk></ol></div>`:''}
+   <div class="term" dir="ltr"><div class="tabs"><span data-tabs></span><button type="button" data-new title="نافذة Terminal ثانية">+ Terminal</button><span class="spacer"></span>${tasks.length?'':'<button type="button" data-reset>reset</button>'}</div>
+   <div class="ed" data-ed hidden><div class="ed-h"><input data-fn aria-label="اسم الملف" placeholder="file1.c" spellcheck="false"><button type="button" data-sv>Save</button><button type="button" data-cl>Close ✕</button></div><textarea data-tx spellcheck="false" wrap="off" aria-label="محرر النصوص"></textarea><div class="ed-m" data-em></div></div>
+   <div class="scr" data-scr></div>
+   <div class="keys2"><button type="button" data-k="tab">Tab</button><button type="button" data-k="up">↑</button><button type="button" data-k="down">↓</button><button type="button" data-k="c">Ctrl+C</button><button type="button" data-k="q">Ctrl+\\</button><button type="button" data-k="d">Ctrl+D</button></div></div>`;
+  const q=s=>$(s,host);let os,tabs,cur,timer,state,edCtx=null;
+  const scr=q('[data-scr]');
+  const draw=()=>{const t=tabs[cur];q('[data-tabs]').innerHTML=tabs.map((x,i)=>`<button type="button" data-t="${i}" aria-pressed="${i===cur}">Terminal ${i+1}</button>`).join('');
+    const busy=t.sh.fg;scr.innerHTML=`<div class="buf">${t.buf}</div><form class="inl"><label>${busy||t.sh.read?'':`<span class="pr">${esc(t.sh.prompt)}</span>`}</label><input autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="سطر الأوامر" ${busy?`placeholder="${busy.procs?'البرنامج شغّال...':'gedit ماسك الـTerminal'}"`:''}></form>`;
+    const inp=$('input',scr);inp.value=t.val||'';inp.oninput=()=>t.val=inp.value;
+    $('form',scr).onsubmit=e=>{e.preventDefault();enter(inp.value)};inp.onkeydown=key;scr.scrollTop=scr.scrollHeight;return inp};
+  const put=(t,txt,cls,html)=>{t.buf+=`<span class="${cls||'out'}">${html||esc(txt)}</span>`;if(t.buf.length>60000)t.buf=t.buf.slice(-40000)};
+  const refreshBuf=()=>{const b=$('.buf',scr);if(b){b.innerHTML=tabs[cur].buf;scr.scrollTop=scr.scrollHeight}};
+  function addTab(){const t={buf:'',val:'',h:null};t.sh=new Shell(os,{cwd:tabs[0]?tabs[0].sh.cwd:opt.cwd,print:(x,c,h)=>{put(t,x,c,h);if(tabs[cur]===t)refreshBuf()},clear:()=>{t.buf=''},gedit:openEd,
+      changed:()=>{if(tabs[cur]===t&&!t.lock){const f=document.activeElement&&scr.contains(document.activeElement);const i=draw();if(f)i.focus({preventScroll:true})}check()}});tabs.push(t);return t}
+  function openEd(c){if(edCtx)edCtx.closed();edCtx=c;q('[data-ed]').hidden=false;q('[data-fn]').value=c.name;q('[data-tx]').value=c.text;q('[data-em]').textContent='';setTimeout(()=>q('[data-tx]').focus({preventScroll:true}),30);return()=>{q('[data-ed]').hidden=true;edCtx=null}}
+  const save=()=>{if(!edCtx)return;const n=q('[data-fn]').value.trim();if(!n)return q('[data-em]').textContent='اكتب اسم الملف أولاً، مثلاً file1.c';const r=edCtx.save(n,q('[data-tx]').value);q('[data-em]').textContent=r||'تم الحفظ: '+n};
+  q('[data-sv]').onclick=save;q('[data-cl]').onclick=()=>{const c=edCtx;q('[data-ed]').hidden=true;edCtx=null;c&&c.closed();draw().focus({preventScroll:true})};
+  q('[data-tx]').onkeydown=e=>{e.stopPropagation();if(e.key==='Tab'){e.preventDefault();const t=e.target,s=t.selectionStart;t.setRangeText('  ',s,t.selectionEnd,'end')}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();save()}};q('[data-fn]').onkeydown=e=>e.stopPropagation();
+  function enter(v){const t=tabs[cur],sh=t.sh;t.val='';t.h=null;if(sh.read){put(t,v+'\n','in');sh.read.line(v);draw().focus({preventScroll:true});return}
+    if(sh.fg){put(t,v+'\n','in');refreshBuf();draw().focus({preventScroll:true});return}
+    t.buf+=`<span class="pr">${esc(sh.prompt)}</span><span class="in">${esc(v)}\n</span>`;t.lock=1;sh.exec(v);t.lock=0;const i=draw();if(!edCtx)i.focus({preventScroll:true});check()}
+  function act(k){const t=tabs[cur],sh=t.sh;if(k==='c'){put(t,t.val||'','in');t.val='';sh.sigint()}else if(k==='q')sh.sigkey(3);else if(k==='d')sh.eof();
+    else if(k==='tab'){const r=sh.complete(t.val||'');t.val=r.s;if(r.L)put(t,sh.prompt+r.s+'\n'+r.L.map(x=>x.replace(/\/$/,'/').trim().split('/').slice(x.trim().endsWith('/')?-2:-1).join('/')).join('  ')+'\n','out')}
+    else{const H=sh.hist;if(!H.length)return;if(t.h==null)t.h=H.length;t.h=Math.max(0,Math.min(H.length,t.h+(k==='up'?-1:1)));t.val=H[t.h]||''}
+    const i=draw();i.focus({preventScroll:true});i.setSelectionRange(i.value.length,i.value.length)}
+  function key(e){e.stopPropagation();const c=e.ctrlKey&&e.key.toLowerCase();if(c==='c'&&!getSelection().toString()){e.preventDefault();act('c')}else if(e.ctrlKey&&(c==='\\'||e.code==='Backslash')){e.preventDefault();act('q')}else if(c==='d'){e.preventDefault();act('d')}else if(c==='l'){e.preventDefault();tabs[cur].buf='';draw().focus()}
+    else if(e.key==='Tab'&&!e.shiftKey&&e.target.value){e.preventDefault();act('tab')}else if(e.key==='ArrowUp'){e.preventDefault();act('up')}else if(e.key==='ArrowDown'){e.preventDefault();act('down')}}
+  $$('[data-k]',host).forEach(b=>b.onclick=()=>act(b.dataset.k));
+  scr.onclick=e=>{if(!getSelection().toString())$('input',scr).focus({preventScroll:true})};
+  q('[data-new]').onclick=()=>{addTab();cur=tabs.length-1;draw().focus({preventScroll:true})};
+  q('[data-tabs]').onclick=e=>{const b=e.target.closest('[data-t]');if(b){cur=+b.dataset.t;draw().focus({preventScroll:true})}};
+  function check(){if(!tasks.length||!os)return;let ch=false;tasks.forEach((t,i)=>{if(state[i]||(i&&!state[i-1]))return;let ok=false;try{ok=t.ok(os,tabs.map(x=>x.sh),tabs)}catch(e){}if(ok){state[i]=1;ch=true}});if(ch){tkDraw();const d=state.filter(Boolean).length;toast(d===tasks.length?'خلّصت كل المهام':'صح. المهمة التالية');if(d===tasks.length&&opt.done)opt.done()}}
+  function tkDraw(){const d=state.filter(Boolean).length;q('[data-n]').textContent=`${d} من ${tasks.length}`;const now=state.findIndex(x=>!x);
+    q('[data-tk]').innerHTML=tasks.map((t,i)=>`<li class="${state[i]?'ok':i===now?'now':''}"><div>${t.t}</div>${state[i]||i===now?`<details><summary>${t.hint?'تلميح والحل':'الحل'}</summary>${t.hint?`<p>${t.hint}</p>`:''}<pre class="code">${esc(t.sol)}</pre></details>`:''}</li>`).join('')}
+  function reset(){clearInterval(timer);os=new FakeOS(opt.init);tabs=[];cur=0;state=tasks.map(()=>0);edCtx=null;q('[data-ed]').hidden=true;const t=addTab();if(opt.intro)put(t,opt.intro+'\n','cmt');draw();if(tasks.length)tkDraw();timer=setInterval(()=>{if(os.machines.length){os.tick(.1);check()}},100)}
+  $$('[data-reset]',host).forEach(b=>b.onclick=reset);reset();
+  return{reset,run:(v,i=0)=>{cur=i;enter(v)},get os(){return os},get tabs(){return tabs},get state(){return state}}}
+
+/* ---------- process names ---------- */
+const pname=(m,p)=>{if(p===m.procs[0])return'الأب';const g=m.procs.filter(x=>x.gen===p.gen),b=['','الابن','الحفيد','ابن الحفيد'][p.gen]||'جيل '+p.gen;return g.length>1?`${b} ${g.indexOf(p)+1}`:b};
+const ST={ready:'جاهز',waiting:'ينتظر wait',sleeping:'نائم sleep',paused:'ينتظر إشارة pause',zombie:'انتهى، ينتظر أباه يقرأ حالته',dead:'انتهى'};
+const explainY=y=>y==null?'':(y&127)?`انقتل بالإشارة ${y&127}`:`انتهى لحاله بـ exit(${y>>8})`;
+
+/* ---------- ForkLab ----------
+   ForkLab(host,{src | presets:[{n,src,say}], order:'parent|child|alt|me', edit:true, hideKill}) */
+function ForkLab(host,opt){const PS=opt.presets||[{n:'',src:opt.src,say:opt.say}];
+  host.innerHTML=`<div class="row">${PS.length>1?'<div class="seg" data-ps></div>':''}<span class="spacer"></span>${opt.edit===false?'':'<button class="btn quiet" data-edit aria-pressed="false">عدّل الكود</button>'}</div>
+   <div class="fl"><div><pre class="code fcode" data-code></pre><textarea class="fsrc" data-src hidden spellcheck="false" dir="ltr" aria-label="الكود"></textarea><div data-err></div></div>
+   <div><div class="procs" data-pr></div><div class="fout" dir="ltr"><small>Terminal</small><pre data-out></pre></div></div></div>
+   <div class="say" data-say aria-live="polite"></div>
+   <div class="ctrls"><button class="btn pri" data-st>${icon('next')}نفّذ سطر</button><button class="btn" data-go>${icon('play')}شغّل</button><button class="btn" data-re>${icon('restart')}أعد</button><span class="spacer"></span>${opt.sigs?'<button class="btn" data-sig="3"><span class="en mono">Ctrl+\\</span></button><button class="btn" data-sig="2"><span class="en mono">Ctrl+C</span></button>':''}<span class="muted small"${opt.sigs?' hidden':''}>دور مين؟</span><div class="seg" data-ord${opt.sigs?' style="display:none"':''}></div></div>`;
+  const q=s=>$(s,host);let m,src=PS[0].src,timer=null,turn=0,ended=false;
+  const ord=Seg(q('[data-ord]'),[['parent','الأب أولاً'],['child','الابن أولاً'],['alt','بالتناوب'],['me','أنا أختار']],opt.order||'parent',()=>render());
+  if(PS.length>1)Seg(q('[data-ps]'),PS.map((p,i)=>[i,p.n]),0,v=>{src=PS[v].src;edit(false);load(PS[v].say)});
+  const eb=q('[data-edit]');function edit(on){if(eb)eb.setAttribute('aria-pressed',on);q('[data-src]').hidden=!on;q('[data-code]').hidden=on;if(eb)eb.textContent=on?'طبّق وشغّل':'عدّل الكود';if(on){q('[data-src]').value=src;q('[data-src]').rows=src.split('\n').length+1}}
+  if(eb)eb.onclick=()=>{if(q('[data-src]').hidden){stop();edit(true)}else{src=q('[data-src]').value;edit(false);load()}};
+  q('[data-src]').onkeydown=e=>e.stopPropagation();
+  const say=h=>q('[data-say]').innerHTML=h;
+  function load(msg){stop();ended=false;turn=0;const c=MiniC.compile(src);q('[data-err]').innerHTML='';m=null;
+    if(!c.ok){q('[data-err]').innerHTML=`<div class="co warn"><span class="t">gcc رفض الكود</span>${c.errors.map(e=>`<div class="en mono">${e.link?'':'line '+e.line+': '}${esc(e.msg)}</div>`).join('')}</div>`;say('صلّح الخطأ ثم طبّق من جديد.');render(c);return}
+    m=new MiniC.Machine({pid:opt.pid||5301,bash:4796});m.load(c);say(msg||'اضغط «نفّذ سطر». اللون الأزرق للأب، والبرتقالي للابن.');render(c)}
+  const pick=()=>{const r=m.procs.filter(p=>p.state==='ready');if(!r.length)return null;const o=ord.get();return o==='child'?r[r.length-1]:o==='alt'?r[turn++%r.length]:r[0]};
+  function narr(p,ev,L){const N=x=>{const z=m.get(x);return z?`<b class="${z===m.procs[0]?'cp':'cc'}">${pname(m,z)}</b>`:x},me=N(p.pid),o=[];
+    for(const e of ev){const w=N(e.pid);
+      if(e.k==='fork')o.push(`انولدت عملية جديدة: ${N(e.child)} برقم <b>${e.child}</b>. صار في نسختين من الكود، والتنين يكملوا من بعد <span class="mono">fork()</span>. الأب يستلم <b>${e.child}</b>، والابن يستلم <b>0</b>.`);
+      else if(e.k==='set')o.push(`عند ${w} صار <span class="mono">${e.name} = ${e.v}</span>.`);
+      else if(e.k==='cond')o.push(`الشرط عند ${w} ${e.v?'<b>محقق</b>، يدخل الـ if':'<b>غير محقق</b>، يتجاوزه'}.`);
+      else if(e.k==='print')o.push(`${w} طبع على الشاشة.`);
+      else if(e.k==='ppid'&&e.orphan)o.push(`انتبه: أب ${w} مات، فـ <span class="mono">getppid()</span> أعطت رقم العملية التي تبنّته (${e.v}) وليس رقم أبيه.`);
+      else if(e.k==='wait')o.push(`${w} وقف ينتظر. لا يتابع حتى ينتهي الابن.`);
+      else if(e.k==='waitfail')o.push(`${w} استدعى wait وليس عنده أبناء، فرجعت ‎-1 فوراً ولم ينتظر.`);
+      else if(e.k==='reap')o.push(`${w} استلم خبر انتهاء ${N(e.child)}: wait رجّعت <b>${e.child}</b>${e.name?`، وانكتب بالمتحول ${e.name} القيمة <b>${e.v}</b> (${explainY(e.v)})`:''}.`);
+      else if(e.k==='sleep')o.push(`${w} نام ${e.v} ثانية.`);
+      else if(e.k==='exit')o.push(e.how==='exit'?`${w} أنهى نفسه بـ <span class="mono">exit(${e.v})</span>. حالته ${e.v}×256 = <b>${e.st}</b>.`:`${w} وصل لنهاية الكود وانتهى.`);
+      else if(e.k==='orphan')o.push(`${w} صار يتيماً: أبوه مات قبله، فتبنّته العملية 1.`);
+      else if(e.k==='signal')o.push(`من الآن إذا وصلت الإشارة <b>${e.sig}</b> ينفّذ ${w} التابع <span class="mono">${e.fn||'الافتراضي'}</span> بدل أن ينتهي.`);
+      else if(e.k==='pause')o.push(`${w} وقف ينتظر إشارة.`);
+      else if(e.k==='caught')o.push(`وصلت الإشارة <b>${e.sig}</b>. ${w} ترك مكانه وقفز إلى التابع <span class="mono">${e.fn}</span>.`);
+      else if(e.k==='ret')o.push(`انتهى التابع، ورجع ${w} إلى المكان الذي كان فيه.`);
+      else if(e.k==='kill')o.push(`وصلت الإشارة <b>${e.sig}</b> إلى ${w} فمات فوراً. لم ينفذ الـ exit.`)}
+    say(`${me}، السطر ${L}: ${o.join(' ')||'تنفّذ.'}`)}
+  function one(p){if(!m)return false;p=p||pick();if(!p){const z=m.procs.filter(x=>x.state==='sleeping');if(z.length){const d=Math.min(...z.map(x=>x.wake))-m.clock;m.tick(d);say(`مرّت ${d} ثانية وصحي النائم.`);render();return true}return false}
+    const L=p.line,ev=m.step(p.pid).slice();narr(p,ev,L);render();return m.alive().length>0}
+  function stop(){clearInterval(timer);timer=null;q('[data-go]').innerHTML=icon('play')+'شغّل'}
+  function fin(){if(ended||!m||m.alive().length)return;ended=true;stop();const n=m.procs.length;q('[data-say]').insertAdjacentHTML('beforeend',` <b>انتهى البرنامج.</b> عدد العمليات: ${n}.`)}
+  q('[data-st]').onclick=()=>{stop();one();fin()};
+  q('[data-go]').onclick=()=>{if(timer)return stop();if(!m||!m.alive().length)load();if(!m)return;q('[data-go]').innerHTML=icon('pause')+'وقّف';let k=0,s=0;timer=setInterval(()=>{const r=m.procs.filter(p=>p.state==='ready');if(!r.length&&m.procs.some(p=>p.state==='paused')){say('البرنامج شغّال وينتظر إشارة. اضغط زر Ctrl+\\ ثم زر Ctrl+C وشوف الفرق.');return stop()}
+      if(!opt.nap&&!r.length&&m.procs.some(p=>p.state==='sleeping')&&++s===1){say('الابن نائم والأب ينتظر. اقتل الابن من زر kill، أو اضغط «نفّذ سطر» ليمر الوقت.');return stop()}
+      if(++k>(opt.max||60)){stop();say('حلقة لا نهائية: الابن لن يوصل إلى exit. اقتله من زر kill.');return}one();fin()},RM?60:650)};
+  q('[data-re]').onclick=()=>load();
+  $$('[data-sig]',host).forEach(b=>b.onclick=()=>{stop();if(!m||!m.alive().length)return;const p=m.procs[0],s=+b.dataset.sig;m.kill(p.pid,s);const ev=m.ev.slice();m.ev=null;
+    if(ev[0]&&ev[0].k==='kill')say(`وصلت الإشارة <b>${s}</b> ولا يوجد <span class="mono">signal</span> يربطها بتابع، فانتهى البرنامج.`);else if(ev[0])say(`وصلت الإشارة <b>${s}</b>. البرنامج ترك مكانه وقفز إلى التابع <span class="mono">${ev[0].fn}</span>. اضغط «نفّذ سطر».`);render();fin()});
+  function render(c){const P=c||m&&m.prog;const at={};if(m)m.alive().forEach(p=>(at[p.line]=at[p.line]||[]).push(p));
+    q('[data-code]').innerHTML=(P?P.lines:src.split('\n')).map((l,i)=>{const a=at[i+1]||[];return`<span class="ln${a.length?' at':''}${a.some(p=>p===m.procs[0])?' pa':''}${a.some(p=>p!==m.procs[0])?' ch':''}"><i>${i+1}</i>${hlC(l)||' '}${a.slice(0,4).map(p=>`<em class="${p===m.procs[0]?'cp':'cc'}">${pname(m,p)}</em>`).join('')}${a.length>4?`<em>+${a.length-4}</em>`:''}</span>`}).join('');
+    if(!m){q('[data-pr]').innerHTML='';q('[data-out]').innerHTML='';return}
+    q('[data-pr]').innerHTML=m.procs.map(p=>{const d=p===m.procs[0],live=!['zombie','dead'].includes(p.state);return`<div class="pc ${d?'cp':'cc'}${live?'':' off'}"><div class="ph"><b>${pname(m,p)}</b><span class="en mono">PID ${p.pid}</span></div><div class="small muted">أبوه: <span class="en mono">${p.ppid}</span>${p.ppid===4796?' (bash)':p.orphan?' (تبنّته)':''} · ${ST[p.state]}</div><div class="vars">${Object.entries(p.vars).map(([k,v])=>`<span><i>${k}</i>${v==null?'؟':v}</span>`).join('')}</div>
+      ${live&&(ord.get()==='me'||(!opt.hideKill&&!d))?`<div class="row">${ord.get()==='me'&&p.state==='ready'?`<button class="btn" data-run="${p.pid}">نفّذ سطر ${p.line}</button>`:''}${!opt.hideKill&&!d?`<button class="btn quiet" data-kl="${p.pid}" data-sg="15">kill</button><button class="btn quiet" data-kl="${p.pid}" data-sg="9">kill -9</button>`:''}</div>`:''}</div>`}).join('');
+    $$('[data-run]',host).forEach(b=>b.onclick=()=>{stop();one(m.get(+b.dataset.run));fin()});
+    $$('[data-kl]',host).forEach(b=>b.onclick=()=>{const p=m.get(+b.dataset.kl),L=p.line;m.kill(p.pid,+b.dataset.sg);narr(p,m.ev.slice(),L);m.ev=null;render();fin()});
+    q('[data-out]').innerHTML=m.out.map(o=>`<span class="${o.pid===m.procs[0].pid?'cp':'cc'}">${esc(o.t)}</span>`).join('')||'<span class="muted">...</span>';
+    q('[data-st]').disabled=!m.alive().length||ord.get()==='me'&&m.procs.some(p=>p.state==='ready')}
+  load(PS[0].say);return{load,step:()=>one(),get m(){return m}}}
+
+/* ---------- ForkDrill: endless generated questions, answers computed by the machine ---------- */
+function ForkDrill(host,kinds){let sc=0,n=0;const R=k=>Math.random()*k|0,pk=a=>a[R(a.length)];
+  const runs=src=>{const c=MiniC.compile(src);const m=new MiniC.Machine();m.load(c);return{t:m.run(),m}};
+  const G={
+   procs(){const f=1+R(4);return{q:'كم عملية (process) تصير بالمجموع، مع الأب؟',src:`int main(){\n${'  fork();\n'.repeat(f)}}`,a:2**f,e:`عدد استدعاءات fork هو ${f}، فالعدد 2^${f} = ${2**f}.`}},
+   lines(){const b=[];const k=2+R(3);let f=0;for(let i=0;i<k;i++){if(R(3)||!i&&0)b.push('p');b.push('f');f++}b.push('p');if(f>4)return G.lines();let c=1,s=0;const st=[];b.forEach(x=>{if(x==='f')c*=2;else{s+=c;st.push(c)}});const src=`int main(){\n${b.map(x=>x==='f'?'  fork();':'  printf("hi\\n");').join('\n')}\n}`;return{q:'كم سطر hi ينطبع على الشاشة؟',src,a:runs(src).m.out.length,e:`كل printf ينفذها كل الموجودين وقتها: ${st.join(' + ')} = ${s}.`}},
+   y(){const k=pk([0,1,2,3,4,5]);return{q:'الابن انتهى لوحده. ما قيمة y التي يطبعها الأب؟',src:`if(n==0){\n  exit(${k});\n}else{\n  x=wait(&y);\n  printf("%d",y);\n}`,a:k*256,e:`رقم exit بالبايت الأعلى: ${k} × 256 = ${k*256}.`}},
+   kill(){const s=pk([0,0,9,9,2,1]);return{q:'قتلنا الابن من Terminal ثاني قبل أن يصل إلى exit. ما قيمة y؟',src:`$ kill ${s?'-'+s+' ':''}5302`,a:s||15,e:s?`القيمة هي رقم الإشارة نفسه: ${s}.`:'بدون رقم، الإشارة الافتراضية هي 15 (SIGTERM).'}},
+   rev(){const o=pk([[256,'انتهى بـ exit(1)'],[512,'انتهى بـ exit(2)'],[0,'انتهى بـ exit(0) أو وصل لنهاية الكود'],[15,'انقتل بـ kill العادي'],[9,'انقتل بـ kill -9'],[768,'انتهى بـ exit(3)']]);const all=['انتهى بـ exit(1)','انتهى بـ exit(2)','انتهى بـ exit(3)','انتهى بـ exit(0) أو وصل لنهاية الكود','انقتل بـ kill العادي','انقتل بـ kill -9'];return{q:`الأب طبع y = ${o[0]}. كيف مات الابن؟`,src:'',a:o[1],opts:shuffle([o[1],...shuffle(all.filter(x=>x!==o[1])).slice(0,3)]),e:o[0]>=256||!o[0]?`${o[0]} ÷ 256 = ${o[0]/256}، إذن exit(${o[0]/256}).`:`القيمة أصغر من 256 وليست 0، إذن هي رقم إشارة القتل: ${o[0]}.`}},
+   m(){const s=5+R(20),a=1+R(5),b=1+R(5),c=R(2);return{q:`ما قيمة m التي يطبعها ${c?'الابن':'الأب'}؟`,src:`int m=${s};\nn=fork();\nif(n==0){ m=m+${a}; printf("%d",m); }\nelse   { wait(&y); m=m-${b}; printf("%d",m); }`,a:c?s+a:s-b,e:`لكل عملية نسختها من m. ${c?`الابن: ${s} + ${a} = ${s+a}`:`الأب: ${s} - ${b} = ${s-b}، وزيادة الابن لا تصله`}.`}},
+   ids(){const d=4000+R(4000),c=d+1,k=pk([['n عند الأب',c,'fork ترجع للأب رقم ابنه.'],['n عند الابن',0,'fork ترجع للابن صفراً.'],['getpid() عند الابن',c,'getpid ترجع رقم العملية نفسها.'],['getppid() عند الابن',d,'getppid ترجع رقم الأب.'],['getpid() عند الأب',d,'getpid ترجع رقم العملية نفسها.'],['x بعد x=wait(&y)',c,'wait ترجع رقم الابن الذي انتهى.'],['getppid() عند الأب',2090,'أبو الأب هو bash.']]);return{q:`ما قيمة ${k[0]}؟`,src:`bash  PID = 2090\nالأب   PID = ${d}\nالابن  PID = ${c}`,a:k[1],e:k[2]}}};
+  const next=()=>{const g=G[pk(kinds)]();host.innerHTML=`<div class="qq">${esc(g.q)}</div>${g.src?`<pre class="code">${/PID =/.test(g.src)||g.src[0]==='$'?`<bdi>${esc(g.src)}</bdi>`:hlC(g.src)}</pre>`:''}<form class="row">${g.opts?`<div class="opts" style="width:100%">${g.opts.map(o=>`<button type="button" class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`:'<input class="num" inputmode="numeric" autocomplete="off" aria-label="الجواب" dir="ltr"><button class="btn pri">تحقق</button>'}</form><div class="fb" aria-live="polite"></div><div class="row end"><span class="muted small">${n?`${sc} من ${n}`:''}</span><span class="spacer"></span><button class="btn" data-nx>سؤال آخر</button></div>`;
+    let d=false;const judge=(v,b)=>{if(d||v==='')return;d=true;n++;const ok=String(v).trim()===String(g.a);if(ok)sc++;const fb=$('.fb',host);fb.className='fb '+(ok?'ok':'no');fb.innerHTML=`<b class="h">${ok?'صح':'الجواب: '+esc(g.a)}</b>${esc(g.e)}`;if(b){b.classList.add(ok?'ok':'no');$$('.opt',host).forEach(x=>{x.disabled=true;if(x.dataset.o===g.a)x.classList.add('ok')})}$('[data-nx]',host).focus({preventScroll:true})};
+    $('form',host).onsubmit=e=>{e.preventDefault();judge($('input',host).value)};$$('.opt',host).forEach(b=>b.onclick=()=>judge(b.dataset.o,b));$('[data-nx]',host).onclick=()=>{next();const i=$('input',host);i&&i.focus({preventScroll:true})}};next()}
+
+/* ---------- WaitBox: the two bytes of y ---------- */
+function WaitBox(host){host.innerHTML=`<div class="row"><div class="seg" data-m></div><span data-c></span></div><div class="wb" dir="ltr"><div><small>exit: البايت الثاني</small><div class="bits" data-h></div></div><div><small>kill: البايت الأول</small><div class="bits" data-l></div></div></div><p class="wbv" data-y></p><div class="say" data-s></div>`;
+  const q=s=>$(s,host),B=v=>[...v.toString(2).padStart(8,'0')].map(x=>`<span class="b ${x==='1'?'on':''}">${x}</span>`).join('');
+  const show=()=>{const k=mode.get()==='exit',v=val;const y=k?v*256:v;q('[data-h]').innerHTML=B(k?v:0);q('[data-l]').innerHTML=B(k?0:v);q("[data-y]").innerHTML=`<span class="en mono">y = ${k?`${v} × 256 = <b>${y}</b>`:`<b>${y}</b>`}</span>`;q('[data-s]').innerHTML=k?`الابن وصل إلى <span class="mono">exit(${v})</span> وانتهى طبيعياً. بايت الـ kill كله أصفار.`:`الابن انقتل بالإشارة ${v}${v===15?' (الافتراضية، SIGTERM)':v===9?' (SIGKILL)':''} ولم يصل إلى exit. بايت الـ exit كله أصفار.`};
+  let val=1;const opts=()=>{const k=mode.get()==='exit';const a=k?[[0,'exit(0)'],[1,'exit(1)'],[2,'exit(2)'],[3,'exit(3)']]:[[15,'kill pid'],[9,'kill -9 pid'],[2,'kill -2 pid']];val=k?1:15;q('[data-c]').className='seg';q('[data-c]').innerHTML='';Seg(q('[data-c]'),a.map(([v,l])=>[v,`<span class="en mono">${l}</span>`]),val,v=>{val=+v;show()});show()};
+  const mode=Seg(q('[data-m]'),[['exit','انتهى لحاله'],['kill','انقتل']],'exit',opts);opts()}
+
+/* ---------- Writer: learn a program by heart in four steps ----------
+   Writer(host,{src, blanks:['fork()',...], test:{need:[[regex,msg]], out:fn(text,m)->bool}}) */
+function Writer(host,o){const L=o.src.split('\n');host.innerHTML='<div class="row"><div class="seg" data-m></div></div><div data-b></div>';const b=$('[data-b]',host);
+  const V={
+   see(){b.innerHTML=`<pre class="code">${L.map((l,i)=>`<span class="ln"><i>${i+1}</i>${hlC(l)}</span>`).join('')}</pre>${o.chunks?`<ol class="chunks">${o.chunks.map(c=>`<li>${c}</li>`).join('')}</ol>`:''}`},
+   fill(){let t=L.join('\n'),k=0;const A=[];o.blanks.forEach(x=>{const i=t.indexOf(x);if(i<0)return;A.push(x);t=t.slice(0,i)+`\u0001${A.length-1}\u0002`+t.slice(i+x.length)});
+     b.innerHTML=`<pre class="code">${hlC(t).replace(/\u0001(?:<span class="nu">)?(\d+)(?:<\/span>)?\u0002/g,(m,i)=>`<input class="bl" data-a="${i}" style="width:${A[i].length+2}ch" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="فراغ ${+i+1}">`)}</pre><div class="row"><button class="btn pri" data-ck>تحقق</button><button class="btn quiet" data-sh>اكشف</button><span data-r></span></div>`;
+     const I=$$('.bl',b),nz=s=>s.replace(/\s/g,'');I.forEach(i=>i.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')$('[data-ck]',b).click()});$('[data-ck]',b).onclick=()=>{let ok=0;I.forEach(i=>{const g=nz(i.value)===nz(A[i.dataset.a]);i.classList.toggle('ok',g);i.classList.toggle('no',!g);ok+=g});$('[data-r]',b).innerHTML=`<span class="verdict ${ok===I.length?'ok':'no'}">${ok} من ${I.length}</span>`};$('[data-sh]',b).onclick=()=>I.forEach(i=>i.value=A[i.dataset.a])},
+   sort(){const W=L.map(l=>l.trim()).filter(Boolean);let pos=0,err=0,pool=shuffle(W.map((l,i)=>[l,i]));b.innerHTML='<p class="muted small">اضغط الأسطر بالترتيب من أول البرنامج.</p><pre class="code" data-d></pre><div class="pool" dir="ltr"></div>';
+     const dr=()=>{$('[data-d]',b).innerHTML=W.slice(0,pos).map((l,i)=>`<span class="ln"><i>${i+1}</i>${hlC(l)}</span>`).join('')||' ';$('.pool',b).innerHTML=pool.map(([l],i)=>`<button type="button" class="btn mono" data-i="${i}">${esc(l)}</button>`).join('')||`<span class="verdict ok">مرتب. عدد الأخطاء: ${err}</span>`;$$('[data-i]',b).forEach(x=>x.onclick=()=>{if(pool[x.dataset.i][0]===W[pos]){pool.splice(x.dataset.i,1);pos++;dr()}else{err++;x.classList.add('shake');setTimeout(()=>x.classList.remove('shake'),400)}})};dr()},
+   blank(){b.innerHTML=`<p class="muted small">${o.ask||'اكتب البرنامج كاملاً من راسك، ثم اضغط «ترجم وافحص».'}</p><textarea class="fsrc" dir="ltr" spellcheck="false" rows="20" aria-label="اكتب البرنامج"></textarea><div class="row"><button class="btn pri" data-ck>ترجم وافحص</button><span class="timer" data-t>0:00</span></div><div data-r></div>`;const t0=Date.now(),tm=setInterval(()=>{const e=$('[data-t]',b);if(!e||!document.body.contains(e))return clearInterval(tm);const s=(Date.now()-t0)/1000|0;e.textContent=`${s/60|0}:${String(s%60).padStart(2,'0')}`},1000);
+     const ta=$('textarea',b);ta.onkeydown=e=>{e.stopPropagation();if(e.key==='Tab'){e.preventDefault();ta.setRangeText('  ',ta.selectionStart,ta.selectionEnd,'end')}};
+     $('[data-ck]',b).onclick=()=>{const c=MiniC.compile(ta.value),r=$('[data-r]',b);if(!c.ok){r.innerHTML=`<div class="co warn"><span class="t">gcc رفض الكود</span>${c.errors.map(e=>`<div class="en mono">${e.link?'':'line '+e.line+': '}${esc(e.msg)}</div>`).join('')}</div>`;return}
+       const miss=(o.need||[]).filter(([x])=>!x.test(ta.value));const m=new MiniC.Machine();m.load(c);let out=m.run(undefined,4000);if(o.sig&&m.alive().length){m.out=[];m.kill(m.procs[0].pid,o.sig);const t=m.run(undefined,400);out+=t}
+       if(o.out&&!o.out.test(out))miss.push([0,o.outMsg||'الخرج غير المطلوب.']);const ok=!miss.length;if(ok)clearInterval(tm);
+       r.innerHTML=`<div class="co ${ok?'exam':'warn'}"><span class="t">${ok?'صحيح. البرنامج يترجم ويعمل.':'ترجم، لكن ناقص:'}</span>${miss.map(x=>`<div>${x[1]}</div>`).join('')}${c.warnings.length?`<div>تحذيرات (warning) لأن هذه المكتبات غير مذكورة: ${[...new Set(c.warnings.map(w=>w.head))].map(ltr).join(' ')}</div>`:''}<pre class="code">${esc(out)||'(لا يوجد خرج)'}</pre></div>`}}};
+  Seg($('[data-m]',host),[['see','1. شوف'],['fill','2. املأ الفراغ'],['sort','3. رتّب'],['blank','4. من الصفر']],'see',v=>V[v]());V.see()}
+
+/* ---------- PermLab: rwx switches, octal and chmod stay in sync ---------- */
+function PermLab(host,o={}){let md=o.mode??0o775,d=o.dir!==false;host.innerHTML=`<div class="row"><div class="seg" data-d></div></div><div class="pm" dir="ltr" data-g></div><div class="pmline" dir="ltr" data-l></div><form class="row" dir="ltr"><span class="mono">chmod</span><input class="num wide" data-i spellcheck="false" autocapitalize="off" autocomplete="off" value="${o.cmd||'g-r,o-x'}" aria-label="جرب أمر chmod"><span class="mono">eng</span><button class="btn pri">نفّذ</button></form><div class="say" data-s aria-live="polite"></div>`;
+  const q=s=>$(s,host),W=[['u','User','المالك'],['g','Group','المجموعة'],['o','Others','الباقي']],can=(v)=>d?[[4,'ls'],[2,'mkdir/rm بداخله'],[1,'cd']].filter(([b])=>v&b).map(x=>x[1]).join('، '):[[4,'cat'],[2,'cat > و cat >>'],[1,'تنفيذ ‎./']].filter(([b])=>v&b).map(x=>x[1]).join('، ');
+  const str=m=>(d?'d':'-')+[...'rwxrwxrwx'].map((c,i)=>m&(1<<(8-i))?c:'-').join('');
+  const draw=msg=>{q('[data-g]').innerHTML=W.map(([k,n,a],j)=>{const v=(md>>(6-3*j))&7;return`<div><div class="pmh"><b>${n}</b><small>${a}</small></div><div class="pmb">${[[4,'r'],[2,'w'],[1,'x']].map(([b,c])=>`<button type="button" data-b="${b<<(6-3*j)}" aria-pressed="${!!(v&b)}" aria-label="${n} ${c}">${c}<small>${b}</small></button>`).join('')}</div><div class="pmn">${v.toString(2).padStart(3,'0')} = <b>${v}</b></div><small class="muted" dir="rtl">${can(v)||'لا شيء'}</small></div>`}).join('');
+    const s=str(md);q('[data-l]').innerHTML=`<span>${s[0]}</span><span>${s.slice(1,4)}</span><span>${s.slice(4,7)}</span><span>${s.slice(7)}</span><em>chmod ${md.toString(8).padStart(3,'0')} eng</em>`;if(msg)q('[data-s]').innerHTML=msg;$$('[data-b]',host).forEach(b=>b.onclick=()=>{md^=+b.dataset.b;draw(`السطر صار <span class="en mono">${str(md)}</span>.`)})};
+  Seg(q('[data-d]'),[['1','مجلد'],['0','ملف']],d?'1':'0',v=>{d=v==='1';draw()});
+  q('[data-i]').onkeydown=e=>e.stopPropagation();
+  q('form').onsubmit=e=>{e.preventDefault();const c=q('[data-i]').value.trim(),n=/\s/.test(c)?null:Shell.mode(c,md);if(n==null)return draw(`<span class="en mono">chmod: invalid mode</span>. ${/\s/.test(c)?'لا تترك فراغات داخل الصلاحيات: <span class="en mono">g-r,o-x</span>.':'الشكل: من (u g o a)، ثم + أو - أو =، ثم r w x. أو رقم ثماني مثل 654.'}`);const a=str(md);md=n;draw(`قبل: <span class="en mono">${a}</span>، بعد: <span class="en mono">${str(n)}</span>.${/^\d+$/.test(c)?' الأرقام تستبدل كل الصلاحيات القديمة.'+(c.length<3?` الرقم ${c} يُقرأ ${c.padStart(3,'0')}.`:''):/=/.test(c)?' الإشارة = تمسح القديم وتضع الجديد.':''}`)};
+  draw(o.say||'اضغط أي حرف لتشغله أو تطفئه، أو اكتب الصلاحية ونفّذ.')}
+
+/* ---------- PermDrill: string <-> octal <-> chmod ---------- */
+function PermDrill(host){const R=k=>Math.random()*k|0,S=m=>[...'rwxrwxrwx'].map((c,i)=>m&(1<<(8-i))?c:'-').join('');let sc=0,n=0;
+  const next=()=>{const t=R(3);let q,a,e,m=R(512);if(t===0){q=`حوّل الرقم <b class="en mono">${m.toString(8).padStart(3,'0')}</b> إلى سطر صلاحيات (9 خانات)`;a=S(m);e=`${m.toString(8).padStart(3,'0')} = ${m.toString(2).padStart(9,'0').replace(/(...)(?=.)/g,'$1 ')}`}
+    else if(t===1){q=`ما الرقم الذي يعطي <b class="en mono">${S(m)}</b>؟`;a=m.toString(8).padStart(3,'0');e='r = 4، w = 2، x = 1. اجمع كل ثلاثية.'}
+    else{m=[0o775,0o754,0o640,0o664,0o755][R(5)];const c=Array.from({length:1+R(2)},(_,i)=>(i?['o','a']:['u','g'])[R(2)]+'+-='[R(3)]+['r','w','x','rw','rx'][R(5)]).join(',');q=`السطر <b class="en mono">${S(m)}</b>، ونفذنا <b class="en mono">chmod ${c} eng</b>. ماذا يصير؟`;a=S(Shell.mode(c,m));e='+ تضيف، - تحذف، = تستبدل. غير المذكور لا يتغير.'}
+    host.innerHTML=`<div class="qq">${q}</div><form class="row" dir="ltr"><input class="num wide" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="الجواب" placeholder="${t===1?'654':'rw-r-xr--'}"><button class="btn pri">تحقق</button></form><div class="fb" aria-live="polite"></div><div class="row end"><span class="muted small">${n?`${sc} من ${n}`:''}</span><span class="spacer"></span><button class="btn" data-nx>سؤال آخر</button></div>`;
+    let d=false;$('form',host).onsubmit=x=>{x.preventDefault();const v=$('input',host).value.replace(/[\s]/g,'').replace(/^d(?=.{9}$)/,'');if(d||!v)return;d=true;n++;const ok=v===a;if(ok)sc++;const f=$('.fb',host);f.className='fb '+(ok?'ok':'no');f.innerHTML=`<b class="h">${ok?'صح':`الجواب: ${ltr(a)}`}</b>${e}`;$('[data-nx]',host).focus({preventScroll:true})};$('[data-nx]',host).onclick=()=>{next();$('input',host).focus({preventScroll:true})}};next()}
+
+/* page widgets */
+
+document.head.insertAdjacentHTML('beforeend','<style>.bq{padding:16px 0;border-top:1px solid var(--line)}.bq .bn{font:600 13px var(--f-mono);color:var(--muted)}.bq .dev{display:none;margin-top:10px}.bq.done .dev{display:block}</style>');
+/* Bank: every question of one section, in the order of the file */
+function Bank(host,sec){const Q=DATA.quiz.map((q,i)=>[q,i]).filter(([q])=>q[0]===sec);let n,ok;host.className='lab';
+  const draw=()=>{n=ok=0;host.innerHTML='<div class="row"><b data-c></b><span class="spacer"></span><button class="btn quiet" data-all>اكشف كل الأجوبة</button><button class="btn quiet" data-rs>من جديد</button></div>';
+    const cnt=()=>{$('[data-c]',host).textContent=n?`${ok} صح من ${n} (المجموع ${Q.length})`:`${Q.length} سؤالاً`};cnt();
+    Q.forEach(([q,i],j)=>{const d=document.createElement('div');d.className='bq';d.innerHTML=`<span class="bn">${j+1}</span><div></div>${q[5]?`<div class="dev"><small class="muted">على الجهاز</small><pre class="code">${esc(q[5])}</pre></div>`:''}`;host.append(d);renderQ(d.children[1],q,{onAnswer:r=>{n++;if(r)ok++;d.classList.add('done');record(i,r);cnt()}})});
+    $('[data-rs]',host).onclick=draw;
+    $('[data-all]',host).onclick=()=>$$('.bq',host).forEach((d,j)=>{if(d.classList.contains('done'))return;const q=Q[j][0];d.classList.add('done');$$('.opt',d).forEach(b=>{b.disabled=true;if(+b.dataset.k===q[3])b.classList.add('ok')});const f=$('.fb',d);f.className='fb ok';f.innerHTML=`<b class="h">الجواب: ${esc(q[2][q[3]])}</b>${esc(q[4])}`})};
+  draw()}
+Bank($('#q1'),'b1');Bank($('#q2'),'b2');Bank($('#q3'),'b3');
+
+const C1=String.raw`#include <stdio.h>
+#include <unistd.h>
+#include <signal.h>
+void hand(int s){
+printf("good luck operating system\n");
+}
+int main(){
+signal(SIGQUIT,hand);
+while(1)
+pause();
+}`,C2=String.raw`#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/wait.h>
+int main(){
+int n,x,y;
+n=fork();
+if(n==0){
+printf("Son: My Id=%d , My parent Id=%d\n",getpid(),getppid());
+exit(0);
+}
+else{
+x=wait(&y);
+printf("Dad: My Id=%d , My parent Id=%d\n",getpid(),getppid());
+}
+}`,C3=String.raw`#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/wait.h>
+int main(){
+int n,x,y,i;
+n=fork();
+if(n==0){
+for(i=1;i<=5;i++){
+printf("%d\n",i);
+sleep(1);
+}
+exit(0);
+}
+else{
+x=wait(&y);
+printf("انتهى الابن\n");
+}
+}`,C4=String.raw`#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/wait.h>
+int main(){
+int n,x,y,i,s=0;
+n=fork();
+if(n==0){
+for(i=1;i<=10;i++)
+s=s+i;
+printf("Son sum=%d\n",s);
+exit(0);
+}
+else{
+x=wait(&y);
+for(i=11;i<=20;i++)
+s=s+i;
+printf("Dad sum=%d\n",s);
+}
+}`;
+const log=(s,re)=>s.some(x=>x.log.some(l=>re.test(l))),outs=s=>s.map(x=>x.lastM).filter(Boolean).map(m=>[m,m.out.map(o=>o.t).join('')]),M=t=>`<span class="en mono">${t}</span>`;
+const base=o=>({f:(p,t)=>o.put('/home/student/'+p,o.file(t||'')),d:(p,m)=>{const n=o.put('/home/student/'+p,o.dir());if(m)n.mode=m;return n}});
+Term($('#x1'),{init(o){const{f,d}=base(o);d('dir',0o750);f('dir/a.txt','a\n');f('file1','hello\n');f('file','data\n');d('empty');f('prog.c','#include <stdio.h>\nint main(){\nprintf("exam ok\\n");\n}\n');f('Desktop/text','read me\n');f('Desktop/old','x\n')},tasks:[
+ {t:`اعرض تفاصيل محتويات المجلد ${M('dir')}.`,sol:'ls -l dir',ok:(o,s)=>log(s,/^ls -\w*l\w* (\.\/)?dir\/?$/)},
+ {t:`اسمح لباقي المستخدمين باستعراض محتويات ${M('dir')}.`,hint:'الباقي = o، والاستعراض = r.',sol:'chmod o+r dir',ok:o=>o.mode('dir')==='754'},
+ {t:`أنشئ مجلداً فارغاً ${M('new')} على سطح مكتب student بالمسار الكامل.`,sol:'mkdir /home/student/Desktop/new',ok:(o,s)=>!!o.has('Desktop/new')&&log(s,/^mkdir \/home\/student\/Desktop\/new\/?$/)},
+ {t:`احذف المجلد الفارغ ${M('empty')}.`,sol:'rmdir empty',ok:o=>!o.has('empty')},
+ {t:`أنشئ ملفاً فارغاً ${M('f')} واجعل سماحياته ${M('rw-r-xr-x')}.`,sol:'touch f\nchmod 655 f',ok:o=>o.mode('f')==='655'},
+ {t:`انسخ ${M('file1')} إلى سطح المكتب باسم ${M('file2')}.`,sol:'cp file1 Desktop/file2',ok:o=>o.text('Desktop/file2')==='hello\n'&&!!o.has('file1')},
+ {t:`احذف الملف ${M('old')} من سطح المكتب.`,sol:'rm Desktop/old',ok:o=>!o.has('Desktop/old')},
+ {t:`غيّر اسم ${M('file')} إلى ${M('newfile')}.`,sol:'mv file newfile',ok:o=>!o.has('file')&&o.text('newfile')==='data\n'},
+ {t:`اقرأ الملف ${M('text')} الموجود على سطح المكتب.`,sol:'cat Desktop/text',ok:(o,s)=>log(s,/^cat (\/home\/student\/|~\/)?(Desktop\/)?text$/)&&o.text('Desktop/text')==='read me\n'},
+ {t:`احفظ خرج ${M('pwd')} في ملف ${M('out')}.`,sol:'pwd 1>out',ok:o=>/^\/home/.test(o.text('out')||'')},
+ {t:`نفّذ ${M('aa')} واحفظ رسالة الخطأ في ${M('eout')}، ثم اقرأ الملف.`,sol:'aa 2>eout\ncat eout',ok:(o,s)=>/command not found/.test(o.text('eout')||'')&&log(s,/^cat eout$/)},
+ {t:`ترجم ${M('prog.c')} إلى ملف خرج اسمه ${M('exam.out')} وشغّله.`,sol:'gcc -o exam.out prog.c\n./exam.out',ok:(o,s)=>outs(s).some(([m,t])=>m.name==='exam.out'&&/exam ok/.test(t))}]});
+Term($('#x2'),{init(o){const{f,d}=base(o);d('dir');f('dir/a.txt','a\n');f('file','data\n');d('work');f('work/x','x\n');f('.hid','h\n');f('big','0123456789'.repeat(60)+'\n');d('Desktop/work');f('Desktop/text','read me\n')},tasks:[
+ {t:`أنشئ مجلداً فارغاً ${M('new')} داخل ${M('dir')}.`,sol:'mkdir dir/new',ok:o=>!!(o.has('dir/new')||{}).d},
+ {t:`أنشئ ملفاً فارغاً ${M('file')} داخل ${M('dir')}.`,sol:'touch dir/file',ok:o=>o.text('dir/file')===''},
+ {t:`انسخ ${M('text')} من سطح المكتب إلى ${M('dir')}.`,sol:'cp Desktop/text dir',ok:o=>o.text('dir/text')==='read me\n'},
+ {t:'اعرض كل الملفات مع المخفية ومع التفاصيل.',sol:'ls -la',ok:(o,s)=>log(s,/^ls (-la|-al|-l -a|-a -l)$/)},
+ {t:'اعرض التفاصيل مرتبة حسب الحجم، الأصغر أولاً.',sol:'ls -lSr',ok:(o,s)=>log(s,/^ls -(?=\w*l)(?=\w*S)(?=\w*r)\w+$/)},
+ {t:`اجعل سماحيات ${M('file')} الموجود في مجلدك هكذا: ${M('rwxr--r--')}.`,sol:'chmod 744 file',ok:o=>o.mode('file')==='744'},
+ {t:`أضف القراءة والتنفيذ للجميع على ${M('file')} بالحروف.`,sol:'chmod a+rx file',ok:(o,s)=>o.mode('file')==='755'&&log(s,/^chmod [ugoa,+rx]+ file$/)},
+ {t:`احذف المجلد ${M('work')} الموجود في مجلدك مع ما فيه.`,sol:'rm -r work',ok:o=>!o.has('work')&&!!o.has('Desktop/work')},
+ {t:`انتقل إلى ${M('work')} الموجود على سطح المكتب.`,sol:'cd Desktop/work',ok:(o,s)=>s[0].cwd==='/home/student/Desktop/work'},
+ {t:'ارجع إلى مجلدك الرئيسي بأقصر أمر.',sol:'cd',ok:(o,s)=>s[0].cwd==='/home/student'&&s[0].log[s[0].log.length-1]==='cd'}]});
+ForkLab($('#sl'),{sigs:true,hideKill:true,src:C1,say:'اضغط «شغّل» حتى يصل البرنامج إلى pause، ثم اضغط زر الإشارة.'});
+Writer($('#w1'),{src:C1,sig:3,blanks:['<signal.h>','int s','signal(SIGQUIT,hand);','while(1)','pause();'],out:/\S/,outMsg:'ضغطنا الزر ولم يطبع البرنامج شيئاً. تأكد من signal ومن حلقة الانتظار.',need:[[/signal\s*\(\s*(SIGQUIT|3)\s*,/,'ربط SIGQUIT بالتابع'],[/while\s*\(\s*1\s*\)|for\s*\(\s*;\s*;\s*\)/,'حلقة الانتظار while(1)']],ask:'اكتب برنامجاً يطبع good luck operating system عند الضغط على الزر. الفحص يضغط الزر بدلاً عنك.',chunks:['المكتبات، ومعها signal.h','التابع فوق main','signal تربط الإشارة بالتابع','حلقة تبقي البرنامج حياً']});
+Writer($('#w2'),{src:C2,blanks:['fork()','n==0','getpid()','getppid()','exit(0)','wait(&y)'],need:[[/fork\s*\(/,'استدعاء fork'],[/wait\s*\(/,'wait في الأب'],[/(getppid[\s\S]*){2}/,'getppid في السطرين']],out:/\d+[\s\S]*\d+[\s\S]*\d+[\s\S]*\d+/,outMsg:'المطلوب أربعة أرقام: رقمان للابن ورقمان للأب.',ask:'اكتب البرنامج: كل عملية تطبع اسمها ورقمها ورقم أبيها.',chunks:['المكتبات الأربع','fork وحفظ النتيجة في n','if: الابن يطبع وينتهي','else: الأب ينتظر ثم يطبع']});
+Writer($('#w3'),{src:C3,blanks:['fork()','n==0','i=1;i<=5;i++','sleep(1);','exit(0)','wait(&y)'],need:[[/for\s*\(|while\s*\(/,'حلقة العد'],[/sleep\s*\(\s*1\s*\)/,'sleep(1) داخل الحلقة'],[/wait\s*\(/,'wait في الأب']],out:/1\s+2\s+3\s+4\s+5\s+\S/,outMsg:'الخرج المطلوب: 1 إلى 5، كل رقم بسطر، ثم جملة الأب.',ask:'الابن يعد من 1 إلى 5 كل ثانية، ثم الأب يطبع جملة.',chunks:['المكتبات الأربع','متحول i مع n و x و y','الابن: for وبداخلها printf و sleep','الأب: wait ثم الجملة']});
+ForkLab($('#l3'),{src:C3,nap:true,max:120,hideKill:true});
+Writer($('#w4'),{src:C4,blanks:['s=0','fork()','i=1;i<=10;i++','s=s+i;','wait(&y)','i=11;i<=20;i++'],need:[[/fork\s*\(/,'استدعاء fork']],out:/^(?=[\s\S]*\b55\b)(?=[\s\S]*\b155\b)/,outMsg:'المطلوب أن يظهر 55 من الابن و 155 من الأب.',ask:'الابن يطبع مجموع 1 إلى 10، والأب مجموع 11 إلى 20.',chunks:['s=0 قبل fork','الابن: يجمع 1 إلى 10 ويطبع وينتهي','الأب: ينتظر','الأب: يجمع 11 إلى 20 ويطبع']});
+Term($('#x3'),{tasks:[
+ {t:`${M('ids.c')}: الابن والأب، كل واحد يطبع اسمه ورقمه ورقم أبيه. الأب ينتظر.`,sol:'gedit ids.c &\n\n'+C2+'\n\ngcc ids.c\n./a.out',ok:(o,s)=>outs(s).some(([m,t])=>{const[d,c]=m.procs;return c&&(t.match(new RegExp('\\b'+d.pid+'\\b','g'))||[]).length>=2&&t.includes(c.pid)&&t.includes(m.bash)})},
+ {t:`${M('sum.c')}: الابن مجموع 1 إلى 10، والأب مجموع 11 إلى 20.`,sol:'gedit sum.c &\n\n'+C4+'\n\ngcc sum.c\n./a.out',ok:(o,s)=>outs(s).some(([m,t])=>m.procs.length===2&&/\b55\b/.test(t)&&/\b155\b/.test(t))},
+ {t:`${M('count.c')}: الابن يعد من 1 إلى 5 كل ثانية، ثم الأب يطبع أن الابن انتهى.`,sol:'gedit count.c &\n\n'+C3+'\n\ngcc count.c\n./a.out',ok:(o,s)=>outs(s).some(([m,t])=>m.procs.length===2&&m.clock>=4&&/1\s+2\s+3\s+4\s+5\s+\S/.test(t)&&m.out[m.out.length-1].pid===m.procs[0].pid)},
+ {t:`${M('quit.c')}: يطبع good luck operating system عند ${M('Ctrl+\\')}. جرّبه ثم اخرج بـ ${M('Ctrl+C')}.`,hint:'الزر موجود تحت الشاشة إذا لم يعمل من لوحة المفاتيح.',sol:'gedit quit.c &\n\n'+C1+'\n\ngcc quit.c\n./a.out\n(Ctrl+\\)\n(Ctrl+C)',ok:(o,s)=>outs(s).some(([m,t])=>/good luck operating system/i.test(t)&&m.procs[0].sig[3]&&!m.alive().length)}]});
+
+/* why */
+$('#whyList').innerHTML=DATA.why.map(([q,a])=>`<details><summary>${esc(q)}</summary><div class="ans">${esc(a)}</div></details>`).join('');
+$('#whyAll').onclick=()=>$$('#whyList details').forEach(d=>d.open=true);$('#whyNone').onclick=()=>$$('#whyList details').forEach(d=>d.open=false);
+
+/* quiz */
+const qMode=Seg($('#qzMode'),[['practice','تدريب'],['exam','امتحان 20 سؤال']],'practice'),qPool=Seg($('#qzPool'),[['all','كل الأسئلة'],['wrong','أخطائي السابقة'],['weak','الأقسام الضعيفة']],'all');
+let QZ=null;
+function qPoolIdx(kind){const all=DATA.quiz.map((_,i)=>i);if(kind==='wrong')return all.filter(i=>qstats[i]&&qstats[i].w>0);
+  if(kind==='weak')return all.filter(i=>isWeak(DATA.quiz[i][0]));return all}
+function qTick(){if(!QZ||!QZ.exam||QZ.done)return;const left=Math.max(0,QZ.limit-((Date.now()-QZ.t0)/1000|0));const el=$('#qzTimer');if(el)el.textContent=`${left/60|0}:${String(left%60).padStart(2,'0')}`;if(left<=0)qFinish()}
+function qStart(){const exam=qMode.get()==='exam';let pool=qPoolIdx(qPool.get());
+  if(!pool.length){$('#qzBody').innerHTML=`<p class="muted">${qPool.get()==='wrong'?'ما عندك أخطاء مسجلة بعد. ابدأ بكل الأسئلة.':'ما في أقسام ضعيفة بعد. حل الاختبار أولاً.'}</p>`;return}
+  pool=shuffle(pool);if(exam)pool=pool.slice(0,20);
+  QZ={exam,pool,i:0,ans:[],t0:Date.now(),limit:15*60,timer:null,done:false};
+  if(exam)QZ.timer=setInterval(qTick,1000);qShow()}
+function qShow(){const i=QZ.pool[QZ.i],q=DATA.quiz[i];
+  $('#qzBody').innerHTML=`<div class="qmeta"><span>سؤال ${QZ.i+1} من ${QZ.pool.length}</span><span class="chip">${secTitle($('#'+q[0]))}</span>${QZ.exam?'<span class="spacer"></span><span>الوقت الباقي</span><span class="timer" id="qzTimer"></span>':''}</div><div id="qzQ"></div><div class="row end"><button class="btn pri" id="qzNx" disabled>${QZ.i===QZ.pool.length-1?'النتيجة':'التالي'}</button></div>`;
+  qTick();
+  QZ.r=renderQ($('#qzQ'),q,{feedback:!QZ.exam,onAnswer:(ok,k)=>{QZ.ans[QZ.i]={i,ok,k};record(i,ok);$('#qzNx').disabled=false;$('#qzNx').focus({preventScroll:true})}});
+  $('#qzNx').onclick=()=>{QZ.i++;QZ.i<QZ.pool.length?qShow():qFinish()}}
+function qFinish(){if(QZ.done)return;QZ.done=true;clearInterval(QZ.timer);const n=QZ.pool.length,r=QZ.ans.filter(x=>x&&x.ok).length,pct=Math.round(r/n*100);
+  const by={};QZ.pool.forEach((qi,j)=>{const s=DATA.quiz[qi][0];by[s]=by[s]||{r:0,n:0};by[s].n++;if(QZ.ans[j]&&QZ.ans[j].ok)by[s].r++});
+  const wrong=QZ.pool.filter((qi,j)=>!QZ.ans[j]||!QZ.ans[j].ok);
+  if(QZ.exam){const h=store.get('exams',[]);h.unshift({d:Date.now(),r,n});store.set('exams',h.slice(0,5))}
+  $('#qzBody').innerHTML=`<p class="qq">النتيجة: ${r} من ${n} (${pct}%)</p>
+   <div class="tw"><table><thead><tr><th>القسم</th><th class="c">صح</th><th></th></tr></thead><tbody>${Object.entries(by).map(([s,v])=>`<tr><td>${secTitle($('#'+s))}</td><td class="c mono">${v.r}/${v.n}</td><td>${v.r<v.n?`<a href="#${s}">راجع القسم</a>`:'<span class="muted">تمام</span>'}</td></tr>`).join('')}</tbody></table></div>
+   ${wrong.length?`<h3>الأسئلة التي أخطأت فيها</h3><ul>${wrong.map(qi=>`<li>${esc(DATA.quiz[qi][1])} الجواب: <b>${esc(DATA.quiz[qi][2][DATA.quiz[qi][3]])}</b></li>`).join('')}</ul><button class="btn pri" id="qzRetry">أعد الأسئلة الخاطئة</button>`:'<p><span class="verdict ok">ولا غلطة. انتقل لبطاقات الحفظ.</span></p>'}`;
+  const rb=$('#qzRetry');if(rb)rb.onclick=()=>{QZ={exam:false,pool:shuffle(wrong),i:0,ans:[],done:false};qShow()};histUI()}
+function histUI(){const h=store.get('exams',[]);$('#qzHistory').textContent=h.length?'آخر امتحاناتك: '+h.map(x=>`${x.r}/${x.n}`).join('، '):''}
+$('#qzStart').onclick=()=>{if(QZ&&!QZ.done&&QZ.ans.length&&!confirm('في اختبار شغّال. تبدأ من جديد؟'))return;if(QZ)clearInterval(QZ.timer);qStart()};histUI();
+
+/* deck */
+let boxes=store.get('cards',null)||DATA.cards.map(()=>1);if(boxes.length!==DATA.cards.length)boxes=DATA.cards.map((_,i)=>boxes[i]||1);
+const session=store.get('session',0)+1;store.set('session',session);
+let queue=[],qpos=0;
+function buildQueue(all){queue=shuffle(DATA.cards.map((_,i)=>i).filter(i=>all||boxes[i]===1||(boxes[i]===2&&session%2===0)||(boxes[i]===3&&session%4===0)));if(!queue.length)queue=shuffle(DATA.cards.map((_,i)=>i));qpos=0;deckShow()}
+function deckShow(){const c=$('#fc');c.classList.add('noanim');c.classList.remove('flip');void c.offsetWidth;c.classList.remove('noanim');
+  const b=[1,2,3].map(x=>boxes.filter(y=>y===x).length);$('#boxes').innerHTML=`<span>الصندوق 1: ${b[0]}</span><span>الصندوق 2: ${b[1]}</span><span>الصندوق 3: ${b[2]}</span>`;
+  if(qpos>=queue.length){$('#fcF').textContent='خلصت بطاقات هذه الجلسة';$('#fcB').textContent='ارجع بكرة، أو اضغط «راجع كل البطاقات».';$('#fcPos').textContent='';$('#fcAgain').disabled=$('#fcKnow').disabled=true;return}
+  $('#fcAgain').disabled=$('#fcKnow').disabled=false;const i=queue[qpos];$('#fcF').textContent=DATA.cards[i][0];$('#fcB').textContent=DATA.cards[i][1];$('#fcPos').textContent=`${qpos+1} من ${queue.length}، الصندوق ${boxes[i]}. اضغط البطاقة أو مسافة لتقلبها.`}
+function grade(know){if(qpos>=queue.length)return;const i=queue[qpos];boxes[i]=know?Math.min(3,boxes[i]+1):1;store.set('cards',boxes);if(!know)queue.push(i);qpos++;deckShow()}
+function deckJump(i){queue=[i,...shuffle(DATA.cards.map((_,j)=>j).filter(j=>j!==i))];qpos=0;deckShow()}
+$('#fc').onclick=()=>$('#fc').classList.toggle('flip');$('#fcAgain').onclick=()=>grade(false);$('#fcKnow').onclick=()=>grade(true);
+$('#fcAll').onclick=()=>buildQueue(true);$('#fcResetBoxes').onclick=()=>{if(confirm('ترجع كل البطاقات للصندوق 1؟')){boxes=DATA.cards.map(()=>1);store.set('cards',boxes);buildQueue(true)}};
+buildQueue(false);
+
+keyScope=(e,inBtn)=>{
+  if(curId==='cards'){if(e.key===' '&&!inBtn){e.preventDefault();$('#fc').classList.toggle('flip');return true}if(e.key==='1'){grade(false);return true}if(e.key==='2'){grade(true);return true}}
+  if(curId==='quiz'&&QZ&&!QZ.done&&QZ.r){if(/^[1-4]$/.test(e.key)){QZ.r.pickNum(+e.key);return true}if(e.key==='Enter'&&!inBtn){const b=$('#qzNx');if(b&&!b.disabled)b.click();return true}}
+  return false};
+
+const h=location.hash.slice(1);
+if(h&&$('#'+h))setTimeout(()=>go(h),60);
+else{const pos=store.get('pos',null);if(pos&&pos!=='map'&&$('#'+pos))setTimeout(()=>toast('وقفت آخر مرة عند: '+secTitle($('#'+pos)),'تابع من هناك',()=>go(pos)),700)}
+/* bidi: codeRuns() comes from runs.js */
+const SKIP='pre,.term,bdi,.en,.mono,code,svg,script,style,textarea,.bits,.pkt,.plug,kbd';
+function fixBidi(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const hits=[];
+  for(let n=w.nextNode();n;n=w.nextNode()){if(codeRuns(n.data).length&&n.parentElement&&!n.parentElement.closest(SKIP))hits.push(n)}
+  hits.forEach(n=>{const f=document.createDocumentFragment();let last=0;codeRuns(n.data).forEach(([i,j])=>{f.append(n.data.slice(last,i));const b=document.createElement('bdi');b.dir='ltr';b.textContent=n.data.slice(i,j);if(j-i<22)b.style.whiteSpace='nowrap';f.append(b);last=j});f.append(n.data.slice(last));n.replaceWith(f)})}
+fixBidi($('.content'));
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)fixBidi(n);else if(n.nodeType===3&&n.parentElement)fixBidi(n.parentElement)}))).observe($('.content'),{childList:true,subtree:true});
+document.body.dataset.ready='1';
+})();
+
+</script>
+</body>
+</html>

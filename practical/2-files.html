@@ -749,8 +749,9 @@ function miniGame(host,scoreEl,items,optsFor){let order=shuffle(items),i=0,sc=0,
    MiniC.compile(src) -> {ok, errors:[{line,msg}], warnings:[{line,fn}], code, lines}
    new Machine({pid, bash}) -> load(prog), step(pid), kill(pid,sig), tick(sec). Values follow real Linux (checked with gcc on Ubuntu 22.04). */
 const MiniC=(()=>{
-const HEAD={fork:'unistd.h',getpid:'unistd.h',getppid:'unistd.h',sleep:'unistd.h',exit:'stdlib.h',wait:'sys/wait.h',printf:'stdio.h',kill:'signal.h'};
-const ARGC={fork:[0,0],getpid:[0,0],getppid:[0,0],sleep:[1,1],exit:[1,1],wait:[1,1],kill:[2,2],printf:[1,99]};
+const HEAD={fork:'unistd.h',getpid:'unistd.h',getppid:'unistd.h',sleep:'unistd.h',exit:'stdlib.h',wait:'sys/wait.h',printf:'stdio.h',kill:'signal.h',signal:'signal.h',pause:'unistd.h'};
+const SIGN={SIGHUP:1,SIGINT:2,SIGQUIT:3,SIGKILL:9,SIGUSR1:10,SIGUSR2:12,SIGTERM:15,SIG_DFL:0,SIG_IGN:1};
+const ARGC={fork:[0,0],getpid:[0,0],getppid:[0,0],sleep:[1,1],exit:[1,1],wait:[1,1],kill:[2,2],signal:[2,2],pause:[0,0],printf:[1,99]};
 function lex(src){const T=[],heads=[],errs=[];let i=0,line=1;
   const push=(t,v)=>T.push({t,v,line});
   while(i<src.length){const c=src[i];
@@ -771,7 +772,7 @@ function lex(src){const T=[],heads=[],errs=[];let i=0,line=1;
     push('op',o);i+=o.length}
   T.push({t:'eof',v:'end of input',line});return{T,heads,errs}}
 
-function compile(src){const L=lex(src),T=L.T,errors=[...L.errs],warnings=[],code=[],decl=new Set();let p=0,loops=[];
+function compile(src){const L=lex(src),T=L.T,errors=[...L.errs],warnings=[],code=[],fns={};let decl=new Set(),p=0,loops=[],entry=0;
   const bail=m=>{throw m};
   const peek=v=>T[p].t!=='str'&&T[p].v===v, at=()=>T[p];
   const show=t=>t.t==='eof'?'end of input':t.t==='str'?'string constant':t.t==='num'?'numeric constant':`'${t.v}' token`;
@@ -785,9 +786,12 @@ function compile(src){const L=lex(src),T=L.T,errors=[...L.errs],warnings=[],code
     if(t.t==='id'){p++;
       if(t.v==='NULL'){emit('PUSH',0);return}
       if(peek('(')){p++;let n=0;if(!peek(')'))do{assign();n++}while(peek(',')&&++p);need(')');
+        if(fns[t.v]){emit('CALLF',t.v,n);return}
         if(!ARGC[t.v])bail({line:t.line,msg:`undefined reference to '${t.v}'`,link:1});
         const[a,b]=ARGC[t.v];if(n<a||n>b){if(!(t.v==='sleep'||t.v==='exit')||n)bail({line:t.line,msg:`error: too ${n<a?'few':'many'} arguments to function '${t.v}'`});bail({line:t.line,msg:`error: too few arguments to function '${t.v}'`})}
         warn(t.v,t.line);emit('CALL',t.v,n);return}
+      if(!decl.has(t.v)&&t.v in SIGN&&(L.heads.includes('signal.h')||L.heads.includes('sys/wait.h'))){emit('PUSH',SIGN[t.v]);return}
+      if(!decl.has(t.v)&&fns[t.v]){emit('PUSH',{fn:t.v});return}
       if(!decl.has(t.v))bail({line:t.line,msg:`error: '${t.v}' undeclared (first use in this function)`});
       if(peek('++')||peek('--')){const d=T[p++].v==='++'?1:-1;emit('LOAD',t.v);emit('LOAD',t.v);emit('PUSH',d);emit('BIN','+');emit('STORE',t.v);emit('POP');return}
       emit('LOAD',t.v);return}
@@ -820,18 +824,24 @@ function compile(src){const L=lex(src),T=L.T,errors=[...L.errs],warnings=[],code
     if(peek('break')){p++;line(t.line);if(!loops.length)bail({line:t.line,msg:'error: break statement not within loop or switch'});loops[loops.length-1].push(emit('JMP'));need(';');return}
     if(peek('return')){p++;line(t.line);if(peek(';'))emit('PUSH',0);else expr();emit('RET');need(';');return}
     line(t.line);expr();emit('POP');need(';')}
-  try{while(!peek('main')){const t=at();if(t.t==='eof')bail({line:t.line,msg:"undefined reference to 'main'",link:1});if(!['int','void'].includes(t.v))bail({line:t.line,msg:`error: expected declaration before ${t.t==='id'?`'${t.v}'`:show(t)}`});p++}
-    p++;need('(');while(!peek(')')){if(at().t==='eof')need(')');p++}p++;
+  /* functions other than main, such as a signal handler; a line like void hand(int s); is a prototype */
+  function func(){p++;const nm=T[p++].v,ps=[];need('(');while(!peek(')')){if(at().t==='eof')need(')');if(at().t==='id'&&!['int','void'].includes(at().v))ps.push(at().v);p++}p++;
+    const f=fns[nm]=fns[nm]||{line:at().line};if(peek(';')){p++;return}
+    decl=new Set(ps);f.ps=ps;f.pc=code.length;need('{');while(!peek('}'))stmt();line(T[p++].line);emit('PUSH',0);emit('RET');decl=new Set()}
+  const funcs=()=>{while(['int','void'].includes(at().v)&&T[p+1].t==='id'&&T[p+1].v!=='main'&&T[p+2].v==='(')func()};
+  try{funcs();while(!peek('main')){const t=at();if(t.t==='eof')bail({line:t.line,msg:"undefined reference to 'main'",link:1});if(!['int','void'].includes(t.v))bail({line:t.line,msg:`error: expected declaration before ${t.t==='id'?`'${t.v}'`:show(t)}`});p++}
+    p++;need('(');while(!peek(')')){if(at().t==='eof')need(')');p++}p++;entry=code.length;
     if(!peek('{'))need('{');p++;
-    while(!peek('}'))stmt();const end=T[p++].line;line(end);emit('PUSH',0);emit('RET');
+    while(!peek('}'))stmt();const end=T[p++].line;line(end);emit('PUSH',0);emit('RET');funcs();
+    const nb=Object.keys(fns).find(k=>fns[k].pc==null);if(nb)bail({line:fns[nb].line,msg:`undefined reference to '${nb}'`,link:1});
     if(at().t!=='eof')bail({line:at().line,msg:`error: expected identifier or '(' before ${at().t==='id'?`'${at().v}'`:show(at())}`})}
   catch(e){if(!e.msg)throw e;errors.push(e)}
-  return{ok:!errors.length,errors,warnings,code,lines:src.split('\n'),src}}
+  return{ok:!errors.length,errors,warnings,code,entry,fns,lines:src.split('\n'),src}}
 
 class Machine{
   constructor({pid=5301,bash=4796,init=1}={}){this.next=pid;this.bash=bash;this.init=init;this.procs=[];this.out=[];this.clock=0;this.limit=64}
-  load(prog){this.prog=prog;const r=this.mk(this.bash,0,[],{});r.root=true;this.settle(r);return r}
-  mk(ppid,pc,stack,vars){const p={pid:this.next++,ppid,pc,stack,vars,state:'ready',line:0,status:null,gen:0,kids:0,label:''};this.procs.push(p);return p}
+  load(prog){this.prog=prog;const r=this.mk(this.bash,prog.entry||0,[],{});r.root=true;this.settle(r);return r}
+  mk(ppid,pc,stack,vars){const p={pid:this.next++,ppid,pc,stack,vars,state:'ready',line:0,status:null,gen:0,kids:0,label:'',sig:{},fr:[]};this.procs.push(p);return p}
   get(pid){return this.procs.find(p=>p.pid===pid)}
   alive(){return this.procs.filter(p=>!['zombie','dead'].includes(p.state))}
   settle(p){/* run up to the next LINE marker so that p.line is the line about to run */
@@ -847,28 +857,37 @@ class Machine{
     case'BIN':{const b=S.pop(),a=S.pop();S.push({'+':a+b,'-':a-b,'*':a*b,'/':b?Math.trunc(a/b):0,'%':b?a%b:0,'==':+(a===b),'!=':+(a!==b),'<':+(a<b),'>':+(a>b),'<=':+(a<=b),'>=':+(a>=b)}[i.a]);break}
     case'JMP':p.pc=i.a;break;case'JZ':{const v=S.pop();this.ev&&this.ev.push({k:'cond',pid:p.pid,v:!!v});if(!v)p.pc=i.a;break}
     case'JZK':if(!S[S.length-1])p.pc=i.a;break;case'JNZK':if(S[S.length-1])p.pc=i.a;break;
-    case'RET':this.exit(p,S.pop()||0,'return');break;
+    case'CALLF':this.frame(p,this.prog.fns[i.a],S.splice(S.length-i.b,i.b),{push:1});break;
+    case'RET':if(p.fr.length)return this.unframe(p,S.pop());this.exit(p,S.pop()||0,'return');break;
     case'CALL':return this.call(p,i)}}
   call(p,i){const A=p.stack.splice(p.stack.length-i.b,i.b),S=p.stack,E=e=>this.ev&&this.ev.push({pid:p.pid,...e});
     switch(i.a){
     case'getpid':S.push(p.pid);break;case'getppid':S.push(p.ppid);E({k:'ppid',v:p.ppid,orphan:p.orphan});break;
     case'printf':{let n=1;const t=String(A[0]).replace(/%(d|i|u|s|c|%)/g,(m,x)=>x==='%'?'%':String(A[n++]??0));this.out.push({pid:p.pid,t});E({k:'print',t});S.push(t.length);break}
     case'fork':{if(this.alive().length>=this.limit){S.push(-1);E({k:'forkfail'});break}
-      const c=this.mk(p.pid,p.pc,[...S,0],{...p.vars});c.gen=p.gen+1;p.kids++;S.push(c.pid);E({k:'fork',child:c.pid});const ev=this.ev;this.settle(c);this.ev=ev;break}
+      const c=this.mk(p.pid,p.pc,[...S,0],{...p.vars});c.sig={...p.sig};c.fr=p.fr.map(f=>({...f,vars:{...f.vars}}));c.gen=p.gen+1;p.kids++;S.push(c.pid);E({k:'fork',child:c.pid});const ev=this.ev;this.settle(c);this.ev=ev;break}
     case'exit':this.exit(p,A[0],'exit');break;
     case'sleep':p.state='sleeping';p.wake=this.clock+Number(A[0]);S.push(0);E({k:'sleep',v:A[0]});return'block';
     case'wait':{const kids=this.procs.filter(q=>q.ppid===p.pid&&q.state!=='dead');
       if(!kids.length){S.push(-1);E({k:'waitfail'});break}
       const z=kids.find(q=>q.state==='zombie');if(z){this.reap(p,z,A[0]);break}
       p.state='waiting';p.ref=A[0];E({k:'wait'});return'block'}
-    case'kill':{this.kill(A[0],A[1]);S.push(0);break}}}
+    case'signal':{const h=A[1];p.sig={...p.sig,[A[0]]:h&&h.fn?h.fn:h===1?1:0};S.push(0);E({k:'signal',sig:A[0],fn:h&&h.fn});break}
+    case'pause':p.state='paused';S.push(-1);E({k:'pause'});return'block';
+    case'kill':{const ev=this.ev;S.push(0);this.kill(A[0],A[1]);this.ev=ev;break}}}
+  frame(p,f,A,o){p.fr.push({pc:p.pc,vars:p.vars,...o});p.vars=Object.fromEntries(f.ps.map((n,i)=>[n,A[i]??0]));p.pc=f.pc}
+  /* back from a function. A wait that a signal interrupted goes on waiting; sleep and pause do not (real Linux, signal() with SA_RESTART) */
+  unframe(p,v){const f=p.fr.pop();p.pc=f.pc;p.vars=f.vars;this.ev&&this.ev.push({k:'ret',pid:p.pid,sig:f.sig});if(f.push)p.stack.push(v);
+    if(f.st==='waiting'){const z=this.procs.find(q=>q.ppid===p.pid&&q.state==='zombie');if(z)this.reap(p,z,p.ref);else{p.state='waiting';return'block'}}}
   reap(p,z,ref){z.state='dead';if(ref&&ref.ref)p.vars[ref.ref]=z.status;p.stack.push(z.pid);this.ev&&this.ev.push({k:'reap',pid:p.pid,child:z.pid,v:z.status,name:ref&&ref.ref})}
   end(p,status){p.state='zombie';p.status=status;
     this.procs.forEach(q=>{if(q.ppid===p.pid&&q.state!=='dead'){q.ppid=this.init;q.orphan=true;if(q.state==='zombie')q.state='dead';else this.ev&&this.ev.push({k:'orphan',pid:q.pid})}});
     const d=this.get(p.ppid);if(d&&d.state==='waiting'){d.state='ready';this.reap(d,p,d.ref);this.settle(d)}
     else if(!d||['zombie','dead'].includes(d.state))p.state='dead'}
   exit(p,v,how){const st=(v&255)<<8;this.ev&&this.ev.push({k:'exit',pid:p.pid,v,st,how});p.how={t:'exit',v:v&255};this.end(p,st)}
-  kill(pid,sig=15){const p=this.get(pid);if(!p||['zombie','dead'].includes(p.state))return false;if(!sig)return true;this.ev=[];this.ev.push({k:'kill',pid,sig});p.how={t:'kill',v:sig};this.end(p,sig);return true}
+  kill(pid,sig=15){const p=this.get(pid);if(!p||['zombie','dead'].includes(p.state))return false;if(!sig)return true;this.ev=[];const h=sig!==9&&p.sig[sig];if(h===1)return true;
+    if(h){this.ev.push({k:'caught',pid,sig,fn:h});this.frame(p,this.prog.fns[h],[sig],{sig,st:p.state});p.state='ready';this.settle(p);return true}
+this.ev.push({k:'kill',pid,sig});p.how={t:'kill',v:sig};this.end(p,sig);return true}
   tick(dt){this.clock+=dt;this.procs.forEach(p=>{if(p.state==='sleeping'&&p.wake<=this.clock+1e-9){p.state='ready';this.settle(p)}})}
   /* run to the end; order(list) picks who goes next. Returns text. */
   run(order=l=>l[0],max=20000){while(max--){const r=this.procs.filter(p=>p.state==='ready');if(!r.length){const s=this.procs.filter(p=>p.state==='sleeping');if(!s.length)break;this.tick(Math.min(...s.map(p=>p.wake))-this.clock);continue}this.step(order(r).pid)}return this.out.map(o=>o.t).join('')}
@@ -910,7 +929,7 @@ class FakeOS{
     else if(q.sh&&sig===9)q.sh.print('\n[أغلقت bash تبع هذه النافذة، وفتحنا واحدة جديدة]\n','err');
     return''}
   flush(m){while(m.seen<m.out.length)m.sh.print(m.out[m.seen++].t,'out');const r=m.procs[0];
-    if(!m.rootDone&&['zombie','dead'].includes(r.state)){m.rootDone=true;if(m.killed)m.sh.print(m.killed===9?'Killed\n':m.killed===15?'Terminated\n':'');if(m.sh.fg===m)m.sh.fg=null;m.sh.changed()}
+    if(!m.rootDone&&['zombie','dead'].includes(r.state)){m.rootDone=true;if(m.killed)m.sh.print(m.killed===9?'Killed\n':m.killed===15?'Terminated\n':m.killed===3?'Quit (core dumped)\n':'');if(m.sh.fg===m)m.sh.fg=null;m.sh.changed()}
     if(!m.alive().length)this.machines=this.machines.filter(x=>x!==m)}
   tick(dt){this.machines.slice().forEach(m=>{m.next=Math.max(m.next,this.pid);let budget=200;m.tick(dt);
       for(;;){const r=m.procs.filter(p=>p.state==='ready');if(!r.length||budget<=0)break;for(const p of r){for(let k=0;k<25&&p.state==='ready';k++)m.step(p.pid);budget-=25}}
@@ -1026,7 +1045,12 @@ class Shell{
       save:(nm,t)=>{const q=os.abs(nm,cwd),z=os.walk(q);if(z.e)return z.e;if(z.n){if(z.n.d)return'Is a directory';if(!os.can(z.n,2))return'Permission denied';z.n.text=t;z.n.m=os.now()}else if(!os.can(z.par,2))return'Permission denied';else os.put(q,os.file(t));this.changed();return''},
       closed:()=>{os.jobs=os.jobs.filter(q=>q!==j);if(this.fg===j)this.fg=null;this.changed()}});
     j.done=()=>{close&&close();if(this.fg===j)this.fg=null;this.print('Terminated\n');this.changed()}}
-  sigint(){this.print('^C\n');if(this.read)this.read=null;else if(this.fg){const g=this.fg;if(g.procs){g.procs.slice().forEach(p=>g.kill(p.pid,2));this.os.flush(g)}else this.os.kill(g.pid,2);this.fg=null}this.changed()}
+  /* Ctrl+C sends 2 (SIGINT), Ctrl+\ sends 3 (SIGQUIT), to every process of the running program */
+  sigint(){this.sigkey(2)}
+  sigkey(sig){const g=this.fg,k=sig===3?'^\\':'^C';
+    if(!g||!g.procs){if(sig===3&&!g&&!this.read)return;this.print(k+(sig===3?'Quit (core dumped)':'')+'\n');if(this.read)this.read=null;else if(g){this.os.kill(g.pid,sig);this.fg=null}return this.changed()}
+    const r=g.procs[0],caught=g.procs.some(p=>p.sig[sig]&&!['zombie','dead'].includes(p.state));this.print(k+(caught||sig===3?'':'\n'));if(!r.sig[sig])g.killed=sig;
+    g.procs.slice().forEach(p=>g.kill(p.pid,sig));this.os.flush(g);this.changed()}
   eof(){if(this.read){this.read=null;this.changed()}}
   complete(s){const m=s.match(/^(.*?)([^\s>]*)$/),pre=m[1],w=m[2];let L;
     if(!pre.trim()&&!w.includes('/'))L=COMMANDS.filter(c=>c.startsWith(w)).map(c=>c+' ');
@@ -1035,7 +1059,7 @@ class Shell{
 }
 
 /* ===== OS widgets: Term, ForkLab, ForkDrill, WaitBox, Writer, PermLab ===== */
-const hlC=s=>esc(s).replace(/(&quot;.*?&quot;)|(\/\/.*)|\b(int|if|else|for|while|return|void)\b|(#\s*include)|\b(fork|wait|exit|sleep|getpid|getppid|printf|kill)(?=\s*\()|\b(\d+)\b/g,(m,a,b,c,d,e,f)=>a?`<span class="st">${a}</span>`:b?`<span class="cm">${b}</span>`:c||d?`<span class="kw">${m}</span>`:e?`<span class="fn">${e}</span>`:`<span class="nu">${f}</span>`);
+const hlC=s=>esc(s).replace(/(&quot;.*?&quot;)|(\/\/.*)|\b(int|if|else|for|while|return|void)\b|(#\s*include)|\b(fork|wait|exit|sleep|getpid|getppid|printf|kill|signal|pause)(?=\s*\()|\b(\d+)\b/g,(m,a,b,c,d,e,f)=>a?`<span class="st">${a}</span>`:b?`<span class="cm">${b}</span>`:c||d?`<span class="kw">${m}</span>`:e?`<span class="fn">${e}</span>`:`<span class="nu">${f}</span>`);
 const ltr=s=>`<span class="en mono">${esc(s)}</span>`;
 /* static code blocks: <pre class="code c">...</pre> gets line numbers and colours */
 $$('pre.code.c').forEach(p=>{p.innerHTML=p.textContent.replace(/^\n|\s+$/g,'').split('\n').map((l,i)=>`<span class="ln"><i>${i+1}</i>${hlC(l)}</span>`).join('')});
@@ -1048,7 +1072,7 @@ function Term(host,opt={}){
    <div class="term" dir="ltr"><div class="tabs"><span data-tabs></span><button type="button" data-new title="نافذة Terminal ثانية">+ Terminal</button><span class="spacer"></span>${tasks.length?'':'<button type="button" data-reset>reset</button>'}</div>
    <div class="ed" data-ed hidden><div class="ed-h"><input data-fn aria-label="اسم الملف" placeholder="file1.c" spellcheck="false"><button type="button" data-sv>Save</button><button type="button" data-cl>Close ✕</button></div><textarea data-tx spellcheck="false" wrap="off" aria-label="محرر النصوص"></textarea><div class="ed-m" data-em></div></div>
    <div class="scr" data-scr></div>
-   <div class="keys2"><button type="button" data-k="tab">Tab</button><button type="button" data-k="up">↑</button><button type="button" data-k="down">↓</button><button type="button" data-k="c">Ctrl+C</button><button type="button" data-k="d">Ctrl+D</button></div></div>`;
+   <div class="keys2"><button type="button" data-k="tab">Tab</button><button type="button" data-k="up">↑</button><button type="button" data-k="down">↓</button><button type="button" data-k="c">Ctrl+C</button><button type="button" data-k="q">Ctrl+\\</button><button type="button" data-k="d">Ctrl+D</button></div></div>`;
   const q=s=>$(s,host);let os,tabs,cur,timer,state,edCtx=null;
   const scr=q('[data-scr]');
   const draw=()=>{const t=tabs[cur];q('[data-tabs]').innerHTML=tabs.map((x,i)=>`<button type="button" data-t="${i}" aria-pressed="${i===cur}">Terminal ${i+1}</button>`).join('');
@@ -1066,11 +1090,11 @@ function Term(host,opt={}){
   function enter(v){const t=tabs[cur],sh=t.sh;t.val='';t.h=null;if(sh.read){put(t,v+'\n','in');sh.read.line(v);draw().focus({preventScroll:true});return}
     if(sh.fg){put(t,v+'\n','in');refreshBuf();draw().focus({preventScroll:true});return}
     t.buf+=`<span class="pr">${esc(sh.prompt)}</span><span class="in">${esc(v)}\n</span>`;t.lock=1;sh.exec(v);t.lock=0;const i=draw();if(!edCtx)i.focus({preventScroll:true});check()}
-  function act(k){const t=tabs[cur],sh=t.sh;if(k==='c'){put(t,t.val||'','in');t.val='';sh.sigint()}else if(k==='d')sh.eof();
+  function act(k){const t=tabs[cur],sh=t.sh;if(k==='c'){put(t,t.val||'','in');t.val='';sh.sigint()}else if(k==='q')sh.sigkey(3);else if(k==='d')sh.eof();
     else if(k==='tab'){const r=sh.complete(t.val||'');t.val=r.s;if(r.L)put(t,sh.prompt+r.s+'\n'+r.L.map(x=>x.replace(/\/$/,'/').trim().split('/').slice(x.trim().endsWith('/')?-2:-1).join('/')).join('  ')+'\n','out')}
     else{const H=sh.hist;if(!H.length)return;if(t.h==null)t.h=H.length;t.h=Math.max(0,Math.min(H.length,t.h+(k==='up'?-1:1)));t.val=H[t.h]||''}
     const i=draw();i.focus({preventScroll:true});i.setSelectionRange(i.value.length,i.value.length)}
-  function key(e){e.stopPropagation();const c=e.ctrlKey&&e.key.toLowerCase();if(c==='c'&&!getSelection().toString()){e.preventDefault();act('c')}else if(c==='d'){e.preventDefault();act('d')}else if(c==='l'){e.preventDefault();tabs[cur].buf='';draw().focus()}
+  function key(e){e.stopPropagation();const c=e.ctrlKey&&e.key.toLowerCase();if(c==='c'&&!getSelection().toString()){e.preventDefault();act('c')}else if(e.ctrlKey&&(c==='\\'||e.code==='Backslash')){e.preventDefault();act('q')}else if(c==='d'){e.preventDefault();act('d')}else if(c==='l'){e.preventDefault();tabs[cur].buf='';draw().focus()}
     else if(e.key==='Tab'&&!e.shiftKey&&e.target.value){e.preventDefault();act('tab')}else if(e.key==='ArrowUp'){e.preventDefault();act('up')}else if(e.key==='ArrowDown'){e.preventDefault();act('down')}}
   $$('[data-k]',host).forEach(b=>b.onclick=()=>act(b.dataset.k));
   scr.onclick=e=>{if(!getSelection().toString())$('input',scr).focus({preventScroll:true})};
@@ -1085,7 +1109,7 @@ function Term(host,opt={}){
 
 /* ---------- process names ---------- */
 const pname=(m,p)=>{if(p===m.procs[0])return'الأب';const g=m.procs.filter(x=>x.gen===p.gen),b=['','الابن','الحفيد','ابن الحفيد'][p.gen]||'جيل '+p.gen;return g.length>1?`${b} ${g.indexOf(p)+1}`:b};
-const ST={ready:'جاهز',waiting:'ينتظر wait',sleeping:'نائم sleep',zombie:'انتهى، ينتظر أباه يقرأ حالته',dead:'انتهى'};
+const ST={ready:'جاهز',waiting:'ينتظر wait',sleeping:'نائم sleep',paused:'ينتظر إشارة pause',zombie:'انتهى، ينتظر أباه يقرأ حالته',dead:'انتهى'};
 const explainY=y=>y==null?'':(y&127)?`انقتل بالإشارة ${y&127}`:`انتهى لحاله بـ exit(${y>>8})`;
 
 /* ---------- ForkLab ----------
@@ -1095,7 +1119,7 @@ function ForkLab(host,opt){const PS=opt.presets||[{n:'',src:opt.src,say:opt.say}
    <div class="fl"><div><pre class="code fcode" data-code></pre><textarea class="fsrc" data-src hidden spellcheck="false" dir="ltr" aria-label="الكود"></textarea><div data-err></div></div>
    <div><div class="procs" data-pr></div><div class="fout" dir="ltr"><small>Terminal</small><pre data-out></pre></div></div></div>
    <div class="say" data-say aria-live="polite"></div>
-   <div class="ctrls"><button class="btn pri" data-st>${icon('next')}نفّذ سطر</button><button class="btn" data-go>${icon('play')}شغّل</button><button class="btn" data-re>${icon('restart')}أعد</button><span class="spacer"></span><span class="muted small">دور مين؟</span><div class="seg" data-ord></div></div>`;
+   <div class="ctrls"><button class="btn pri" data-st>${icon('next')}نفّذ سطر</button><button class="btn" data-go>${icon('play')}شغّل</button><button class="btn" data-re>${icon('restart')}أعد</button><span class="spacer"></span>${opt.sigs?'<button class="btn" data-sig="3"><span class="en mono">Ctrl+\\</span></button><button class="btn" data-sig="2"><span class="en mono">Ctrl+C</span></button>':''}<span class="muted small"${opt.sigs?' hidden':''}>دور مين؟</span><div class="seg" data-ord${opt.sigs?' style="display:none"':''}></div></div>`;
   const q=s=>$(s,host);let m,src=PS[0].src,timer=null,turn=0,ended=false;
   const ord=Seg(q('[data-ord]'),[['parent','الأب أولاً'],['child','الابن أولاً'],['alt','بالتناوب'],['me','أنا أختار']],opt.order||'parent',()=>render());
   if(PS.length>1)Seg(q('[data-ps]'),PS.map((p,i)=>[i,p.n]),0,v=>{src=PS[v].src;edit(false);load(PS[v].say)});
@@ -1120,6 +1144,10 @@ function ForkLab(host,opt){const PS=opt.presets||[{n:'',src:opt.src,say:opt.say}
       else if(e.k==='sleep')o.push(`${w} نام ${e.v} ثانية.`);
       else if(e.k==='exit')o.push(e.how==='exit'?`${w} أنهى نفسه بـ <span class="mono">exit(${e.v})</span>. حالته ${e.v}×256 = <b>${e.st}</b>.`:`${w} وصل لنهاية الكود وانتهى.`);
       else if(e.k==='orphan')o.push(`${w} صار يتيماً: أبوه مات قبله، فتبنّته العملية 1.`);
+      else if(e.k==='signal')o.push(`من الآن إذا وصلت الإشارة <b>${e.sig}</b> ينفّذ ${w} التابع <span class="mono">${e.fn||'الافتراضي'}</span> بدل أن ينتهي.`);
+      else if(e.k==='pause')o.push(`${w} وقف ينتظر إشارة.`);
+      else if(e.k==='caught')o.push(`وصلت الإشارة <b>${e.sig}</b>. ${w} ترك مكانه وقفز إلى التابع <span class="mono">${e.fn}</span>.`);
+      else if(e.k==='ret')o.push(`انتهى التابع، ورجع ${w} إلى المكان الذي كان فيه.`);
       else if(e.k==='kill')o.push(`وصلت الإشارة <b>${e.sig}</b> إلى ${w} فمات فوراً. لم ينفذ الـ exit.`)}
     say(`${me}، السطر ${L}: ${o.join(' ')||'تنفّذ.'}`)}
   function one(p){if(!m)return false;p=p||pick();if(!p){const z=m.procs.filter(x=>x.state==='sleeping');if(z.length){const d=Math.min(...z.map(x=>x.wake))-m.clock;m.tick(d);say(`مرّت ${d} ثانية وصحي النائم.`);render();return true}return false}
@@ -1127,9 +1155,12 @@ function ForkLab(host,opt){const PS=opt.presets||[{n:'',src:opt.src,say:opt.say}
   function stop(){clearInterval(timer);timer=null;q('[data-go]').innerHTML=icon('play')+'شغّل'}
   function fin(){if(ended||!m||m.alive().length)return;ended=true;stop();const n=m.procs.length;q('[data-say]').insertAdjacentHTML('beforeend',` <b>انتهى البرنامج.</b> عدد العمليات: ${n}.`)}
   q('[data-st]').onclick=()=>{stop();one();fin()};
-  q('[data-go]').onclick=()=>{if(timer)return stop();if(!m||!m.alive().length)load();if(!m)return;q('[data-go]').innerHTML=icon('pause')+'وقّف';let k=0,s=0;timer=setInterval(()=>{const r=m.procs.filter(p=>p.state==='ready');if(!r.length&&m.procs.some(p=>p.state==='sleeping')&&++s===1){say('الابن نائم والأب ينتظر. اقتل الابن من زر kill، أو اضغط «نفّذ سطر» ليمر الوقت.');return stop()}
-      if(++k>60){stop();say('حلقة لا نهائية: الابن لن يوصل إلى exit. اقتله من زر kill.');return}one();fin()},RM?60:650)};
+  q('[data-go]').onclick=()=>{if(timer)return stop();if(!m||!m.alive().length)load();if(!m)return;q('[data-go]').innerHTML=icon('pause')+'وقّف';let k=0,s=0;timer=setInterval(()=>{const r=m.procs.filter(p=>p.state==='ready');if(!r.length&&m.procs.some(p=>p.state==='paused')){say('البرنامج شغّال وينتظر إشارة. اضغط زر Ctrl+\\ ثم زر Ctrl+C وشوف الفرق.');return stop()}
+      if(!opt.nap&&!r.length&&m.procs.some(p=>p.state==='sleeping')&&++s===1){say('الابن نائم والأب ينتظر. اقتل الابن من زر kill، أو اضغط «نفّذ سطر» ليمر الوقت.');return stop()}
+      if(++k>(opt.max||60)){stop();say('حلقة لا نهائية: الابن لن يوصل إلى exit. اقتله من زر kill.');return}one();fin()},RM?60:650)};
   q('[data-re]').onclick=()=>load();
+  $$('[data-sig]',host).forEach(b=>b.onclick=()=>{stop();if(!m||!m.alive().length)return;const p=m.procs[0],s=+b.dataset.sig;m.kill(p.pid,s);const ev=m.ev.slice();m.ev=null;
+    if(ev[0]&&ev[0].k==='kill')say(`وصلت الإشارة <b>${s}</b> ولا يوجد <span class="mono">signal</span> يربطها بتابع، فانتهى البرنامج.`);else if(ev[0])say(`وصلت الإشارة <b>${s}</b>. البرنامج ترك مكانه وقفز إلى التابع <span class="mono">${ev[0].fn}</span>. اضغط «نفّذ سطر».`);render();fin()});
   function render(c){const P=c||m&&m.prog;const at={};if(m)m.alive().forEach(p=>(at[p.line]=at[p.line]||[]).push(p));
     q('[data-code]').innerHTML=(P?P.lines:src.split('\n')).map((l,i)=>{const a=at[i+1]||[];return`<span class="ln${a.length?' at':''}${a.some(p=>p===m.procs[0])?' pa':''}${a.some(p=>p!==m.procs[0])?' ch':''}"><i>${i+1}</i>${hlC(l)||' '}${a.slice(0,4).map(p=>`<em class="${p===m.procs[0]?'cp':'cc'}">${pname(m,p)}</em>`).join('')}${a.length>4?`<em>+${a.length-4}</em>`:''}</span>`}).join('');
     if(!m){q('[data-pr]').innerHTML='';q('[data-out]').innerHTML='';return}
@@ -1176,7 +1207,8 @@ function Writer(host,o){const L=o.src.split('\n');host.innerHTML='<div class="ro
    blank(){b.innerHTML=`<p class="muted small">${o.ask||'اكتب البرنامج كاملاً من راسك، ثم اضغط «ترجم وافحص».'}</p><textarea class="fsrc" dir="ltr" spellcheck="false" rows="20" aria-label="اكتب البرنامج"></textarea><div class="row"><button class="btn pri" data-ck>ترجم وافحص</button><span class="timer" data-t>0:00</span></div><div data-r></div>`;const t0=Date.now(),tm=setInterval(()=>{const e=$('[data-t]',b);if(!e||!document.body.contains(e))return clearInterval(tm);const s=(Date.now()-t0)/1000|0;e.textContent=`${s/60|0}:${String(s%60).padStart(2,'0')}`},1000);
      const ta=$('textarea',b);ta.onkeydown=e=>{e.stopPropagation();if(e.key==='Tab'){e.preventDefault();ta.setRangeText('  ',ta.selectionStart,ta.selectionEnd,'end')}};
      $('[data-ck]',b).onclick=()=>{const c=MiniC.compile(ta.value),r=$('[data-r]',b);if(!c.ok){r.innerHTML=`<div class="co warn"><span class="t">gcc رفض الكود</span>${c.errors.map(e=>`<div class="en mono">${e.link?'':'line '+e.line+': '}${esc(e.msg)}</div>`).join('')}</div>`;return}
-       const miss=(o.need||[]).filter(([x])=>!x.test(ta.value));const m=new MiniC.Machine();m.load(c);const out=m.run(undefined,4000);const ok=!miss.length;if(ok)clearInterval(tm);
+       const miss=(o.need||[]).filter(([x])=>!x.test(ta.value));const m=new MiniC.Machine();m.load(c);let out=m.run(undefined,4000);if(o.sig&&m.alive().length){m.out=[];m.kill(m.procs[0].pid,o.sig);const t=m.run(undefined,400);out+=t}
+       if(o.out&&!o.out.test(out))miss.push([0,o.outMsg||'الخرج غير المطلوب.']);const ok=!miss.length;if(ok)clearInterval(tm);
        r.innerHTML=`<div class="co ${ok?'exam':'warn'}"><span class="t">${ok?'صحيح. البرنامج يترجم ويعمل.':'ترجم، لكن ناقص:'}</span>${miss.map(x=>`<div>${x[1]}</div>`).join('')}${c.warnings.length?`<div>تحذيرات (warning) لأن هذه المكتبات غير مذكورة: ${[...new Set(c.warnings.map(w=>w.head))].map(ltr).join(' ')}</div>`:''}<pre class="code">${esc(out)||'(لا يوجد خرج)'}</pre></div>`}}};
   Seg($('[data-m]',host),[['see','1. شوف'],['fill','2. املأ الفراغ'],['sort','3. رتّب'],['blank','4. من الصفر']],'see',v=>V[v]());V.see()}
 

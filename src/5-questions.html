@@ -1,0 +1,320 @@
+<script type="application/json" meta>
+{"out":"exams/questions.html","lecture":"os1-q","group":"قبل الامتحان","title":"أسئلة الدورات محلولة","short":"أسئلة الدورات محلولة",
+"desc":"48 سؤالاً و4 برامج من ملف الأسئلة المجمّع، محلولة ومشروحة، مع تحويل الأسئلة إلى أوامر تكتبها على الجهاز.",
+"h1":"أسئلة الدورات: من الخيارات إلى الجهاز",
+"lead":"حل كامل لملف «نظم تشغيل عملي 2026» الذي جمعه الطلاب. الدورات السابقة كانت خيارات على الورق، وامتحانك كتابة على الجهاز. لذلك تجاوب السؤال أولاً، ثم تكتبه بيدك في Terminal.",
+"howto":["حل النماذج الثلاثة. بعد كل جواب يظهر السبب وماذا ترى على الجهاز.","اكتب مهام قسمي «على الجهاز» بدون النظر إلى الحل.","احفظ البرامج الأربعة. سؤال الكود موجود في كل نموذج.","وقتك ضيق؟ ابدأ بقسم البرامج، ثم «على الجهاز»."],
+"pic":"<svg viewBox='0 0 150 84' aria-hidden='true'><rect x='16' y='12' width='48' height='60' rx='5' class='o'/><path d='M26 26h28M26 38h28M26 50h18M72 42h14M80 36l6 6-6 6' class='o'/><rect x='94' y='24' width='42' height='36' rx='5' class='o'/><path d='M102 36l6 6-6 6M112 50h14' class='o'/></svg>"}
+</script>
+
+<section id="how" title="من سؤال خيارات إلى أمر تكتبه" group="الأسئلة">
+  <p class="lead">الأفكار نفسها. الذي تغيّر أن الخيارات اختفت، وصرت تكتب الأمر من راسك.</p>
+  <div class="tw"><table><thead><tr><th>على الورق</th><th>على الجهاز</th><th>تكتب</th></tr></thead><tbody>
+   <tr><td>لحذف المجلد الفارغ dir نستخدم...</td><td>احذف المجلد dir</td><td data-answer><code>rmdir dir</code></td></tr>
+   <tr><td>للحصول على سطر السماحيات rw-r-xr-x...</td><td>اجعل صلاحيات file هكذا</td><td data-answer><code>chmod 655 file</code></td></tr>
+   <tr><td>لإنشاء ملف خرج باسم exam.out...</td><td>ترجم prog.c باسم exam.out وشغّله</td><td data-answer><code>gcc -o exam.out prog.c</code> ثم <code>./exam.out</code></td></tr></tbody></table></div>
+  <h3>قبل كل جواب اسأل: أين أنا؟</h3>
+  <p class="prose">كثير من الأسئلة تختلف خياراتها بالمسار فقط. عندما يقول السؤال «سطح مكتب المستخدم الحالي» فاعتبر أنك في مجلدك <code>/home/student</code>.</p>
+  <div class="tw"><table><thead><tr><th>الشكل</th><th>من أين يبدأ</th><th>يعمل؟</th></tr></thead><tbody>
+   <tr><td><code>Desktop/file</code></td><td>من المجلد الحالي</td><td data-answer>نعم، إذا كنت في مجلدك</td></tr>
+   <tr><td><code>/home/student/Desktop/file</code></td><td>من Root</td><td data-answer>نعم، من أي مكان</td></tr>
+   <tr><td><code>~/Desktop/file</code></td><td>من مجلدك</td><td data-answer>نعم، من أي مكان</td></tr>
+   <tr><td><code>/Desktop/file</code></td><td>من Root</td><td data-answer>لا. لا يوجد Desktop داخل Root</td></tr>
+   <tr><td><code>home/student/Desktop</code></td><td>من المجلد الحالي</td><td data-answer>لا. ناقصه / في الأول</td></tr></tbody></table></div>
+  <div class="co memo"><span class="t">للحفظ</span>السؤال ذكر student بالاسم؟ اكتب المسار الكامل <code>/home/student/Desktop</code>.</div>
+</section>
+
+<section id="b1" title="النموذج الأول: 20 سؤالاً" group="الأسئلة"><p class="lead">اضغط الجواب. يظهر السبب، وتحت بعض الأسئلة ما تراه على Linux حقيقي.</p><div id="q1"></div></section>
+<section id="b2" title="النموذج الثاني: صح أو خطأ مع التصحيح" group="الأسئلة"><p class="lead">13 عبارة. إذا كانت خطأ فاختر التصحيح أيضاً، لأن السؤال يطلبه.</p><div id="q2"></div></section>
+<section id="b3" title="التجميع: 15 سؤالاً" group="الأسئلة"><p class="lead">أسئلة من نماذج غير كاملة.</p><div id="q3"></div></section>
+
+<section id="t1" title="على الجهاز: النموذج الأول" group="على الجهاز">
+  <p class="lead">أسئلة الأوامر من النموذج الأول، بدون خيارات. أنت في مجلدك، والملفات جاهزة.</p>
+  <div class="lab"><div id="x1"></div></div>
+</section>
+<section id="t2" title="على الجهاز: الثاني والتجميع" group="على الجهاز">
+  <p class="lead">عبارات النموذج الثاني وأسئلة التجميع كطلبات مباشرة.</p>
+  <div class="lab"><div id="x2"></div></div>
+</section>
+
+<section id="sig" title="signal: ربط زر بتابع" group="البرامج">
+  <p class="lead">سؤال الكود عن <span class="en mono">Ctrl+\</span> جاء مرتين في الملف، ومعه أسئلة خيارات. هذا الموضوع غير موجود في الملفات الداعمة الأربعة، لذلك نبدأ من الصفر.</p>
+  <div class="co note"><span class="t">هل هو مطلوب هذه السنة؟</span>غير مؤكد. الأسئلة من نماذج سابقة، وإعلان الطلاب يقول إن الجلسة الرابعة اختلفت قليلاً هذه السنة. اسأل من حضر الجلسة الرابعة.</div>
+  <p class="prose">عندما تضغط <kbd>Ctrl</kbd>+<kbd>C</kbd> يرسل النظام <b>إشارة</b> (signal) إلى البرنامج. الإشارة رقم، مثل التي ترسلها <code>kill</code>. التصرف العادي: البرنامج ينتهي. التابع <code>signal</code> يغيّر هذا التصرف: «إذا وصلت هذه الإشارة، نفّذ تابعي».</p>
+  <div class="tw"><table><thead><tr><th>الزر</th><th>اسم الإشارة</th><th>رقمها</th></tr></thead><tbody>
+   <tr><td><span class="en mono">Ctrl+C</span></td><td class="en mono" data-answer>SIGINT</td><td data-answer>2</td></tr>
+   <tr><td><span class="en mono">Ctrl+\</span></td><td class="en mono" data-answer>SIGQUIT</td><td data-answer>3</td></tr></tbody></table></div>
+  <div class="co memo"><span class="t">للحفظ</span>INT من interrupt (مقاطعة) وهي مع C، ورقمها 2. و QUIT (خروج) مع الشرطة المائلة، ورقمها 3.</div>
+  <h3>ثلاث قطع فقط</h3>
+  <ol class="prose">
+   <li><b>التابع</b> فوق main، ويستقبل رقم الإشارة: <code>void hand(int s){ ... }</code></li>
+   <li><b>الربط</b> أول main، واسم التابع بدون قوسين: <code>signal(SIGQUIT,hand);</code></li>
+   <li><b>الانتظار</b>، حتى يبقى البرنامج حياً إلى أن تضغط: <code>while(1) pause();</code></li>
+  </ol>
+  <p class="prose">والمكتبة هي <code>signal.h</code>. اسم التابع حر: hand أو sig4 أو أي اسم.</p>
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="play"></span>اضغط الزرين وقارن</span></div><div id="sl"></div></div>
+  <div class="co warn"><span class="t">كيف تخرج من البرنامج؟</span>ربطت <span class="en mono">Ctrl+\</span> فقط، فـ <span class="en mono">Ctrl+C</span> ما زال ينهيه. إذا ربطت الاثنين فاقتله من Terminal ثانٍ بـ <code>kill -9 pid</code>. الإشارة 9 لا يمكن ربطها.</div>
+</section>
+
+<section id="c1" title="برنامج 1: عبارة عند الضغط على زر" group="البرامج">
+  <div class="co note"><span class="t">السؤال</span>اكتب برنامجاً يطبع good luck operating system عند الضغط على <span class="en mono">^\</span>. (النموذج الثاني، وسؤال الكود 1 في التجميع)</div>
+  <p class="prose"><span class="en mono">^\</span> تعني <span class="en mono">Ctrl+\</span>، إذن الإشارة SIGQUIT. لو طلب <span class="en mono">Ctrl+C</span> تغيّر كلمة واحدة: SIGINT.</p>
+  <div class="lab"><div id="w1"></div></div>
+  <h3>الخرج على Linux حقيقي</h3>
+<pre class="code">$ ./a.out
+^\good luck operating system
+^\good luck operating system
+^C</pre>
+  <div class="co warn"><span class="t">فخ</span>ضع <span class="en mono">\n</span> في آخر الـ printf. بدونها يبقى النص في الذاكرة ولا يظهر عند الضغط، فتظن أن البرنامج لا يعمل.</div>
+</section>
+
+<section id="c2" title="برنامج 2: الأب والابن مع الأرقام" group="البرامج">
+  <div class="co note"><span class="t">السؤال</span>اكتب برنامجاً يطبع اسم الأب مع pid الخاص به و pid أبيه، ويطبع اسم الابن مع pid الخاص به و pid الأب. (النموذج الأول)</div>
+  <p class="prose">كل عملية تطبع سطراً بنفس الشكل: <code>getpid()</code> رقمي، و <code>getppid()</code> رقم أبي. سطر الابن داخل if، وسطر الأب داخل else.</p>
+  <div class="lab"><div id="w2"></div></div>
+  <h3>الخرج على Linux حقيقي</h3>
+<pre class="code">Son: My Id=626 , My parent Id=625
+Dad: My Id=625 , My parent Id=590</pre>
+  <div class="co exam"><span class="t">كيف تتأكد من الجواب؟</span>رقم أبي الابن (625) يساوي رقم الأب (625). ورقم أبي الأب (590) هو bash، وتراه بالأمر <code>ps</code>.</div>
+</section>
+
+<section id="c3" title="برنامج 3: الابن يعدّ من 1 إلى 5" group="البرامج">
+  <div class="co note"><span class="t">السؤال</span>الابن يطبع الأرقام من 1 إلى 5، رقماً كل ثانية. الأب ينتظر انتهاء الابن ثم يطبع «انتهى الابن». (سؤال الكود 2 في التجميع)</div>
+  <div class="tw"><table><thead><tr><th>العبارة في السؤال</th><th>السطر في الكود</th></tr></thead><tbody>
+   <tr><td>ينشئ عملية ابن</td><td data-answer><code>n=fork();</code></td></tr>
+   <tr><td>من 1 إلى 5</td><td data-answer><code>for(i=1;i&lt;=5;i++)</code></td></tr>
+   <tr><td>كل ثانية</td><td data-answer><code>sleep(1);</code> داخل الـ for</td></tr>
+   <tr><td>ينتظر الأب انتهاء الابن</td><td data-answer><code>x=wait(&amp;y);</code> أول سطر في else</td></tr></tbody></table></div>
+  <div class="lab"><div id="w3"></div></div>
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="play"></span>شاهد التنفيذ سطراً سطراً</span></div><div id="l3"></div></div>
+  <div class="co warn"><span class="t">فخ</span>داخل الـ for سطران، printf و sleep، إذن لازم قوسان <span class="en mono">{ }</span>. بدونهما ينام الابن مرة واحدة بعد انتهاء العد.</div>
+</section>
+
+<section id="c4" title="برنامج 4: مجموعان، للابن وللأب" group="البرامج">
+  <div class="co note"><span class="t">السؤال</span>الابن يطبع مجموع الأعداد من 1 إلى 10، والأب يطبع مجموع الأعداد من 11 إلى 20. (سؤال الكود 3 في التجميع)</div>
+  <p class="prose">نعرّف <code>s=0</code> مرة واحدة قبل fork. لكل عملية نسختها، فمجموع الابن لا يدخل في مجموع الأب.</p>
+  <div class="lab"><div id="w4"></div></div>
+  <h3>الخرج على Linux حقيقي</h3>
+<pre class="code">Son sum=55
+Dad sum=155</pre>
+  <div class="co exam"><span class="t">تأكد بالحساب</span>مجموع 1 إلى 10 هو 55. ومجموع 11 إلى 20 هو نفسه مع زيادة 10 على كل عدد من العشرة: 55 + 100 = 155.</div>
+  <p class="prose">السؤال لم يطلب ترتيباً. وضعنا <code>wait</code> في الأب حتى يظهر سطر الابن أولاً.</p>
+</section>
+
+<section id="t3" title="على الجهاز: كل البرامج" group="البرامج">
+  <p class="lead">اكتبها من الصفر بنفس خطوات الامتحان: gedit، حفظ، gcc، تشغيل.</p>
+  <div class="lab"><div id="x3"></div></div>
+</section>
+
+<section id="fixes" title="خطأ في ملف الأسئلة" group="المراجعة">
+  <p class="lead">سؤال واحد لا يوجد له خيار صحيح. جرّبناه على Linux حقيقي.</p>
+  <div class="fix"><h3>التجميع، سؤال 10: <span class="en mono">pwd 1&lt;out</span></h3>
+  <p>الخيارات: كتابة المسار في out، أو عرضه على الشاشة، أو Command not found، أو تفريغ out. والذي يحصل فعلاً:</p>
+<pre class="code">$ pwd 1&lt;out
+bash: pwd: write error: Bad file descriptor</pre>
+  <p>السبب: <span class="en mono">1&lt;out</span> يفتح out للقراءة فقط ويضعه مكان الخرج، فلا يستطيع pwd الكتابة. وإذا لم يكن out موجوداً يظهر No such file or directory.</p>
+  <p>الخيار «عرض المسار على الشاشة لأن pwd لا يقرأ من الدخل» صحيح للأمر <code>pwd &lt; out</code> بدون 1. إذا جاءك السؤال خيارات بنفس هذا النص، فالأغلب أن الكاتب يقصد هذا الخيار.</p></div>
+</section>
+
+<script data>
+const DATA={
+why:[
+['ما الفرق بين `Desktop/file` و `/Desktop/file` ؟','الأول يبدأ من المجلد الحالي. الثاني يبدأ من Root، ولا يوجد Desktop داخل Root، فيظهر No such file or directory.'],
+['ما عمل التعليمة `signal(SIGINT,hand)` ؟','تربط الإشارة 2 التي يرسلها `Ctrl+C` بالتابع hand. عند الضغط ينفذ البرنامج hand بدل أن ينتهي.'],
+['لماذا نضع `while(1)` في برنامج signal؟','حتى يبقى البرنامج شغالاً وينتظر الضغط. بدونها يصل إلى نهاية main وينتهي فوراً.'],
+['لماذا لا يدخل مجموع الابن في مجموع الأب في برنامج 4؟','لأن fork تعطي الابن نسخة من المتحولات. كل عملية تجمع في نسختها من s.'],
+['لماذا `rm dir` لا تحذف المجلد الفارغ؟','لأن rm بدون `-r` تحذف ملفات فقط، وتعطي Is a directory. نستخدم `rmdir dir` أو `rm -r dir`.'],
+['ما محتوى eout بعد `aa 2>eout` ؟','رسالة الخطأ `aa: command not found`، لأن 2 هو مخرج الأخطاء والأمر aa غير موجود.']
+],
+quiz:[
+['how','السؤال يذكر سطح مكتب المستخدم student ولا تعرف المجلد الحالي. أي مسار يعمل من أي مكان؟',['`/home/student/Desktop`','`Desktop`','`/Desktop`','`home/student/Desktop`'],0,'يبدأ من Root ويمر على كل المجلدات، فلا يهم أين أنت.'],
+['how','أنت في `/home/student`. ماذا يعطي `cd /Desktop` ؟',['No such file or directory','يدخل إلى سطح المكتب','يرجع إلى Root','Permission denied'],0,'الشرطة في الأول تعني Root، ولا يوجد Desktop فيه.'],
+
+['b1','للسماح لباقي المستخدمين باستعراض محتويات المجلد dir الموجود في المجلد الحالي',['`chmod g+r dir`','`chmod o+w dir`','`chmod o+r dir`','`chmod g+w dir`'],2,'الباقي = o من others، والاستعراض = قراءة r. الحرف g للمجموعة، و w للكتابة.','$ chmod 750 dir\n$ chmod o+r dir\n$ ls -ld dir\ndrwxr-xr-- ... dir'],
+['b1','لعرض تفاصيل محتويات مجلد dir الموجود في المجلد الحالي',['`ls -l dir`','`ls -l /dir`','`ls dir`','`ls /dir`'],0,'التفاصيل تحتاج `-l`. والمجلد dir في المجلد الحالي، إذن بدون شرطة في الأول.'],
+['b1','في التابع `n=fork()` في العملية الأب قيمة n تساوي:',['pid العملية الابن','0','1','`-1`'],0,'الأب يستلم رقم ابنه، والابن يستلم 0، وعند الفشل `-1`.'],
+['b1','لإنشاء مجلد فارغ باسم new على سطح مكتب المستخدم student',['`mkdir new`','`mkdir /Desktop/new`','`mkdir /home/student/Desktop/new`','`mkdir home/student/Desktop/new`'],2,'المسار الكامل يبدأ من Root ويمر بـ home ثم student. الأمر `mkdir new` ينشئه في المجلد الحالي.','$ mkdir /Desktop/new\nmkdir: cannot create directory \'/Desktop/new\': No such file or directory\n$ mkdir /home/student/Desktop/new\n$'],
+['b1','في التابع `x=wait(&m)` قيمة m هي',['pid العملية الابن','`-1`','رقم يعبر عن كيفية انتهاء العملية الابن','لا شيء مما سبق'],2,'الذي بين القوسين يأخذ طريقة الانتهاء: 256 بعد `exit(1)`، و 9 بعد `kill -9`. أما رقم الابن فيرجع في x.'],
+['b1','لحذف المجلد الفارغ dir الموجود في المجلد الحالي',['`remov dir`','`rm dir`','`delet dir`','`rmdir dir`'],3,'rmdir من remove directory. الأمر rm وحده للملفات.','$ rm dir\nrm: cannot remove \'dir\': Is a directory\n$ rmdir dir\n$'],
+['b1','التابع `getppid()` يعيد',['رقم pid العملية التي استدعت التابع','رقم pid العملية الأب للعملية التي استدعت التابع','رقم pid العملية التالية للعملية التي استدعت التابع','لا شيء مما سبق'],1,'حرف p الزائد من parent. رقم العملية نفسها يأتي من `getpid()`.'],
+['b1','لعرض مسار المجلد الحالي',['`pwd`','`wpd`','`dwp`','لا شيء مما سبق'],0,'print working directory، بنفس ترتيب الحروف.'],
+['b1','لربط الزر `Ctrl+C` بالمقاطعة hand',['`signal(SIGINT,hand)`','`signal(SIGQUIT,hand)`','`fork(SIGINT,hand)`','`fork(SIGQUIT,hand)`'],0,'التابع signal يربط، و `Ctrl+C` يرسل SIGINT. أما SIGQUIT فيرسلها `Ctrl+\\`.'],
+['b1','للانتقال إلى مجلد سطح المكتب للمستخدم الحالي',['`cd /Desktop`','`cd Desktop`','`cd /home/Desktop`','`cd home/Desktop`'],1,'أنت في مجلدك و Desktop بداخله. المسار `/home/Desktop` ناقصه اسم المستخدم.','$ cd /Desktop\nbash: cd: /Desktop: No such file or directory\n$ cd Desktop\n$ pwd\n/home/student/Desktop'],
+['b1','لإنشاء ملف خرج باسم exam.out من الملف prog.c نستخدم التعليمة',['`gcc -o exam.out prog.c`','`gcc prog.c`','`gcc -o prog.c exam.out`','`gcc exam.out`'],0,'بعد `-o` يأتي اسم الخرج مباشرة، ثم ملف الكود. الأمر `gcc prog.c` يعطي a.out.','$ gcc -o exam.out prog.c\n$ ./exam.out'],
+['b1','لإنشاء ملف نصي فارغ باسم file في المجلد الحالي',['`touch file`','`cat file`','`mkdir file`','لا شيء مما سبق'],0,'cat تقرأ ملفاً موجوداً، و mkdir تنشئ مجلداً.'],
+['b1','للحصول على سطر السماحيات `rw-r-xr-x` للملف file الموجود في المجلد الحالي نستخدم التعليمة',['`chmod a=rx file`','`chmod u+rw file`','`chmod g-w file`','`chmod 655 file`'],3,'`rw-` هي 6، و `r-x` هي 5، و `r-x` هي 5. الأمر `chmod a=rx` يعطي `r-xr-xr-x`.','$ chmod 655 file\n$ ls -l file\n-rw-r-xr-x ... file'],
+['b1','لنسخ الملف file1 الموجود في المجلد الحالي إلى سطح مكتب المستخدم الحالي باسم file2',['`cp file2 Desktop/file1`','`cp Desktop/file1 file2`','`cp Desktop/file2 file1`','`cp file1 Desktop/file2`'],3,'الترتيب: من، ثم إلى. المصدر file1، والهدف سطح المكتب مع الاسم الجديد.'],
+['b1','لحذف الملف file الموجود على سطح مكتب المستخدم student',['`rm file`','`rm /Desktop/file`','`rm /home/student/Desktop/file`','`rm Desktop/file`'],2,'السؤال حدد student بالاسم، فنكتب المسار الكامل. الأمر `rm Desktop/file` ينجح فقط إذا كنت في مجلد student.'],
+['b1','لتغيير اسم الملف file الموجود في المجلد الحالي إلى newfile',['`rename file newfile`','`rename newfile file`','`mv file newfile`','`mv newfile file`'],2,'mv مع اسم جديد تعيد التسمية، والاسم القديم أولاً.'],
+['b1','لتحويل خرج التعليمة pwd إلى ملف نصي باسم out في المجلد الحالي',['`pwd`','`pwd 1>out`','`pwd 2>out`','لا شيء مما سبق'],1,'1 للنتائج و 2 للأخطاء. مع 2 يظهر المسار على الشاشة ويبقى out فارغاً.','$ pwd 1>out\n$ cat out\n/home/student'],
+['b1','لقراءة ملف باسم text موجود على سطح مكتب المستخدم الحالي',['`cat Desktop/text`','`cat /Desktop/text`','`cat > Desktop/text`','`cat >/Desktop/text`'],0,'القراءة بدون سهم. السهم الواحد يفرغ الملف وينتظر كتابتك، فتخسر محتواه.'],
+['b1','عند تنفيذ التعليمة `cd ..` فإنه',['سيتم الانتقال إلى مجلد المستخدم الحالي','سيتم الانتقال إلى المجلد الأب للمجلد الحالي','سيتم الانتقال إلى المجلد `/`','لا شيء مما سبق'],1,'نقطتان تعني المجلد الأعلى. أما مجلد المستخدم فتصل إليه بـ cd وحدها.'],
+['b1','عند قراءة الملف eout بعد تنفيذ السطر `aa 2>eout` فإن النتيجة',['الملف فارغ','Command not found','`/home/student`','لا شيء مما سبق'],1,'aa ليس أمراً، فيخرج خطأ، و 2 تحفظ الأخطاء في eout بدل الشاشة.','$ aa 2>eout\n$ cat eout\naa: command not found'],
+
+['b2','في `chmod 244 dir` يمكن للمستخدم استعراض بيانات المجلد',['خطأ: المجموعة والباقي هم من يستطيع الاستعراض','صح','خطأ: لا أحد يستطيع','خطأ: الجميع يستطيع'],0,'2 للمالك تعني كتابة فقط، إذن لا قراءة. و 4 للمجموعة وللباقي تعني قراءة. ليستعرض المالك أيضاً نكتب `chmod 444 dir`.','$ chmod 244 dir\n$ ls -ld dir\nd-w-r--r-- ... dir\n$ ls dir\nls: cannot open directory \'dir\': Permission denied'],
+['b2','التعليمة `ls -lt` ترتب حسب الحجم من الأصغر حجماً',['خطأ: الصحيح `ls -lSr`','صح','خطأ: الصحيح `ls -lS`','خطأ: الصحيح `ls -la`'],0,'الحرف t من time، الأحدث أولاً. والحرف S من size، الأكبر أولاً. والحرف r يعكس فيصير الأصغر أولاً.','$ ls -lSr\n-rw-r--r-- ...  100 ... s1\n-rw-r--r-- ... 5000 ... s2'],
+['b2','يمكن عرض تفاصيل إضافية عن التعليمة ls باستخدام `man ls`',['صح','خطأ: الصحيح `help -ls`','خطأ: الصحيح `ls man`','خطأ: الصحيح `info > ls`'],0,'man من manual. زر q للخروج منها.'],
+['b2','يمكن إنشاء مجلد فارغ باسم new في المجلد dir باستخدام `create dir/new`',['خطأ: الصحيح `mkdir dir/new`','صح','خطأ: الصحيح `touch dir/new`','خطأ: الصحيح `mkdir dir new`'],0,'create ليس أمراً. touch تنشئ ملفاً. و `mkdir dir new` تتعامل مع اسمين منفصلين.','$ create dir/new\ncreate: command not found'],
+['b2','التعليمة `cd ..` تقوم بالعودة للمجلد الأب للمجلد الحالي',['صح','خطأ: الصحيح `cd -`','خطأ: الصحيح `cd /`','خطأ: الصحيح `cd ~`'],0,'أما `cd -` فترجع إلى المجلد السابق الذي كنت فيه، وقد لا يكون الأب.'],
+['b2','تقوم التعليمة `touch Desktop/file` بإنشاء ملف file على سطح المكتب للمستخدم الحالي',['صح','خطأ: الصحيح `touch /Desktop/file`','خطأ: الصحيح `mkdir Desktop/file`','خطأ: الصحيح `touch file Desktop`'],0,'ما دمت في مجلدك فالمسار صحيح.'],
+['b2','يمكن قراءة الملف file باستخدام التعليمة `read file`',['خطأ: الصحيح `cat file`','صح','خطأ: الصحيح `cat > file`','خطأ: الصحيح `touch file`'],0,'انتبه على الجهاز: read أمر موجود لشيء آخر، ينتظر أن تكتب سطراً. إذا علقت اضغط `Ctrl+C`.'],
+['b2','التعليمة `chmod 745` تقوم بوضع الصلاحيات `rwxr--r--`',['خطأ: 745 تعطي `rwxr--r-x`','صح','خطأ: 745 تعطي `rwxrw-r-x`','خطأ: 745 تعطي `rwxr-xr--`'],0,'7 هي `rwx`، و 4 هي `r--`، و 5 هي `r-x`. للحصول على `rwxr--r--` نكتب 744.','$ chmod 745 file\n$ ls -l file\n-rwxr--r-x ... file'],
+['b2','هل يمكن استخدام التابع `sig4()` كتابع للمقاطعة؟',['نعم، اسم التابع حر','لا، يجب أن يكون اسمه hand','لا، يجب أن يكون اسمه signal','لا، الإشارة 4 ممنوعة'],0,'أي تابع تعرّفه بالشكل `void sig4(int s)` يصلح، ثم تكتب `signal(SIGINT,sig4)`.'],
+['b2','إذا أردنا حذف المجلد dir والملفات التي داخله نستخدم `rmdir dir`',['خطأ: الصحيح `rm -r dir`','صح','خطأ: الصحيح `rm dir`','خطأ: الصحيح `rmdir -f dir`'],0,'rmdir للمجلد الفارغ فقط.','$ rmdir dir\nrmdir: failed to remove \'dir\': Directory not empty'],
+['b2','إذا أردنا الذهاب إلى المجلد dir الموجود على سطح المكتب نستخدم `cd Desktop/dir`',['صح','خطأ: الصحيح `cd /Desktop/dir`','خطأ: الصحيح `cd dir/Desktop`','خطأ: الصحيح `mv Desktop/dir`'],0,'من مجلدك: Desktop ثم dir.'],
+['b2','نستخدم `signal(SIGINT,hand)` لربط التابع hand بـ `Ctrl+C`',['صح','خطأ: الصحيح `signal(SIGQUIT,hand)`','خطأ: الصحيح `signal(hand,SIGINT)`','خطأ: الصحيح `kill(SIGINT,hand)`'],0,'الإشارة أولاً، ثم اسم التابع بدون قوسين.'],
+['b2','نستخدم التعليمة `gcc prog.c` لإنشاء ملف خرج a.out من الملف prog.c',['صح','خطأ: الخرج اسمه prog.out','خطأ: الخرج اسمه prog','خطأ: يجب كتابة a.out بعد gcc'],0,'بدون `-o` يكون الاسم a.out.'],
+
+['b3','لنسخ الملف file الموجود في المجلد الحالي إلى سطح مكتب المستخدم student نستخدم التعليمة:',['`cp file /home/student/Desktop`','`cp file /Desktop/student`','`cp /home/student/Desktop file`','`cp file Desktop`'],0,'ذكر student بالاسم، فالمسار كامل. الأمر `cp file Desktop` ينجح فقط من داخل مجلد student.'],
+['b3','لحذف مجلد باسم dir مع كافة محتوياته (الملفات والمجلدات الفرعية) نستخدم التعليمة:',['`rmdir dir`','`rm -r dir`','`del dir`','`rm dir`'],1,'r من recursive، تمر على كل ما بداخله. أما del فمن Windows.'],
+['b3','عند تنفيذ التعليمة cd بمفردها (بدون تحديد مسار بعدها) فإنه:',['سيتم الانتقال إلى المجلد الرئيسي للمستخدم الحالي','سيتم الانتقال إلى المجلد الأب للمجلد الحالي','سيتم الانتقال إلى المجلد الجذر','لن يتغير المجلد الحالي'],0,'cd وحدها ترجعك إلى `/home/student` من أي مكان.','$ pwd\n/home/student/Desktop/work\n$ cd\n$ pwd\n/home/student'],
+['b3','لإعطاء صلاحيات القراءة والتنفيذ (rx) للجميع على الملف file، التعليمة الصحيحة هي:',['`chmod a+rx file`','`chmod u+rx,g+rx,o+rx file`','`chmod 555 file`','جميع الخيارات السابقة صحيحة'],3,'الثلاثة تعطي الجميع r و x. الفرق أن 555 تلغي w أيضاً، وإشارة الزائد تترك الموجود.','$ chmod 644 file\n$ chmod a+rx file      # -rwxr-xr-x\n$ chmod 555 file       # -r-xr-xr-x'],
+['b3','الصلاحية x في نظام لينكس مسؤولة عن:',['صلاحية القراءة (Read)','صلاحية الكتابة (Write)','صلاحية التنفيذ (Execute)','جميع ما سبق'],2,'x من execute. وللمجلد تعني الدخول إليه بـ cd.'],
+['b3','لإنهاء أو قتل عملية (Process) معينة باستخدام رقمها نستخدم التعليمة:',['`stop pid`','`kill pid`','`end pid`','`terminate pid`'],1,'kill ثم الرقم. نعرف الرقم من ps. وإذا لم تنتهِ نكتب `kill -9 pid`.'],
+['b3','التابع `getppid()` في برنامج C يعيد:',['رقم pid العملية التي استدعت التابع','رقم pid العملية الأب للعملية التي استدعت التابع','رقم pid العملية الابن','`-1` دائماً'],1,'رقم الابن نأخذه من fork، وليس من getppid.'],
+['b3','لعرض جميع الملفات في المجلد الحالي (بما فيها الملفات المخفية) مع إظهار كافة التفاصيل نستخدم:',['`ls -l`','`ls -a`','`ls -la`','`ls`'],2,'l للتفاصيل، و a للمخفي. الترتيب لا يهم: `ls -al` نفسها.'],
+['b3','لعرض أسماء الملفات فقط في المجلد الحالي (بدون أي تفاصيل إضافية) نستخدم:',['`ls -l`','`ls -a`','`ls`','`ls -d`'],2,'بدون خيارات. أما `ls -d` فتطبع نقطة فقط، أي المجلد نفسه.','$ ls -d\n.'],
+['b3','عند تنفيذ التعليمة `pwd < out` والملف out موجود، فإن النتيجة هي:',['كتابة مسار المجلد الحالي داخل الملف out','عرض مسار المجلد الحالي على الشاشة (لأن pwd لا يقرأ من الدخل القياسي)','يحدث خطأ Command not found','تفريغ محتويات الملف out'],1,'صححنا الأمر هنا. المكتوب في الملف هو `pwd 1<out`، وهذا يعطي خطأ لا يوجد بين الخيارات. التفصيل في قسم «خطأ في ملف الأسئلة».','$ pwd < out\n/home/student\n$ pwd 1<out\nbash: pwd: write error: Bad file descriptor'],
+['b3','لإنشاء ملف نصي فارغ باسم file داخل المجلد dir الموجود في المجلد الحالي نستخدم:',['`touch dir/file`','`mkdir dir/file`','`cat file > dir`','`touch /dir/file`'],0,'المجلد dir في المجلد الحالي، إذن بدون شرطة في الأول.','$ cat file > dir\nbash: dir: Is a directory\n$ touch /dir/file\ntouch: cannot touch \'/dir/file\': No such file or directory'],
+['b3','لنسخ الملف text الموجود على سطح مكتب المستخدم الحالي إلى مجلد dir الموجود في المجلد الحالي نستخدم:',['`cp Desktop/text dir`','`cp dir Desktop/text`','`cp /Desktop/text dir`','`cp text/Desktop dir`'],0,'المصدر أولاً ثم الهدف. الهدف مجلد، فيبقى الاسم text.'],
+['b3','للانتقال إلى مجلد باسم work موجود على سطح مكتب المستخدم الحالي نستخدم التعليمة:',['`cd work/Desktop`','`cd Desktop/work`','`cd /Desktop/work`','`cd /work`'],1,'المجلد الخارجي أولاً: Desktop ثم work بداخله.'],
+['b3','في التابع `n=fork()`، عندما تحدث حالة فشل (فشل إنشاء العملية الابن)، فإن قيمة n تساوي:',['0','1','`-1`','رقم pid للعملية الأب'],2,'`-1` عند الفشل، و 0 عند الابن، ورقم الابن عند الأب.'],
+['b3','لحذف المجلد الفارغ test الموجود في المجلد الحالي نستخدم:',['`rmdir test`','`rm test`','`delete test`','`remove test`'],0,'`rm test` تعطي Is a directory، و delete و remove ليسا أمرين.'],
+
+['t1','نفّذت `cp file1 Desktop/file2` وسطح المكتب فارغ، ثم `ls Desktop`. ماذا يظهر؟',['file2','file1','file1 و file2','لا شيء'],0,'النسخة أخذت الاسم الجديد. الأصل file1 بقي في مجلدك.'],
+['t1','كتبت `cat > Desktop/text` بدل `cat Desktop/text`. ماذا يحصل؟',['يفرغ الملف وينتظر كتابتك','يظهر محتوى الملف','رسالة خطأ','ينسخ الملف'],0,'السهم الواحد يحذف القديم فوراً، حتى لو خرجت بـ `Ctrl+C`.'],
+['t2','ما رقم `rwxr--r--` ؟',['744','745','754','644'],0,'7 ثم 4 ثم 4.'],
+['t2','الأصغر حجماً أولاً مع التفاصيل:',['`ls -lSr`','`ls -lS`','`ls -lt`','`ls -ltr`'],0,'S تبدأ بالأكبر، و r تعكس.'],
+['sig','أي إشارة يرسلها الزر `Ctrl+\\` ؟',['SIGQUIT','SIGINT','SIGKILL','SIGTERM'],0,'`Ctrl+C` يرسل SIGINT، و kill العادي يرسل SIGTERM.'],
+['sig','أين نكتب التابع hand الذي تستدعيه signal؟',['فوق main','داخل main','داخل if الابن','في ملف signal.h'],0,'حتى يعرفه gcc قبل أن يصل إلى سطر signal.'],
+['sig','برنامج فيه `signal(SIGQUIT,hand)` فقط. ضغطنا `Ctrl+C`. ماذا يحصل؟',['ينتهي البرنامج','ينفذ hand','لا شيء','يظهر خطأ'],0,'ربطنا SIGQUIT وحدها. SIGINT بقيت على تصرفها العادي.'],
+['c1','برنامج signal بدون `while(1)` ولا أي انتظار. ماذا يحصل عند التشغيل؟',['ينتهي فوراً قبل أن تضغط','ينتظر الضغط','يطبع العبارة مرة','gcc يرفضه'],0,'بعد سطر signal يصل إلى نهاية main.'],
+['c1','المكتبة الخاصة بالتابع signal:',['signal.h','stdio.h','unistd.h','stdlib.h'],0,'نضيفها فوق مع stdio.h و unistd.h.'],
+['c2','طُبع: `Son: My Id=626 , My parent Id=625`. ما رقم الأب؟',['625','626','624','0'],0,'getppid عند الابن تعطي رقم الأب.'],
+['c2','في سطر الأب، ماذا ترجع `getppid()` ؟',['رقم bash','رقم الابن','0','رقم الأب نفسه'],0,'الأب شغّلته من الـ Terminal، فأبوه bash.'],
+['c3','نسينا قوسي الـ for حول printf و sleep. كم ثانية ينام الابن بالمجموع؟',['1','5','0','25'],0,'الـ for تأخذ سطر printf وحده. ثم ينفذ `sleep(1)` مرة واحدة.'],
+['c3','حذفنا wait من برنامج العد. متى تظهر جملة «انتهى الابن»؟',['في البداية، والابن ما زال يعد','بعد 5 ثوانٍ','لا تظهر','بعد الرقم 3'],0,'الأب لم يعد ينتظر، فيطبع من دون توقف.'],
+['c4','كتبنا `int s;` ولم نعط s قيمة، ثم بدأنا الجمع:',['المجموع غير مضمون','المجموع صحيح دائماً','gcc يرفض الكود','المجموع 0'],0,'قيمة المتحول المحلي قبل إعطائه قيمة غير معرّفة.'],
+['c4','لماذا طبع الأب 155 وليس 210 ؟',['لأن لكل عملية نسختها من s','لأن wait تصفّر s','لأن exit تحذف s','لأن الأب بدأ أولاً'],0,'210 هي 55 + 155، وتحصل لو كانت s مشتركة بينهما.'],
+['t3','ترجمت برنامج signal وشغّلته، ولا يرجع سطر الأوامر. ما المشكلة؟',['لا مشكلة، البرنامج ينتظر الضغط','الكود خطأ','نسيت gcc','الـ Terminal تعطل'],0,'`while(1)` تبقيه شغالاً. اضغط `Ctrl+\\` لترى العبارة، و `Ctrl+C` للخروج.'],
+['t3','كيف تتأكد من الخرج أن الأب انتظر الابن؟',['سطر الأب يظهر آخر شيء','سطر الأب يظهر أولاً','يظهر سطران فقط','تظهر كلمة wait'],0,'wait توقف الأب حتى ينتهي الابن.']
+],
+cards:[
+['`Ctrl+C` أي إشارة؟','SIGINT، رقمها 2'],['`Ctrl+\\` أي إشارة؟','SIGQUIT، رقمها 3'],['ربط `Ctrl+C` بالتابع hand','`signal(SIGINT,hand);`'],['شكل تابع المقاطعة','`void hand(int s){ ... }`'],['إبقاء البرنامج ينتظر','`while(1) pause();`'],
+['الأصغر حجماً أولاً','`ls -lSr`'],['رقم `rw-r-xr-x`','655'],['رقم `rwxr--r--`','744'],['cd وحدها','إلى `/home/student`'],['قيمة fork عند الفشل','`-1`'],['خرج pwd إلى ملف out','`pwd 1>out`'],['خطأ الأمر aa إلى ملف eout','`aa 2>eout`'],['مجموع 1 إلى 10، ومجموع 11 إلى 20','55، و 155'],['رقم كل ثانية','`sleep(1);` داخل الـ for مع القوسين']
+]};
+</script>
+
+<script widgets>
+document.head.insertAdjacentHTML('beforeend','<style>.bq{padding:16px 0;border-top:1px solid var(--line)}.bq .bn{font:600 13px var(--f-mono);color:var(--muted)}.bq .dev{display:none;margin-top:10px}.bq.done .dev{display:block}</style>');
+/* Bank: every question of one section, in the order of the file */
+function Bank(host,sec){const Q=DATA.quiz.map((q,i)=>[q,i]).filter(([q])=>q[0]===sec);let n,ok;host.className='lab';
+  const draw=()=>{n=ok=0;host.innerHTML='<div class="row"><b data-c></b><span class="spacer"></span><button class="btn quiet" data-all>اكشف كل الأجوبة</button><button class="btn quiet" data-rs>من جديد</button></div>';
+    const cnt=()=>{$('[data-c]',host).textContent=n?`${ok} صح من ${n} (المجموع ${Q.length})`:`${Q.length} سؤالاً`};cnt();
+    Q.forEach(([q,i],j)=>{const d=document.createElement('div');d.className='bq';d.innerHTML=`<span class="bn">${j+1}</span><div></div>${q[5]?`<div class="dev"><small class="muted">على الجهاز</small><pre class="code">${esc(q[5])}</pre></div>`:''}`;host.append(d);renderQ(d.children[1],q,{onAnswer:r=>{n++;if(r)ok++;d.classList.add('done');record(i,r);cnt()}})});
+    $('[data-rs]',host).onclick=draw;
+    $('[data-all]',host).onclick=()=>$$('.bq',host).forEach((d,j)=>{if(d.classList.contains('done'))return;const q=Q[j][0];d.classList.add('done');$$('.opt',d).forEach(b=>{b.disabled=true;if(+b.dataset.k===q[3])b.classList.add('ok')});const f=$('.fb',d);f.className='fb ok';f.innerHTML=`<b class="h">الجواب: ${esc(q[2][q[3]])}</b>${esc(q[4])}`})};
+  draw()}
+Bank($('#q1'),'b1');Bank($('#q2'),'b2');Bank($('#q3'),'b3');
+
+const C1=String.raw`#include <stdio.h>
+#include <unistd.h>
+#include <signal.h>
+void hand(int s){
+printf("good luck operating system\n");
+}
+int main(){
+signal(SIGQUIT,hand);
+while(1)
+pause();
+}`,C2=String.raw`#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/wait.h>
+int main(){
+int n,x,y;
+n=fork();
+if(n==0){
+printf("Son: My Id=%d , My parent Id=%d\n",getpid(),getppid());
+exit(0);
+}
+else{
+x=wait(&y);
+printf("Dad: My Id=%d , My parent Id=%d\n",getpid(),getppid());
+}
+}`,C3=String.raw`#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/wait.h>
+int main(){
+int n,x,y,i;
+n=fork();
+if(n==0){
+for(i=1;i<=5;i++){
+printf("%d\n",i);
+sleep(1);
+}
+exit(0);
+}
+else{
+x=wait(&y);
+printf("انتهى الابن\n");
+}
+}`,C4=String.raw`#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/wait.h>
+int main(){
+int n,x,y,i,s=0;
+n=fork();
+if(n==0){
+for(i=1;i<=10;i++)
+s=s+i;
+printf("Son sum=%d\n",s);
+exit(0);
+}
+else{
+x=wait(&y);
+for(i=11;i<=20;i++)
+s=s+i;
+printf("Dad sum=%d\n",s);
+}
+}`;
+const log=(s,re)=>s.some(x=>x.log.some(l=>re.test(l))),outs=s=>s.map(x=>x.lastM).filter(Boolean).map(m=>[m,m.out.map(o=>o.t).join('')]),M=t=>`<span class="en mono">${t}</span>`;
+const base=o=>({f:(p,t)=>o.put('/home/student/'+p,o.file(t||'')),d:(p,m)=>{const n=o.put('/home/student/'+p,o.dir());if(m)n.mode=m;return n}});
+Term($('#x1'),{init(o){const{f,d}=base(o);d('dir',0o750);f('dir/a.txt','a\n');f('file1','hello\n');f('file','data\n');d('empty');f('prog.c','#include <stdio.h>\nint main(){\nprintf("exam ok\\n");\n}\n');f('Desktop/text','read me\n');f('Desktop/old','x\n')},tasks:[
+ {t:`اعرض تفاصيل محتويات المجلد ${M('dir')}.`,sol:'ls -l dir',ok:(o,s)=>log(s,/^ls -\w*l\w* (\.\/)?dir\/?$/)},
+ {t:`اسمح لباقي المستخدمين باستعراض محتويات ${M('dir')}.`,hint:'الباقي = o، والاستعراض = r.',sol:'chmod o+r dir',ok:o=>o.mode('dir')==='754'},
+ {t:`أنشئ مجلداً فارغاً ${M('new')} على سطح مكتب student بالمسار الكامل.`,sol:'mkdir /home/student/Desktop/new',ok:(o,s)=>!!o.has('Desktop/new')&&log(s,/^mkdir \/home\/student\/Desktop\/new\/?$/)},
+ {t:`احذف المجلد الفارغ ${M('empty')}.`,sol:'rmdir empty',ok:o=>!o.has('empty')},
+ {t:`أنشئ ملفاً فارغاً ${M('f')} واجعل سماحياته ${M('rw-r-xr-x')}.`,sol:'touch f\nchmod 655 f',ok:o=>o.mode('f')==='655'},
+ {t:`انسخ ${M('file1')} إلى سطح المكتب باسم ${M('file2')}.`,sol:'cp file1 Desktop/file2',ok:o=>o.text('Desktop/file2')==='hello\n'&&!!o.has('file1')},
+ {t:`احذف الملف ${M('old')} من سطح المكتب.`,sol:'rm Desktop/old',ok:o=>!o.has('Desktop/old')},
+ {t:`غيّر اسم ${M('file')} إلى ${M('newfile')}.`,sol:'mv file newfile',ok:o=>!o.has('file')&&o.text('newfile')==='data\n'},
+ {t:`اقرأ الملف ${M('text')} الموجود على سطح المكتب.`,sol:'cat Desktop/text',ok:(o,s)=>log(s,/^cat (\/home\/student\/|~\/)?(Desktop\/)?text$/)&&o.text('Desktop/text')==='read me\n'},
+ {t:`احفظ خرج ${M('pwd')} في ملف ${M('out')}.`,sol:'pwd 1>out',ok:o=>/^\/home/.test(o.text('out')||'')},
+ {t:`نفّذ ${M('aa')} واحفظ رسالة الخطأ في ${M('eout')}، ثم اقرأ الملف.`,sol:'aa 2>eout\ncat eout',ok:(o,s)=>/command not found/.test(o.text('eout')||'')&&log(s,/^cat eout$/)},
+ {t:`ترجم ${M('prog.c')} إلى ملف خرج اسمه ${M('exam.out')} وشغّله.`,sol:'gcc -o exam.out prog.c\n./exam.out',ok:(o,s)=>outs(s).some(([m,t])=>m.name==='exam.out'&&/exam ok/.test(t))}]});
+Term($('#x2'),{init(o){const{f,d}=base(o);d('dir');f('dir/a.txt','a\n');f('file','data\n');d('work');f('work/x','x\n');f('.hid','h\n');f('big','0123456789'.repeat(60)+'\n');d('Desktop/work');f('Desktop/text','read me\n')},tasks:[
+ {t:`أنشئ مجلداً فارغاً ${M('new')} داخل ${M('dir')}.`,sol:'mkdir dir/new',ok:o=>!!(o.has('dir/new')||{}).d},
+ {t:`أنشئ ملفاً فارغاً ${M('file')} داخل ${M('dir')}.`,sol:'touch dir/file',ok:o=>o.text('dir/file')===''},
+ {t:`انسخ ${M('text')} من سطح المكتب إلى ${M('dir')}.`,sol:'cp Desktop/text dir',ok:o=>o.text('dir/text')==='read me\n'},
+ {t:'اعرض كل الملفات مع المخفية ومع التفاصيل.',sol:'ls -la',ok:(o,s)=>log(s,/^ls (-la|-al|-l -a|-a -l)$/)},
+ {t:'اعرض التفاصيل مرتبة حسب الحجم، الأصغر أولاً.',sol:'ls -lSr',ok:(o,s)=>log(s,/^ls -(?=\w*l)(?=\w*S)(?=\w*r)\w+$/)},
+ {t:`اجعل سماحيات ${M('file')} الموجود في مجلدك هكذا: ${M('rwxr--r--')}.`,sol:'chmod 744 file',ok:o=>o.mode('file')==='744'},
+ {t:`أضف القراءة والتنفيذ للجميع على ${M('file')} بالحروف.`,sol:'chmod a+rx file',ok:(o,s)=>o.mode('file')==='755'&&log(s,/^chmod [ugoa,+rx]+ file$/)},
+ {t:`احذف المجلد ${M('work')} الموجود في مجلدك مع ما فيه.`,sol:'rm -r work',ok:o=>!o.has('work')&&!!o.has('Desktop/work')},
+ {t:`انتقل إلى ${M('work')} الموجود على سطح المكتب.`,sol:'cd Desktop/work',ok:(o,s)=>s[0].cwd==='/home/student/Desktop/work'},
+ {t:'ارجع إلى مجلدك الرئيسي بأقصر أمر.',sol:'cd',ok:(o,s)=>s[0].cwd==='/home/student'&&s[0].log[s[0].log.length-1]==='cd'}]});
+ForkLab($('#sl'),{sigs:true,hideKill:true,src:C1,say:'اضغط «شغّل» حتى يصل البرنامج إلى pause، ثم اضغط زر الإشارة.'});
+Writer($('#w1'),{src:C1,sig:3,blanks:['<signal.h>','int s','signal(SIGQUIT,hand);','while(1)','pause();'],out:/\S/,outMsg:'ضغطنا الزر ولم يطبع البرنامج شيئاً. تأكد من signal ومن حلقة الانتظار.',need:[[/signal\s*\(\s*(SIGQUIT|3)\s*,/,'ربط SIGQUIT بالتابع'],[/while\s*\(\s*1\s*\)|for\s*\(\s*;\s*;\s*\)/,'حلقة الانتظار while(1)']],ask:'اكتب برنامجاً يطبع good luck operating system عند الضغط على الزر. الفحص يضغط الزر بدلاً عنك.',chunks:['المكتبات، ومعها signal.h','التابع فوق main','signal تربط الإشارة بالتابع','حلقة تبقي البرنامج حياً']});
+Writer($('#w2'),{src:C2,blanks:['fork()','n==0','getpid()','getppid()','exit(0)','wait(&y)'],need:[[/fork\s*\(/,'استدعاء fork'],[/wait\s*\(/,'wait في الأب'],[/(getppid[\s\S]*){2}/,'getppid في السطرين']],out:/\d+[\s\S]*\d+[\s\S]*\d+[\s\S]*\d+/,outMsg:'المطلوب أربعة أرقام: رقمان للابن ورقمان للأب.',ask:'اكتب البرنامج: كل عملية تطبع اسمها ورقمها ورقم أبيها.',chunks:['المكتبات الأربع','fork وحفظ النتيجة في n','if: الابن يطبع وينتهي','else: الأب ينتظر ثم يطبع']});
+Writer($('#w3'),{src:C3,blanks:['fork()','n==0','i=1;i<=5;i++','sleep(1);','exit(0)','wait(&y)'],need:[[/for\s*\(|while\s*\(/,'حلقة العد'],[/sleep\s*\(\s*1\s*\)/,'sleep(1) داخل الحلقة'],[/wait\s*\(/,'wait في الأب']],out:/1\s+2\s+3\s+4\s+5\s+\S/,outMsg:'الخرج المطلوب: 1 إلى 5، كل رقم بسطر، ثم جملة الأب.',ask:'الابن يعد من 1 إلى 5 كل ثانية، ثم الأب يطبع جملة.',chunks:['المكتبات الأربع','متحول i مع n و x و y','الابن: for وبداخلها printf و sleep','الأب: wait ثم الجملة']});
+ForkLab($('#l3'),{src:C3,nap:true,max:120,hideKill:true});
+Writer($('#w4'),{src:C4,blanks:['s=0','fork()','i=1;i<=10;i++','s=s+i;','wait(&y)','i=11;i<=20;i++'],need:[[/fork\s*\(/,'استدعاء fork']],out:/^(?=[\s\S]*\b55\b)(?=[\s\S]*\b155\b)/,outMsg:'المطلوب أن يظهر 55 من الابن و 155 من الأب.',ask:'الابن يطبع مجموع 1 إلى 10، والأب مجموع 11 إلى 20.',chunks:['s=0 قبل fork','الابن: يجمع 1 إلى 10 ويطبع وينتهي','الأب: ينتظر','الأب: يجمع 11 إلى 20 ويطبع']});
+Term($('#x3'),{tasks:[
+ {t:`${M('ids.c')}: الابن والأب، كل واحد يطبع اسمه ورقمه ورقم أبيه. الأب ينتظر.`,sol:'gedit ids.c &\n\n'+C2+'\n\ngcc ids.c\n./a.out',ok:(o,s)=>outs(s).some(([m,t])=>{const[d,c]=m.procs;return c&&(t.match(new RegExp('\\b'+d.pid+'\\b','g'))||[]).length>=2&&t.includes(c.pid)&&t.includes(m.bash)})},
+ {t:`${M('sum.c')}: الابن مجموع 1 إلى 10، والأب مجموع 11 إلى 20.`,sol:'gedit sum.c &\n\n'+C4+'\n\ngcc sum.c\n./a.out',ok:(o,s)=>outs(s).some(([m,t])=>m.procs.length===2&&/\b55\b/.test(t)&&/\b155\b/.test(t))},
+ {t:`${M('count.c')}: الابن يعد من 1 إلى 5 كل ثانية، ثم الأب يطبع أن الابن انتهى.`,sol:'gedit count.c &\n\n'+C3+'\n\ngcc count.c\n./a.out',ok:(o,s)=>outs(s).some(([m,t])=>m.procs.length===2&&m.clock>=4&&/1\s+2\s+3\s+4\s+5\s+\S/.test(t)&&m.out[m.out.length-1].pid===m.procs[0].pid)},
+ {t:`${M('quit.c')}: يطبع good luck operating system عند ${M('Ctrl+\\')}. جرّبه ثم اخرج بـ ${M('Ctrl+C')}.`,hint:'الزر موجود تحت الشاشة إذا لم يعمل من لوحة المفاتيح.',sol:'gedit quit.c &\n\n'+C1+'\n\ngcc quit.c\n./a.out\n(Ctrl+\\)\n(Ctrl+C)',ok:(o,s)=>outs(s).some(([m,t])=>/good luck operating system/i.test(t)&&m.procs[0].sig[3]&&!m.alive().length)}]});
+</script>
