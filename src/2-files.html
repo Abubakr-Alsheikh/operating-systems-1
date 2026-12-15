@@ -1,0 +1,142 @@
+<script type="application/json" meta>
+{"out":"practical/2-files.html","lecture":"os1-p2","group":"المحاضرات العملية","title":"عملي 2: أوامر الملفات","short":"أوامر الملفات",
+"desc":"إنشاء الملفات وقراءتها والكتابة فيها ونسخها ونقلها وحذفها: touch و cat و cp و mv و rm.",
+"h1":"الملفات: خمس تعليمات وكل شي تركيبات منها",
+"lead":"الملف فيه جدول من 28 أمراً، لكنها خمس تعليمات فقط مع مسارات مختلفة. افهم القاعدة ولا تحفظ الجدول.",
+"howto":["افهم أول شي الفرق بين <span class='en mono'>&gt;</span> و <span class='en mono'>&gt;&gt;</span>. عليه سؤال امتحاني.","احفظ القاعدة: الهدف مجلد موجود = نفس الاسم. الهدف اسم جديد = يتغير الاسم.","جدول القسم 06 فيه الأوامر الـ 28 كلها. فعّل «تسميع» وغطِّ الأجوبة.","طبّق مهام القسم 07 حتى تحلها بلا تلميح."],
+"pic":"<svg viewBox='0 0 150 84' aria-hidden='true'><path d='M38 12h26l10 10v36H38z' class='o'/><path d='M78 28h26l10 10v36H78z' class='f'/><path d='M78 28h26l10 10v36H78zM86 48h18M86 57h18' class='o'/></svg>"}
+</script>
+
+<section id="create" title="touch: أنشئ ملفاً" group="التعليمات">
+  <div class="tw"><table><thead><tr><th>المطلوب</th><th>الأمر</th></tr></thead><tbody>
+   <tr><td>ملف فارغ في المسار الحالي</td><td data-answer><code>touch file1</code></td></tr>
+   <tr><td>ملف على سطح المكتب</td><td data-answer><code>touch Desktop/file1</code></td></tr>
+   <tr><td>عدة ملفات</td><td data-answer><code>touch f1 f2 f3</code></td></tr>
+   <tr><td>ملف مخفي</td><td data-answer><code>touch .file1</code></td></tr></tbody></table></div>
+  <p class="prose">نفس منطق <span class="en mono">mkdir</span> تماماً: فراغ بين الأسماء، المسار قبل الاسم، والنقطة للمخفي. بعدها <code>ls</code> لتتأكد (أو <code>ls -a</code> للمخفي).</p>
+  <div class="co note"><span class="t">المجلد والملف</span>المجلد أداة لحفظ الملفات وتنظيمها. الملف هو الذي يحوي المعلومات.</div>
+</section>
+
+<section id="cat" title="cat: اقرأ واكتب" group="التعليمات">
+  <p class="prose">أمر واحد بثلاثة أشكال. السهم هو الذي يغيّر المعنى:</p>
+  <div class="tw"><table><thead><tr><th>الأمر</th><th>ماذا يعمل</th><th>المحتوى القديم</th><th>إذا الملف غير موجود</th></tr></thead><tbody>
+   <tr><td><code>cat file1</code></td><td data-answer>يقرأ ويعرض المحتوى</td><td data-answer>يبقى</td><td data-answer>خطأ</td></tr>
+   <tr><td><code>cat &gt; file1</code></td><td data-answer>يكتب</td><td data-answer><b>يُحذف</b></td><td data-answer>ينشئه</td></tr>
+   <tr><td><code>cat &gt;&gt; file1</code></td><td data-answer>يكمل الكتابة من حيث توقف</td><td data-answer><b>يبقى</b></td><td data-answer>ينشئه</td></tr></tbody></table></div>
+  <div class="co memo"><span class="t">للحفظ</span>سهم <b>واحد</b> يترك كتابة <b>واحدة</b> (الأخيرة). سهمان <b>يزيدون</b> على الموجود.</div>
+  <h3>كيف تكتب وتخرج</h3>
+  <ol class="prose"><li>اكتب <code>cat &gt; file1</code> ثم <kbd>Enter</kbd>. المؤشر ينزل لسطر فارغ وينتظرك.</li><li>اكتب النص، مثلاً <span class="en">Hello World</span>.</li><li>اضغط <kbd>Enter</kbd> <b>بعد آخر سطر</b>.</li><li>اخرج بـ <kbd>Ctrl</kbd>+<kbd>C</kbd> كما بالمقرر، أو <kbd>Ctrl</kbd>+<kbd>D</kbd>.</li><li>تأكد: <code>cat file1</code></li></ol>
+  <div class="co warn"><span class="t">لا تنسَ Enter قبل الخروج</span>السطر يُحفظ لما تضغط Enter. إذا ضغطت Ctrl+C قبلها يضيع آخر سطر كتبته.</div>
+  <p class="prose"><code>cat file1</code> على ملف أنشأته بـ touch لا تعرض شيئاً، لأن الملف فارغ. هذا ليس خطأ. و <code>cat f1 f2 f3</code> تعرض محتويات الثلاثة بالترتيب.</p>
+  <div class="co exam"><span class="t">سؤال امتحاني: ما تعليمة إنشاء ملف؟</span>(أ) <span class="en mono">touch</span> (ب) <span class="en mono">cat &gt;&gt;</span> (ج) <span class="en mono">cat &gt;</span> (د) كل ما سبق. <span data-answer><b>الجواب: كل ما سبق.</b> لأن <span class="en mono">cat &gt;</span> و <span class="en mono">cat &gt;&gt;</span> تنشئان الملف إذا لم يكن موجوداً، ونستطيع الكتابة فيه مباشرة.</span></div>
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="target"></span>شوف الفرق بعينك</span></div><div id="t2"></div></div>
+</section>
+
+<section id="cp" title="cp: انسخ" group="التعليمات">
+  <p class="prose"><code>cp S D</code>: الأول المصدر <span class="en">(Source)</span>، والثاني الهدف <span class="en">(Destination)</span>. الأصل يبقى مكانه.</p>
+  <div class="tw"><table><thead><tr><th>الأمر</th><th>النتيجة</th></tr></thead><tbody>
+   <tr><td><code>cp file1 Desktop</code></td><td data-answer>نسخة على سطح المكتب <b>بنفس الاسم</b>. (يمكن <span class="en mono">Desktop/</span>)</td></tr>
+   <tr><td><code>cp file1 Desktop/file2</code></td><td data-answer>نسخة على سطح المكتب <b>باسم file2</b></td></tr>
+   <tr><td><code>cp -r folder1 Desktop</code></td><td data-answer>نسخ <b>مجلد</b> بكل ما فيه. بدون <span class="en mono">-r</span> لا ينسخه.</td></tr>
+   <tr><td><code>cp -r folder1 Desktop/folder2</code></td><td data-answer>نسخ مجلد باسم جديد</td></tr></tbody></table></div>
+  <div class="co memo"><span class="t">القاعدة التي تغني عن الجدول</span>الهدف <b>مجلد موجود</b>؟ يدخل فيه بنفس اسمه.<br>الهدف ينتهي <b>باسم غير موجود</b>؟ هذا هو الاسم الجديد.</div>
+</section>
+
+<section id="mv" title="mv: انقل أو غيّر الاسم" group="التعليمات">
+  <p class="prose"><code>mv S D</code> نفس القاعدة، لكن الأصل <b>لا يبقى</b>.</p>
+  <div class="tw"><table><thead><tr><th>الأمر</th><th>النتيجة</th></tr></thead><tbody>
+   <tr><td><code>mv file1 Desktop/</code></td><td data-answer>نقل بنفس الاسم</td></tr>
+   <tr><td><code>mv file1 Desktop/Nour</code></td><td data-answer>نقل وتغيير الاسم إلى Nour</td></tr>
+   <tr><td><code>mv folder1 f2</code></td><td data-answer>تغيير الاسم فقط، بنفس المكان (إذا f2 غير موجود)</td></tr>
+   <tr><td><code>mv folder1 Desktop/</code></td><td data-answer>نقل مجلد. <b>بدون -r</b></td></tr></tbody></table></div>
+  <div class="co exam"><span class="t">قارن بين cp و mv مع المجلدات</span><span data-answer><span class="mono">cp</span> تحتاج <span class="mono">-r</span> لنسخ المجلد. <span class="mono">mv</span> تعليمة واحدة للملفات والمجلدات بلا خيار. بعد cp يبقى الأصل، وبعد mv لا يبقى.</span></div>
+  <div class="co memo"><span class="t">للحفظ</span>النسخ والحذف يحتاجون يمرّوا على كل شي جوا المجلد: <b>cp -r</b> و <b>rm -r</b>. النقل يغيّر العنوان فقط: <b>mv</b> بلا شي.</div>
+</section>
+
+<section id="rm" title="rm: احذف" group="التعليمات">
+  <div class="tw"><table><thead><tr><th>المطلوب</th><th>الأمر</th></tr></thead><tbody>
+   <tr><td>حذف ملف</td><td data-answer><code>rm file1</code></td></tr>
+   <tr><td>حذف عدة ملفات</td><td data-answer><code>rm f1 f2 f3</code></td></tr>
+   <tr><td>حذف ملف مخفي</td><td data-answer><code>rm .file1</code></td></tr>
+   <tr><td>حذف ملف ضمن مسار</td><td data-answer><code>rm Desktop/file1</code></td></tr>
+   <tr><td>حذف مجلد فارغ</td><td data-answer><code>rmdir Folder1</code></td></tr>
+   <tr><td>حذف مجلد <b>غير فارغ</b></td><td data-answer><code>rm -r Folder1</code></td></tr></tbody></table></div>
+  <p class="prose">لا توجد سلة محذوفات. الذي يُحذف بـ rm لا يرجع، فتأكد من الاسم قبل Enter.</p>
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="game"></span>اختر الأمر الصحيح</span><span class="spacer"></span><span class="muted small" id="gS"></span></div><div id="g"></div></div>
+</section>
+
+<section id="all" title="الأوامر الـ 28 بجدول واحد" group="التثبيت">
+  <p class="lead">فعّل «تسميع» من الشريط، اقرأ المطلوب، قل الأمر، ثم اكشفه. <span class="en mono">path</span> تعني أي مسار.</p>
+  <div class="tw"><table><thead><tr><th>#</th><th>المطلوب</th><th>الأمر</th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+
+<section id="term" title="طبّق مثل الامتحان" group="التثبيت">
+  <div class="lab"><div id="t7"></div></div>
+</section>
+
+<section id="fixes" title="أخطاء الملف الداعم" group="المراجعة">
+  <div class="fix"><h4>1. إنشاء file2 داخل Folder1 (صفحة 2)</h4><div class="bd"><p><span class="lb2">بالملف:</span> «بداخله ملف file2: <span class="en mono">touch file2</span>». هذا ينشئه بالمجلد الحالي وليس داخل Folder1.</p><p><span class="lb2">الصحيح:</span> <code>touch Folder1/file2</code>، أو <code>cd Folder1</code> أولاً.</p></div></div>
+  <div class="fix"><h4>2. «rm file1 لحذف الملف الفارغ» (جدول صفحة 3، السطر 5)</h4><div class="bd"><p><span class="lb2">الصحيح:</span> <code>rm</code> تحذف الملف فارغاً كان أو ممتلئاً. شرط الفراغ خاص بـ <code>rmdir</code> مع المجلدات.</p></div></div>
+  <div class="fix"><h4>3. «يفتح نافذة بيضاء للكتابة» (صفحة 1)</h4><div class="bd"><p>لا تفتح أي نافذة. الـ Terminal نفسه ينزل لسطر فارغ وينتظر كتابتك. لا تظن أن الجهاز علّق.</p></div></div>
+  <div class="fix"><h4>4. فراغ بعد النقطة: touch . file1 و rm . file1 (جدول صفحة 3)</h4><div class="bd"><p><span class="lb2">الصحيح:</span> بلا فراغ: <code>touch .file1</code> و <code>rm .file1</code>. صور التنفيذ بصفحة 4 كتبتها صح. بالفراغ، <span class="en mono">rm . file1</span> تحذف الملف الظاهر file1.</p></div></div>
+  <div class="fix"><h4>5. «الملفات الموجودة في الملف الحالي» (صفحة 1)</h4><div class="bd"><p>المقصود <b>المجلد</b> الحالي. الملف لا يحوي ملفات.</p></div></div>
+</section>
+
+<script data>
+const DATA={
+why:[
+['علّل: cat > و cat >> تُعتبران من تعليمات إنشاء الملفات.','لأنهما تنشئان الملف إذا لم يكن موجوداً، ونستطيع الكتابة فيه مباشرة.'],
+['قارن بين > و >> .','`>` تحذف المحتوى السابق وتكتب مكانه. `>>` تحافظ على السابق وتكمل من حيث توقف المؤشر. كلاهما ينشئ الملف إن لم يوجد.'],
+['علّل: cat file1 لم تعرض شيئاً.','لأن الملف أُنشئ بـ touch وما زال فارغاً.'],
+['قارن بين `rmdir` و `rm -r`','`rmdir` تحذف المجلد الفارغ فقط. `rm -r` تحذف المجلد مع كل محتوياته.'],
+['قارن بين `cp` و `mv`','cp تنسخ ويبقى الأصل، وتحتاج `-r` للمجلدات. mv تنقل ولا يبقى الأصل، وهي نفسها للملفات والمجلدات، وتستخدم لتغيير الاسم.'],
+['ما الفرق بين `cp file1 Desktop` و `cp file1 Desktop/file2` ؟','الأولى نسخة بنفس الاسم file1. الثانية نسخة باسم file2.'],
+['كيف تغير اسم مجلد؟','`mv folder1 f2` بنفس المكان، بشرط ألا يكون f2 مجلداً موجوداً، وإلا يُنقل إلى داخله.'],
+['كيف تضيف سطراً إلى ملف فيه بيانات بدون خسارتها؟','`cat >> file1` ثم الكتابة ثم Enter ثم `Ctrl+C`.']
+],
+quiz:[
+['create','إنشاء ثلاثة ملفات فارغة:',['`touch f1 f2 f3`','`mkdir f1 f2 f3`','`cat f1 f2 f3`','`touch f1,f2,f3`'],0,'فراغ بين الأسماء.'],
+['create','إنشاء ملف مخفي:',['`touch .file1`','`touch -a file1`','`touch . file1`','`hide file1`'],0,'نقطة ملتصقة بالاسم.'],
+['create','تعليمة إنشاء ملف هي:',['كل ما يلي','touch فقط','cat > فقط','cat >> فقط'],0,'الثلاث تنشئ الملف.'],
+['cat','file1 فيه A. نفذت cat > file1 وكتبت B. ماذا يحوي؟',['B','A ثم B','A','فارغ'],0,'سهم واحد يحذف السابق.'],
+['cat','file1 فيه A. نفذت cat >> file1 وكتبت B. ماذا يحوي؟',['A ثم B','B','A','B ثم A'],0,'سهمان يضيفان بالآخر.'],
+['cat','file5 غير موجود ونفذت cat >> file5 :',['يُنشأ الملف','رسالة خطأ','لا يحصل شيء','يُنشأ مجلد'],0,'ينشئ الملف ثم يكتب.'],
+['cat','كيف تخرج من الكتابة بـ cat حسب المقرر؟',['Ctrl + C','Esc','Enter مرتين','exit'],0,'و Ctrl + D تعمل أيضاً.'],
+['cp','نسخ مجلد folder1 إلى سطح المكتب:',['`cp -r folder1 Desktop`','`cp folder1 Desktop`','`mv folder1 Desktop`','`cp Desktop folder1`'],0,'المجلد يحتاج -r.'],
+['cp','cp file1 Desktop/file2 تعني:',['نسخ باسم جديد file2','نسخ ملفين','نقل file1','نسخ file2 إلى file1'],0,'الهدف ينتهي باسم غير موجود.'],
+['cp','في cp S D الحرف S هو:',['المصدر','الهدف','الحجم','السماحية'],0,'Source ثم Destination.'],
+['mv','تغيير اسم folder1 إلى f2:',['`mv folder1 f2`','`cp folder1 f2`','`rename f2`','`mv f2 folder1`'],0,'mv بنفس المكان = تغيير اسم.'],
+['mv','نقل مجلد إلى سطح المكتب:',['`mv folder1 Desktop/`','`mv -r folder1 Desktop/`','`cp -r folder1 Desktop/`','`mv Desktop/ folder1`'],0,'النقل بلا -r.'],
+['mv','بعد mv file1 Desktop/ أين file1؟',['على سطح المكتب فقط','بالمكانين','بالمكان القديم فقط','محذوف'],0,'الأصل لا يبقى.'],
+['rm','حذف مجلد غير فارغ:',['`rm -r Folder1`','`rmdir Folder1`','`rm Folder1`','`rmdir -a Folder1`'],0,'rm بدون -r ترفض المجلدات.'],
+['rm','حذف ملف فيه بيانات:',['`rm file1`','`rmdir file1`','`rm -d file1`','لازم نفرغه أولاً'],0,'rm لا تهتم إذا كان فارغاً.'],
+['all','نقل file1 من path إلى سطح المكتب باسم file2:',['`mv path/file1 Desktop/file2`','`mv file1 path/Desktop/file2`','`cp path/file1 Desktop/file2`','`mv Desktop/file2 path/file1`'],0,'المصدر بمساره، ثم الهدف بمساره واسمه الجديد.'],
+['all','قراءة f1 من المسار path:',['`cat path/f1`','`cat > path/f1`','`cat f1 path`','`ls path/f1`'],0,'السهم يكتب ولا يقرأ.'],
+['term','نسخت مجلداً وظهر omitting directory. ماذا نسيت؟',['`-r`','`/`','`>`','اسم الهدف'],0,'cp -r للمجلدات.'],
+['term','بالغلط كتبت cat > notes على ملف مهم. ماذا حصل؟',['انحذف محتواه فوراً','لا شيء حتى أكتب','أضيف سطر فارغ','ظهر تحذير'],0,'السهم الواحد يفرغ الملف لحظة تنفيذ الأمر.']
+],
+cards:[
+['`touch f`','ينشئ ملفاً فارغاً'],['`cat f`','يقرأ'],['`cat > f`','يكتب ويحذف القديم، وينشئ الملف'],['`cat >> f`','يضيف ويحافظ على القديم، وينشئ الملف'],['الخروج من cat','Enter ثم Ctrl+C'],['`cp S D`','نسخ، الأصل يبقى'],['`cp -r`','نسخ مجلد'],['`mv S D`','نقل أو تغيير اسم، بلا -r للمجلدات'],['`rm f`','حذف ملف'],['`rm -r d`','حذف مجلد غير فارغ'],['`rmdir d`','حذف مجلد فارغ فقط'],['الهدف مجلد موجود','يبقى نفس الاسم'],['الهدف اسم غير موجود','يصير هو الاسم الجديد'],['S و D','Source المصدر، Destination الهدف']
+]};
+</script>
+
+<script widgets>
+const C28=[['إنشاء ملف فارغ بالمسار الحالي','touch file1'],['إنشاء ملف مخفي','touch .file1'],['إنشاء ملف ضمن المسار path','touch path/file1'],['إنشاء ثلاثة ملفات','touch f1 f2 f3'],['حذف ملف بالمسار الحالي','rm file1'],['حذف ملف مخفي','rm .file1'],['حذف ثلاثة ملفات','rm f1 f2 f3'],['حذف ملف من المسار path','rm path/file1'],['قراءة ملف','cat file1'],['قراءة ثلاثة ملفات','cat f1 f2 f3'],['قراءة ملف من المسار path','cat path/f1'],['الكتابة على f1 مع حذف السابق','cat > f1'],['الكتابة على f1 داخل path مع حذف السابق','cat > path/f1'],['إكمال الكتابة على f1','cat >> f1'],['إكمال الكتابة على file1 بسطح المكتب','cat >> Desktop/file1'],['نسخ ملف لسطح المكتب بنفس الاسم','cp file1 Desktop/'],['نسخ ملف لسطح المكتب باسم file2','cp file1 Desktop/file2'],['نسخ ملف من path لسطح المكتب بنفس الاسم','cp path/file1 Desktop/'],['نسخ ملف من path لسطح المكتب باسم file2','cp path/file1 Desktop/file2'],['نسخ مجلد من path بنفس الاسم','cp -r path/folder1 Desktop/'],['نسخ مجلد من path باسم folder2','cp -r path/folder1 Desktop/folder2'],['نقل ملف لسطح المكتب بنفس الاسم','mv file1 Desktop/'],['نقل ملف لسطح المكتب مع كتابة اسمه file1','mv file1 Desktop/file1'],['نقل ملف من path بنفس الاسم','mv path/file1 Desktop/'],['نقل ملف من path باسم file2','mv path/file1 Desktop/file2'],['نقل مجلد من path بنفس الاسم','mv path/folder1 Desktop/'],['نقل مجلد من path باسم folder2','mv path/folder1 Desktop/folder2'],['تغيير اسم ملف أو مجلد من folder1 إلى f2','mv folder1 f2']];
+$('#tb').innerHTML=C28.map(([a,b],i)=>`<tr><td class="mono">${i+1}</td><td>${a}</td><td data-answer><code>${esc(b)}</code></td></tr>`).join('');
+if(document.body.classList.contains('recall'))setRecall(true);
+miniGame($('#g'),$('#gS'),C28.map(([a,b])=>[a,esc(b),'']),a=>{const p=a.split(' ')[0],all=C28.map(x=>esc(x[1])).filter(x=>x!==a);return shuffle([a,...shuffle(all.filter(x=>x.startsWith(p))).slice(0,2),...shuffle(all.filter(x=>!x.startsWith(p)))].slice(0,4))});
+Term($('#t2'),{intro:'اكتب النص، ثم Enter، ثم زر Ctrl+C بالأسفل.',tasks:[
+ {t:'أنشئ <span class="en mono">f1</span> واكتب فيه سطراً، واخرج، واقرأه.',sol:'cat > f1\nHello World\n(Ctrl+C)\ncat f1',ok:(o,s)=>(o.text('f1')||'').split('\n').length>1&&s[0].log.includes('cat f1')},
+ {t:'أضف سطراً ثانياً بدون خسارة الأول.',sol:'cat >> f1\ntext\n(Ctrl+C)',ok:(o,s,t)=>!s[0].read&&(o.text('f1')||'').split('\n').length>2},
+ {t:'اكتب عليه من جديد بسهم واحد، ثم اقرأه. أين ذهب القديم؟',sol:'cat > f1\nnew\n(Ctrl+C)\ncat f1',ok:(o,s)=>!s[0].read&&(o.text('f1')||'').split('\n').length===2&&s[0].log.slice(-1)[0]==='cat f1'}]});
+Term($('#t7'),{tasks:[
+ {t:'أنشئ مجلد <span class="en mono">exam</span> وداخله ملفاً فارغاً <span class="en mono">a.txt</span> بدون الدخول إليه.',sol:'mkdir exam\ntouch exam/a.txt',ok:(o,s)=>!!o.has('exam/a.txt')&&s[0].cwd==='/home/student'},
+ {t:'اكتب داخل <span class="en mono">a.txt</span> كلمة <span class="en mono">linux</span>.',sol:'cat > exam/a.txt\nlinux\n(Ctrl+C)',ok:(o,s)=>/^linux\n$/.test(o.text('exam/a.txt')||'')&&!s[0].read},
+ {t:'أضف تحتها سطراً: <span class="en mono">fork</span>.',sol:'cat >> exam/a.txt\nfork\n(Ctrl+C)',ok:(o,s)=>/^linux\nfork\n$/.test(o.text('exam/a.txt')||'')&&!s[0].read},
+ {t:'انسخ <span class="en mono">a.txt</span> إلى سطح المكتب باسم <span class="en mono">b.txt</span>.',sol:'cp exam/a.txt Desktop/b.txt',ok:o=>!!o.has('Desktop/b.txt')&&!!o.has('exam/a.txt')},
+ {t:'انسخ المجلد <span class="en mono">exam</span> كاملاً إلى سطح المكتب.',sol:'cp -r exam Desktop',ok:o=>!!o.has('Desktop/exam/a.txt')&&!!o.has('exam')},
+ {t:'انقل <span class="en mono">b.txt</span> من سطح المكتب إلى Documents باسم <span class="en mono">Nour</span>.',sol:'mv Desktop/b.txt Documents/Nour',ok:o=>!!o.has('Documents/Nour')&&!o.has('Desktop/b.txt')},
+ {t:'غيّر اسم المجلد <span class="en mono">exam</span> (الذي بمجلدك) إلى <span class="en mono">old</span>.',sol:'mv exam old',ok:o=>!!o.has('old/a.txt')&&!o.has('exam')},
+ {t:'احذف المجلد <span class="en mono">old</span> بما فيه.',sol:'rm -r old',ok:o=>!o.has('old')},
+ {t:'أنشئ ثلاثة ملفات <span class="en mono">f1 f2 f3</span> ثم احذفها بأمر واحد.',sol:'touch f1 f2 f3\nrm f1 f2 f3',ok:(o,s)=>s[0].log.some(l=>/^rm( f[123]){3}$/.test(l))&&!o.has('f1')&&!o.has('f2')&&!o.has('f3')}]});
+</script>

@@ -1,0 +1,11 @@
+{
+  "course": "نظم التشغيل 1",
+  "title": "نظم التشغيل 1: صفحات دراسة تفاعلية",
+  "desc": "شرح تفاعلي بالعربية للقسم العملي من مادة نظم التشغيل 1، مع Terminal وهمي واختبارات.",
+  "lead": "القسم العملي: أوامر Linux والسماحيات والتابع fork. جرّب الأمر بيدك داخل الصفحة قبل الامتحان.",
+  "icon": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='#0B6B60'/><path d='M8 10l6 6-6 6M16 22h8' fill='none' stroke='#fff' stroke-width='3'/></svg>",
+  "libs": ["os/os.css", "os/minic.js", "os/shell.js", "os/widgets.js"],
+  "pages": ["1-directories", "2-files", "3-permissions", "4-fork", "5-exam"],
+  "notes": "<div class=\"notes\"><section><h2>ترتيب الدراسة المقترح</h2><ul><li>الامتحان تطبيق على الجهاز من 26 علامة. كل صفحة فيها Terminal وهمي بمهام.</li><li>ابدأ بعملي 4 لأنه يحتاج وقتاً، ثم راجع 1 و 2 و 3.</li><li>اختم بصفحة «الامتحان التجريبي».</li></ul></section><section><h2>تقدمك محفوظ عندك</h2><p>الصفحات تحفظ تقدمك داخل متصفحك على هذا الجهاز فقط. إذا مسحت بيانات المتصفح يُمسح التقدم.</p></section></div>",
+  "footer": "<p>المادة مبنية على الملفات الداعمة لفريق <a href=\"https://www.bluebitsteam.com\">Blue Bits</a>. هذه الصفحات غير رسمية ولا تمثل الفريق أو الجامعة.</p>"
+}

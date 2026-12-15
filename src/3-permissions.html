@@ -1,0 +1,156 @@
+<script type="application/json" meta>
+{"out":"practical/3-permissions.html","lecture":"os1-p3","group":"المحاضرات العملية","title":"عملي 3: السماحيات ومخارج الأوامر","short":"السماحيات ومخارج الأوامر",
+"desc":"قراءة سطر الصلاحيات، التعديل بـ chmod بالحروف والأرقام، وتحويل stdout و stderr إلى ملفات.",
+"h1":"مين يحق له شو؟",
+"lead":"سطر من 10 خانات يلخص كل الصلاحيات. تعلم قراءته، ثم تغييره بـ chmod بطريقتين، ثم كيف تحفظ نتيجة الأمر وأخطاءه بملفين.",
+"howto":["القسم 02 أولاً: اقرأ السطر من اليسار إلى اليمين، ثلاثة ثلاثة.","العب بلوحة القسم 04 حتى يصير الربط بين الحروف والأرقام تلقائياً.","حل 10 أسئلة من المولّد بالقسم 05.","القسم 06 قصير وعليه سؤال امتحاني."],
+"pic":"<svg viewBox='0 0 150 84' aria-hidden='true'><rect x='8' y='28' width='40' height='28' rx='5' class='p'/><rect x='55' y='28' width='40' height='28' rx='5' class='o'/><rect x='102' y='28' width='40' height='28' rx='5' class='o'/><text x='28' y='47' class='t1'>rwx</text><text x='75' y='47' class='t0'>r-x</text><text x='122' y='47' class='t0'>r--</text></svg>"}
+</script>
+
+<section id="who" title="ثلاثة مستويات وثلاث صلاحيات" group="الأساس">
+  <h3>مين؟</h3>
+  <div class="tw"><table><thead><tr><th>الرمز</th><th>مين هو</th></tr></thead><tbody>
+   <tr><td class="en mono">u (User)</td><td data-answer>المالك: الذي أنشأ الملف أو المجلد. عند إنشاء حسابه تُنشأ معه مجموعة يُضاف إليها مستخدمون.</td></tr>
+   <tr><td class="en mono">g (Group)</td><td data-answer>مجموعة المستخدمين التابعة لهذا الملف</td></tr>
+   <tr><td class="en mono">o (Other)</td><td data-answer>بقية المستخدمين في النظام</td></tr></tbody></table></div>
+  <div class="co exam"><span class="t">مثال الملف</span>عندنا 7 حسابات من student1 إلى student7. الدخول من student1، وأضفنا student2 و student3 إلى المجموعة. <span data-answer><b>User:</b> student1. <b>Group:</b> student2 و 3. <b>Other:</b> student4 و 5 و 6 و 7.</span></div>
+  <h3>شو؟</h3>
+  <div class="tw"><table><thead><tr><th>الحرف</th><th>على مجلد</th><th>على ملف</th></tr></thead><tbody>
+   <tr><td><b class="en mono">r</b> قراءة</td><td data-answer>عرض محتوياته بـ <code>ls</code></td><td data-answer>قراءته بـ <code>cat</code></td></tr>
+   <tr><td><b class="en mono">w</b> كتابة</td><td data-answer>إنشاء أو حذف <b>داخله</b></td><td data-answer>الكتابة بـ <code>cat &gt;</code> أو <code>cat &gt;&gt;</code></td></tr>
+   <tr><td><b class="en mono">x</b> تنفيذ</td><td data-answer>الدخول إليه بـ <code>cd</code></td><td data-answer>تشغيله إذا كان تنفيذياً. الملف النصي لا تأثير لها عليه.</td></tr></tbody></table></div>
+  <div class="co memo"><span class="t">للحفظ</span>المجلد غرفة: <b>r</b> تطلّ من الشباك، <b>w</b> تحط وتشيل أغراض، <b>x</b> تفتح الباب وتفوت.</div>
+</section>
+
+<section id="line" title="اقرأ سطر الصلاحيات" group="الأساس">
+  <p class="prose"><code>ls -l</code> تعرض الصلاحيات لكل محتويات المجلد. <code>ls -ld eng</code> تعرض سطر المجلد <span class="en mono">eng</span> وحده. بدون حرف <span class="en mono">d</span> تعرض ما بداخله.</p>
+  <div class="pmline" dir="ltr" style="margin:18px 0 6px"><span>d</span><span>rwx</span><span>rwx</span><span>r-x</span></div>
+  <div class="tw"><table><thead><tr><th>الخانة</th><th>المعنى</th></tr></thead><tbody>
+   <tr><td>الأولى</td><td data-answer><span class="en mono">d</span> يعني مجلد، و <span class="en mono">-</span> يعني ملف عادي</td></tr>
+   <tr><td>2 إلى 4</td><td data-answer>صلاحيات User</td></tr><tr><td>5 إلى 7</td><td data-answer>صلاحيات Group</td></tr><tr><td>8 إلى 10</td><td data-answer>صلاحيات Others</td></tr></tbody></table></div>
+  <p class="prose">الترتيب داخل كل ثلاثية ثابت <b class="en mono">rwx</b>. مكان الشرطة <span class="en mono">-</span> يعني الصلاحية غير موجودة.</p>
+  <p class="prose"><b>الشكل الافتراضي للمجلد</b> <span class="en mono">drwxrwxr-x</span>: <span data-answer>المالك والمجموعة يملكون كل شي، والباقي قراءة وتنفيذ بدون كتابة.</span></p>
+  <div class="co exam"><span class="t">سؤال الملف: اقرأ <bdi class="en mono">-rw-rw-r--</bdi> للملف gandalf.txt</span><span data-answer>ملف عادي. المستخدم: قراءة وكتابة. المجموعة: قراءة وكتابة. الآخرون: قراءة فقط.</span></div>
+</section>
+
+<section id="sym" title="chmod بالحروف" group="التعديل">
+  <p class="prose">من يقدر يغيّر الصلاحيات؟ <span data-answer><b>صاحب الملف فقط</b> (الذي أنشأه).</span></p>
+  <p class="prose">الصيغة: <b>مين</b> ثم <b>العملية</b> ثم <b>الصلاحية</b>، وبعدها اسم الملف.</p>
+  <div class="tw"><table><thead><tr><th>مين</th><th>العملية</th><th>الصلاحية</th></tr></thead><tbody><tr><td data-answer><b class="en mono">u</b> المالك، <b class="en mono">g</b> المجموعة، <b class="en mono">o</b> الباقي، <b class="en mono">a</b> الكل (all)</td><td data-answer><b class="en mono">+</b> إضافة<br><b class="en mono">-</b> إلغاء<br><b class="en mono">=</b> استبدال: يحذف القديم ويضع الجديد</td><td class="en mono">r w x</td></tr></tbody></table></div>
+  <div class="co warn"><span class="t">الفاصلة بلا فراغات</span>أكثر من تعديل تفصل بينها فاصلة: <code>chmod u-r,g+w,o=rw file1</code>. أي فراغ داخلها يعطي <span class="en mono">invalid mode</span> أو يعتبرها اسم ملف.</div>
+  <h3>تسلسل الملف خطوة خطوة</h3>
+  <p class="prose">نبدأ من <span class="en mono">drwxrwxr-x</span>:</p>
+  <div class="tw"><table><thead><tr><th>الأمر</th><th>السطر بعده</th><th>المعنى</th></tr></thead><tbody>
+   <tr><td><code>chmod u-r eng</code></td><td class="en mono" data-answer>d-wxrwxr-x</td><td data-answer>المالك لا يقرأ: <code>ls eng</code> تعطي <span class="en mono">cannot open directory</span></td></tr>
+   <tr><td><code>chmod u+r eng</code></td><td class="en mono" data-answer>drwxrwxr-x</td><td data-answer>رجعت القراءة</td></tr>
+   <tr><td><code>chmod u-w eng</code></td><td class="en mono" data-answer>dr-xrwxr-x</td><td data-answer>المالك لا ينشئ ولا يحذف داخله</td></tr>
+   <tr><td><code>chmod u+w,g-r,o-x eng</code></td><td class="en mono" data-answer>drwx-wxr--</td><td data-answer>ثلاثة تعديلات معاً</td></tr>
+   <tr><td><code>chmod u=rw eng</code></td><td class="en mono" data-answer>drw--wxr--</td><td data-answer>المالك قراءة وكتابة فقط. راحت x. الباقي لا يتغير.</td></tr>
+   <tr><td><code>chmod a+r eng</code></td><td class="en mono" data-answer>drw-rwxr--</td><td data-answer>قراءة للجميع</td></tr>
+   <tr><td><code>chmod a-x eng</code></td><td class="en mono" data-answer>drw-rw-r--</td><td data-answer>لا أحد يدخله</td></tr>
+   <tr><td><code>chmod a=r eng</code></td><td class="en mono" data-answer>dr--r--r--</td><td data-answer>الكل قراءة فقط</td></tr></tbody></table></div>
+  <div class="co exam"><span class="t">سؤال امتحاني: بعد chmod g-r,o-x eng هل يحق للمجموعة استعراض eng؟</span><span data-answer><b>لا</b>، بسبب إزالة صلاحية القراءة. السطر: <bdi class="en mono">drwx-wxr--</bdi>. طريقة الحل: اكتب السطر أولاً، ثم اقرأ ثلاثية السؤال.</span></div>
+</section>
+
+<section id="num" title="chmod بالأرقام" group="التعديل">
+  <p class="prose">أسرع طريقة. كل ثلاثية تتحول إلى رقم واحد:</p>
+  <div class="tw"><table><thead><tr><th class="c">r</th><th class="c">w</th><th class="c">x</th></tr></thead><tbody><tr><td class="c"><b>4</b></td><td class="c"><b>2</b></td><td class="c"><b>1</b></td></tr></tbody></table></div>
+  <p class="prose">اجمع الموجود: <span class="en">rw- = 4+2 = 6</span>، و <span class="en">r-x = 4+1 = 5</span>، و <span class="en">rwx = 7</span>. أو حوّل الرقم لثنائي كما بالملف: 1 يوجد سماحية، 0 لا يوجد.</p>
+  <div class="tw"><table><thead><tr><th>الأمر</th><th>ثنائي</th><th>السطر</th><th>المعنى</th></tr></thead><tbody>
+   <tr><td><code>chmod 654 eng</code></td><td class="en mono" data-answer>110 101 100</td><td class="en mono" data-answer>drw-r-xr--</td><td data-answer>مالك: قراءة وكتابة. مجموعة: قراءة وتنفيذ. باقي: قراءة.</td></tr>
+   <tr><td><code>chmod 620 eng</code></td><td class="en mono" data-answer>110 010 000</td><td class="en mono" data-answer>drw--w----</td><td data-answer>مالك: قراءة وكتابة. مجموعة: كتابة. باقي: <b>لا شيء</b>.</td></tr>
+   <tr><td><code>chmod 5 eng</code></td><td class="en mono" data-answer>000 000 101</td><td class="en mono" data-answer>d------r-x</td><td data-answer>الباقي فقط: قراءة ودخول. المالك والمجموعة: لا شيء.</td></tr></tbody></table></div>
+  <div class="co memo"><span class="t">فخ الرقم الناقص</span>الأصفار تُكمَّل من <b>اليسار</b>: 5 تصبح 005، أي للباقي. وليس 500.</div>
+  <div class="co exam"><span class="t">بعد chmod 654 eng هل يحق لباقي المستخدمين إضافة مجلد داخل eng؟</span><span data-answer>لا، بسبب عدم وجود سماحية الكتابة (<span class="mono">r--</span>).</span></div>
+  <p class="prose">الأرقام تعمل مثل <span class="en mono">=</span>: تمسح القديم كله وتضع الجديد للثلاثة معاً.</p>
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="bits"></span>لوحة الصلاحيات</span></div><div id="pl"></div></div>
+</section>
+
+<section id="drill" title="تدرّب على التحويل" group="التعديل">
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="game"></span>مولّد أسئلة الصلاحيات</span></div><div id="pd"></div></div>
+</section>
+
+<section id="out" title="مخارج الأوامر: stdout و stderr" group="مخارج الأوامر">
+  <p class="prose">كل أمر له قناتان للخرج. الاثنتان تظهران على الشاشة، لذلك لا تلاحظ الفرق:</p>
+  <div class="tw"><table><thead><tr><th class="c">الرقم</th><th>الاسم</th><th>ماذا يخرج منه</th></tr></thead><tbody>
+   <tr><td class="c"><b>0</b></td><td class="en mono">stdin</td><td data-answer>الدخل من لوحة المفاتيح</td></tr>
+   <tr><td class="c"><b>1</b></td><td class="en mono">stdout</td><td data-answer>الخرج القياسي: النتائج الصحيحة</td></tr>
+   <tr><td class="c"><b>2</b></td><td class="en mono">stderr</td><td data-answer>خرج الأخطاء: رسائل الخطأ</td></tr></tbody></table></div>
+  <p class="prose">لإثبات ذلك نحفظ كل قناة بملف:</p>
+  <div class="tw"><table><thead><tr><th>الأمر</th><th>الملف الأول</th><th>الملف الثاني</th></tr></thead><tbody>
+   <tr><td><code>ls 1&gt; Hope 2&gt; Hype</code></td><td data-answer><span class="en">Hope</span>: أسماء الملفات والمجلدات</td><td data-answer><span class="en">Hype</span>: فارغ، لا يوجد خطأ</td></tr>
+   <tr><td><code>zz 1&gt; Dark 2&gt; Mark</code></td><td data-answer><span class="en">Dark</span>: فارغ، لا توجد نتيجة</td><td data-answer><span class="en">Mark</span>: <span class="en mono">zz: command not found</span></td></tr></tbody></table></div>
+  <div class="co warn"><span class="t">الرقم ملتصق بالسهم</span>اكتب <span class="en mono">1&gt;</span> وليس <span class="en mono">1 &gt;</span>. بالفراغ تصير 1 اسم ملف، ويظهر: <span class="en mono">cannot access '1'</span>.</div>
+  <div class="co exam"><span class="t">سؤال امتحاني: عند تنفيذ zz يكون الملف الثاني؟</span>فارغ، يحوي تنفيذ التعليمة، يحوي رسالة خطأ. <span data-answer><b>يحوي رسالة خطأ.</b></span></div>
+  <p class="prose"><b>كيف تعرف إذا صار خطأ؟</b> <span data-answer>تفحص ملف الأخطاء. فارغ: لم تُسجل أي رسالة خطأ. فيه محتوى: النظام أبلغ عن مشكلة أثناء التنفيذ.</span></p>
+</section>
+
+<section id="term" title="طبّق مثل الامتحان" group="التثبيت">
+  <div class="lab"><div id="t7"></div></div>
+</section>
+
+<section id="fixes" title="أخطاء الملف الداعم" group="المراجعة">
+  <div class="fix"><h4>1. شرح 620 بالجدول غلط (صفحة 5)</h4><div class="bd"><p><span class="lb2">بالملف:</span> «وسماحية قراءة للآخرين».</p><p><span class="lb2">الصحيح:</span> الآخرون بلا أي صلاحية، لأن خانتهم 0. المثال بنفس الصفحة فوق الجدول كتبها صح: <span class="en mono">110 010 000</span>.</p></div></div>
+  <div class="fix"><h4>2. «الرمز d- ملف عادي» (صفحة 2)</h4><div class="bd"><p><span class="lb2">الصحيح:</span> الملف العادي رمزه <span class="en mono">-</span> فقط. وحل سؤال gandalf.txt بآخر الصفحة يؤكدها.</p></div></div>
+  <div class="fix"><h4>3. ls 1 &gt; Hope 2 &gt; Hype بفراغات (صفحة 6)</h4><div class="bd"><p><span class="lb2">الصحيح:</span> <code>ls 1&gt; Hope 2&gt; Hype</code> كما بالصورة بنفس الصفحة. بالفراغ لا يعمل الأمر المطلوب، جرّبناه.</p></div></div>
+  <div class="fix"><h4>4. chmod u - r , g + w بفراغات (صفحات 3 و 4)</h4><div class="bd"><p>الفراغات من تنسيق المعادلات بالملف. اكتبها ملتصقة: <code>chmod u-r,g+w,o=rw file1</code>.</p></div></div>
+  <div class="fix"><h4>5. أوامر بلا اسم المجلد (صفحات 3 و 5)</h4><div class="bd"><p><span class="en mono">chmod u+r</span> و <span class="en mono">chmod u-w</span> و <span class="en mono">chmod 620</span> وحدها تعطي <span class="en mono">missing operand</span>. لازم اسم الملف أو المجلد بالآخر.</p></div></div>
+  <div class="fix"><h4>6. المسار ‎/home student (صفحة 1)</h4><div class="bd"><p><span class="lb2">الصحيح:</span> <span class="en mono">/home/student</span>.</p></div></div>
+</section>
+
+<script data>
+const DATA={
+why:[
+['ما مستويات المستخدمين في الصلاحيات؟','User المالك، و Group المجموعة التابعة للملف، و Other بقية المستخدمين.'],
+['اشرح r و w و x بالنسبة للمجلد.','r عرض محتوياته بـ ls. w إنشاء وحذف داخله. x الانتقال إليه بـ cd.'],
+['اشرح r و w و x بالنسبة للملف.','r قراءته بـ cat. w الكتابة بـ cat > أو cat >>. x تنفيذه إذا كان تنفيذياً، ولا تأثير لها على الملف النصي.'],
+['من يستطيع تغيير الصلاحيات؟','صاحب الحساب الذي أنشأ الملف أو المجلد.'],
+['علّل: بعد chmod g-r,o-x eng لا يستطيع أعضاء المجموعة استعراض المجلد.','بسبب إزالة صلاحية القراءة من المجموعة، وصار السطر `drwx-wxr--`.'],
+['قارن بين + و = في chmod.','+ تضيف صلاحية وتترك القديمة. = تحذف القديمة وتضع الجديدة فقط.'],
+['علّل: chmod 5 eng يعطي صلاحية للآخرين فقط.','الرقم 5 يُكتب 005 أي `000 000 101`، فالمالك والمجموعة بلا صلاحيات والآخرون r-x.'],
+['علّل: الأرقام في chmod تشبه العملية = .','لأنها تعطي صلاحيات جديدة للمستويات الثلاثة وتحذف القديمة.'],
+['قارن بين stdout و stderr.','stdout رقمه 1 وفيه النتائج الصحيحة. stderr رقمه 2 وفيه رسائل الخطأ.'],
+['كيف تتأكد أن التعليمة نُفذت بلا أخطاء؟','نحول خرج الأخطاء إلى ملف بـ `2> err` ونقرأه. إذا كان فارغاً فلم تُسجل أخطاء.']
+],
+quiz:[
+['who','أي صلاحية تسمح بالدخول إلى مجلد بـ cd؟',['x','r','w','d'],0,'x على المجلد = دخول.'],
+['who','أي صلاحية تسمح بإنشاء مجلد داخل eng؟',['w','r','x','a'],0,'الكتابة بالمجلد = إنشاء وحذف داخله.'],
+['who','7 حسابات، الدخول من 1، والمجموعة 2 و 3. من هم Other؟',['4 و 5 و 6 و 7','2 و 3','1 فقط','كلهم'],0,'كل من ليس المالك وليس بالمجموعة.'],
+['line','الخانة الأولى d تعني:',['مجلد','ملف عادي','محذوف','افتراضي'],0,'الملف العادي رمزه - .'],
+['line','في `drwxrwxr-x` ما صلاحيات Others؟',['قراءة وتنفيذ','كل الصلاحيات','قراءة فقط','قراءة وكتابة'],0,'آخر ثلاثية r-x.'],
+['line','لعرض صلاحيات المجلد eng وحده:',['`ls -ld eng`','`ls -l eng`','`ls -a eng`','`chmod eng`'],0,'بدون d تعرض ما بداخله.'],
+['line','`-rw-rw-r--` يعني أن الآخرين:',['قراءة فقط','قراءة وكتابة','لا شيء','تنفيذ فقط'],0,'الثلاثية الأخيرة r-- .'],
+['sym','إزالة الكتابة من المالك:',['`chmod u-w eng`','`chmod o-w eng`','`chmod u+w eng`','`chmod w-u eng`'],0,'مين ثم العملية ثم الصلاحية.'],
+['sym','ماذا يعني a في chmod؟',['كل المستويات','المالك','إضافة','المخفي'],0,'all.'],
+['sym','السطر rwx للمالك ونفذنا chmod u=rw . صار:',['`rw-`','`rwx`','`r-x`','`--x`'],0,'= تحذف x لأنها غير مذكورة.'],
+['sym','بعد chmod a-x eng من يستطيع الدخول إليه؟',['لا أحد منهم','المالك فقط','المجموعة','الجميع'],0,'أزلنا x من الجميع.'],
+['num','654 تعني:',['`rw-r-xr--`','`rwxr-xr--`','`rw-rw-r--`','`r-xrw-r--`'],0,'6=rw- و 5=r-x و 4=r-- .'],
+['num','chmod 620: ما صلاحية الآخرين؟',['لا شيء','قراءة','كتابة','تنفيذ'],0,'خانتهم 0.'],
+['num','chmod 5 eng يعطي:',['`------r-x`','`r-x------`','`r-xr-xr-x`','خطأ'],0,'5 تصبح 005.'],
+['num','ما رقم `rwxr-xr-x` ؟',['755','775','754','577'],0,'7 ثم 5 ثم 5.'],
+['drill','ما قيمة w بالنظام الرقمي؟',['2','4','1','3'],0,'r=4 و w=2 و x=1.'],
+['drill','الرقم 3 كصلاحية:',['`-wx`','`rw-`','`r-x`','`--x`'],0,'2 + 1 = w و x.'],
+['out','رقم stderr هو:',['2','1','0','3'],0,'1 للنتائج و 2 للأخطاء.'],
+['out','نفذنا `zz 1>Dark 2>Mark`. ماذا في Mark؟',['رسالة خطأ','فارغ','نتيجة الأمر','اسم Dark'],0,'zz غير موجودة.'],
+['out','نفذنا `ls 1>Hope 2>Hype`. ماذا في Hype؟',['فارغ','أسماء الملفات','رسالة خطأ','كلمة Hope'],0,'لا يوجد خطأ.'],
+['term','تريد المالك كل شي والباقي لا شيء. الرقم؟',['700','007','777','70'],0,'7 للمالك ثم 0 ثم 0. أما 70 فتصير 070.'],
+['term','ظهر invalid mode عند `chmod g - r eng`. السبب؟',['الفراغات','المجلد غير موجود','لست المالك','نسيت رقم'],0,'اكتبها g-r ملتصقة.']
+],
+cards:[
+['r w x بالأرقام','4 و 2 و 1'],['r على مجلد','ls'],['w على مجلد','إنشاء وحذف داخله'],['x على مجلد','cd'],['u g o a','مالك، مجموعة، باقي، الكل'],['+ و - و =','إضافة، إلغاء، استبدال'],['`ls -ld eng`','سطر صلاحيات المجلد نفسه'],['d أو -','مجلد أو ملف عادي'],['الافتراضي للمجلد','`drwxrwxr-x` = 775'],['654','`rw-r-xr--`'],['620','`rw--w----`'],['chmod 5','005: `------r-x`'],['stdout','رقم 1، النتائج'],['stderr','رقم 2، الأخطاء'],['`cmd 1>a 2>b`','النتيجة في a والأخطاء في b']
+]};
+</script>
+
+<script widgets>
+PermLab($('#pl'),{mode:0o775,cmd:'g-r,o-x'});
+PermDrill($('#pd'));
+Term($('#t7'),{tasks:[
+ {t:'أنشئ مجلد <span class="en mono">eng</span> واعرض سطر صلاحياته وحده.',sol:'mkdir eng\nls -ld eng',ok:(o,s)=>!!o.has('eng')&&s[0].log.some(l=>/^ls -(ld|dl) eng\/?$/.test(l))},
+ {t:'أزل القراءة من المالك، ثم حاول استعراض المجلد واقرأ الخطأ.',sol:'chmod u-r eng\nls eng',ok:(o,s)=>o.mode('eng')==='375'&&s[0].log.slice(-1)[0].startsWith('ls')},
+ {t:'أعد القراءة، وأزل الكتابة من المالك، ثم حاول إنشاء <span class="en mono">eng/d1</span>.',sol:'chmod u+r,u-w eng\nmkdir eng/d1',ok:(o,s)=>o.mode('eng')==='575'&&s[0].log.slice(-1)[0].startsWith('mkdir')},
+ {t:'بأمر واحد: أعد الكتابة للمالك، وأزل القراءة من المجموعة، والتنفيذ من الباقي.',sol:'chmod u+w,g-r,o-x eng',ok:o=>o.mode('eng')==='734'},
+ {t:'بالأرقام: المالك قراءة وكتابة، المجموعة قراءة وتنفيذ، الباقي قراءة.',sol:'chmod 654 eng',ok:(o,s)=>o.mode('eng')==='654'},
+ {t:'أنشئ ملف <span class="en mono">b.txt</span> واجعل المالك يقرأ ويكتب، والمجموعة تقرأ، والباقي لا شيء.',sol:'touch b.txt\nchmod 640 b.txt',ok:o=>o.mode('b.txt')==='640'},
+ {t:'احفظ نتيجة <span class="en mono">ls</span> في <span class="en mono">Hope</span> وأخطاءها في <span class="en mono">Hype</span>.',sol:'ls 1> Hope 2> Hype',ok:o=>o.text('Hype')===''&&/b\.txt/.test(o.text('Hope')||'')},
+ {t:'نفذ أمراً غير موجود <span class="en mono">zz</span>، النتيجة في <span class="en mono">Dark</span> والخطأ في <span class="en mono">Mark</span>، ثم اقرأ Mark.',sol:'zz 1> Dark 2> Mark\ncat Mark',ok:(o,s)=>o.text('Dark')===''&&/not found/.test(o.text('Mark')||'')&&s[0].log.includes('cat Mark')}]});
+</script>

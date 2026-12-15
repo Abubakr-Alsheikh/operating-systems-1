@@ -1,0 +1,213 @@
+<script type="application/json" meta>
+{"out":"practical/1-directories.html","lecture":"os1-p1","group":"المحاضرات العملية","title":"عملي 1: نظام التشغيل وأوامر المجلدات","short":"أوامر المجلدات",
+"desc":"بنية نظام التشغيل، المسارات، والأوامر pwd و ls و mkdir و rmdir و cd.",
+"h1":"المجلدات من الـ Terminal",
+"lead":"مقدمة قصيرة عن نظام التشغيل، ثم خمس تعليمات: pwd و ls و mkdir و rmdir و cd. كل السر بالمحاضرة هو فهم المسار.",
+"howto":["الأقسام 01 و 02 نظرية قصيرة، احفظها بالبطاقات.","القسم 03 (المسار) أهم قسم. إذا فهمته صارت الأوامر كلها سهلة.","اكتب كل أمر بيدك بالـ Terminal الوهمي، ولا تكتفي بالقراءة.","اختم بمهام القسم 09."],
+"pic":"<svg viewBox='0 0 150 84' aria-hidden='true'><path d='M24 22h26l8 8h44v38H24z' class='o'/><path d='M62 40h26l7 7h32v28H62z' class='f'/><path d='M62 40h26l7 7h32v28H62z' class='o'/></svg>"}
+</script>
+
+<section id="os" title="نظام التشغيل ومهامه" group="النظري">
+  <p class="prose"><b>نظام التشغيل:</b> <span data-answer>البرنامج الأساسي الذي يدير عتاد الحاسوب وموارده (كالذاكرة والمعالج)، ويوفر واجهة للمستخدم للتفاعل مع الجهاز وتشغيل التطبيقات.</span></p>
+  <h3>الأنواع الأساسية</h3>
+  <div class="tw"><table><thead><tr><th>النظام</th><th>ما الذي تحصل عليه</th><th>أين تكتب الأوامر</th></tr></thead><tbody>
+   <tr><td><b class="en">Windows</b></td><td data-answer>حق <b>استخدام</b> النظام فقط، وليس النظام وملحقاته من البرامج (الدفتر والرسام و Solitaire).</td><td class="en" data-answer>CMD</td></tr>
+   <tr><td><b class="en">Linux</b></td><td data-answer>حق الاستخدام <b>والتعديل</b> على برمجته. يدعى <b class="en">Open Source</b>. ملحقاته كثيرة ولا تحتاج تحميل برامج كثيرة.</td><td class="en" data-answer>Terminal</td></tr>
+   <tr><td><b class="en">Mac</b></td><td data-answer>من شركة <span class="en">Apple</span>. لا يعمل إلا على العتاد والأجهزة المصنعة من شركتهم.</td><td class="en" data-answer>Terminal</td></tr>
+  </tbody></table></div>
+  <h3>مهام نظام التشغيل الخمس</h3>
+  <ol class="prose" data-answer>
+   <li>الاتصال بين الحاسب والمستخدم (نظام تخاطبي).</li>
+   <li>خدمة عدد كبير من المستخدمين: <b class="en">time sharing</b>.</li>
+   <li>تنفيذ أكثر من مهمة لنفس المستخدم: <b class="en">Multi-tasking</b>.</li>
+   <li>دعم نظام الملفات.</li>
+   <li>دعم مبدأ التصفح (الصفحات) والمشاركة بالذاكرة بين العمليات.</li>
+  </ol>
+  <div class="co memo"><span class="t">للحفظ</span>«<b>خاطِب، شارِك، عدّد، ملّف، صفّح</b>»: تخاطب، time sharing، Multi-tasking، ملفات، تصفح الذاكرة.<br>الفرق بين المتشابهين: <span class="en">time sharing</span> = <b>مستخدمون</b> كثر. <span class="en">Multi-tasking</span> = <b>مهام</b> كثيرة لمستخدم واحد.</div>
+</section>
+
+<section id="shell" title="النواة والقشرة" group="النظري">
+  <div class="cards">
+   <div class="card"><h4>النواة <span class="en">Kernel</span></h4><div data-answer>أخفض مستوى في نظام التشغيل. مسؤولة عن الاتصال بالعتاد مباشرة، وعن إدارة موارد النظام: الذاكرة والمعالج وأنظمة <span class="en">I/O</span> والملفات.</div></div>
+   <div class="card"><h4>القشرة <span class="en">Shell</span></h4><div data-answer>واجهة (<span class="en">interface</span>) بين المستخدم والنواة. تنفذ أوامر المستخدم، سواء أوامر مجردة (<span class="en">command</span>) أو ملفات (<span class="en">script</span>).</div></div>
+  </div>
+  <div class="tree">أنت  →  <b>Shell</b>  →  <b>Kernel</b>  →  العتاد</div>
+  <div class="co exam"><span class="t">علّل: سُميت القشرة مفسر الأوامر (command interpreter)</span><span data-answer>لأن وظيفتها أخذ أوامر المستخدم وتنفيذها، سواء كانت أوامر مجردة أو ملفات script.</span></div>
+  <div class="co memo"><span class="t">للحفظ</span>مثل حبة الجوز: <b>النواة</b> جوا تمس العتاد، و<b>القشرة</b> برا تمسكها إيدك.</div>
+</section>
+
+<section id="path" title="الشجرة والمسار" group="الأساس">
+  <p class="prose">في Linux و Mac نوعان أساسيان:</p>
+  <ul class="prose" data-answer><li><b>المجلدات</b> (<span class="en">Directories</span>): تنظم الملفات بشكل شجري، وداخلها مجلدات فرعية أو ملفات.</li><li><b>الملفات</b> (<span class="en">Files</span>): تحوي بيانات مقروءة (نصية) أو غير مقروءة، وقد تحوي تعليمات تنفيذية.</li></ul>
+  <p class="prose">كل شي بالنظام موجود تحت مجلد واحد اسمه <b class="en">Root</b> ورمزه <b class="en mono">/</b>.</p>
+  <div class="tree"><b>/</b>         <i>Root</i>
+├─ <b>boot</b>   <i>ملفات إقلاع النظام</i>
+├─ <b>bin</b>
+└─ <b>home</b>   <i>المستخدمون (Mac: Users)</i>
+   └─ <b>student</b>   <i>مجلد مستخدم</i>
+      ├─ <b>Desktop</b>
+      ├─ <b>Documents</b>
+      └─ <b>Downloads</b></div>
+  <p class="prose">لكل مستخدم مجلد وسطح مكتب خاص به.</p>
+  <h3>نوعا المسار</h3>
+  <div class="tw"><table><thead><tr><th>النوع</th><th>مثال</th><th>من أين يُحسب</th></tr></thead><tbody>
+   <tr><td>كامل: يبدأ بـ <span class="en mono">/</span></td><td><code>/home/student/Desktop</code></td><td data-answer>من Root دائماً، أينما كنت.</td></tr>
+   <tr><td>نسبي: يبدأ باسم</td><td><code>Desktop/eng</code></td><td data-answer>من المجلد الذي أنت فيه الآن.</td></tr></tbody></table></div>
+  <div class="co warn"><span class="t">الفخ الأول بالامتحان</span><span class="en mono">/Desktop</span> تعني مجلد Desktop داخل Root، وهو غير موجود. إذا كنت بمجلدك اكتب <span class="en mono">Desktop</span> بدون شرطة بالأول.</div>
+  <h3>رموز قصيرة</h3>
+  <div class="tw"><table><thead><tr><th class="c">الرمز</th><th>المعنى</th></tr></thead><tbody>
+   <tr><td class="c en mono">.</td><td data-answer>المجلد الحالي</td></tr><tr><td class="c en mono">..</td><td data-answer>المجلد الأعلى بدرجة واحدة</td></tr><tr><td class="c en mono">-</td><td data-answer>المجلد السابق الذي كنت فيه (مع cd)</td></tr></tbody></table></div>
+  <h3>ملاحظات الكتابة</h3>
+  <ul class="prose">
+   <li>زر <b class="en">Tab</b> يكمل الاسم عنك. يوفر وقتاً ويمنع أخطاء الإملاء.</li>
+   <li>السهم <b>↑</b> يرجع الأمر السابق، و <b>↓</b> الأمر التالي بسجل الأوامر.</li>
+   <li>النظام <b>حساس لحالة الأحرف</b>: <span class="en mono">Desktop</span> غير <span class="en mono">desktop</span>، و <span class="en mono">ls</span> غير <span class="en mono">Ls</span>.</li>
+   <li>بعد اسم التعليمة يوجد <b>فراغ</b>: <code>ls -l</code> وليس <span class="en mono">ls-l</span>.</li>
+   <li>المسار لا يحتوي على فراغات. إذا كان اسم المجلد فيه فراغ ضعه بين علامتي اقتباس: <code>'My Folder'</code>.</li>
+   <li>لفتح الـ Terminal: في Mac من <span class="en">Finder ⇒ Application ⇒ Terminal</span>. في Ubuntu: <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>T</kbd> أو كليك يمين ثم <span class="en">Open in Terminal</span>.</li>
+  </ul>
+</section>
+
+<section id="pwd" title="pwd: وين أنا؟" group="التعليمات">
+  <p class="prose"><code>pwd</code> تطبع مسار المجلد الحالي. اكتبها أول شي بالامتحان حتى تعرف من أين تنطلق.</p>
+  <div class="co memo"><span class="t">للحفظ</span><span class="en">pwd = <b>p</b>rint <b>w</b>orking <b>d</b>irectory</span>.</div>
+</section>
+
+<section id="ls" title="ls: شو في هون؟" group="التعليمات">
+  <p class="prose"><code>ls</code> تعرض محتويات المجلد الحالي (ملفات ومجلدات). كل خيار (<span class="en">option</span>) تضيفه يغيّر العرض. لعرض الخيارات كلها: <code>man ls</code>.</p>
+  <div class="tw"><table><thead><tr><th>الأمر</th><th>النتيجة</th><th>الحرف من</th></tr></thead><tbody>
+   <tr><td><code>ls</code></td><td data-answer>الأسماء الظاهرة فقط</td><td class="en">list</td></tr>
+   <tr><td><code>ls -l</code></td><td data-answer>بالتفصيل: الصلاحيات، الحجم، التاريخ</td><td class="en">long</td></tr>
+   <tr><td><code>ls -a</code></td><td data-answer>الظاهرة والمخفية</td><td class="en">all</td></tr>
+   <tr><td><code>ls -al</code></td><td data-answer>الظاهرة والمخفية بالتفصيل</td><td class="en">all + long</td></tr>
+   <tr><td><code>ls -ln</code></td><td data-answer>بالتفصيل مرتبة حسب الاسم من A إلى Z</td><td class="en">long</td></tr>
+   <tr><td><code>ls -lnr</code></td><td data-answer>بالتفصيل بعكس الترتيب من Z إلى A</td><td class="en">reverse</td></tr>
+   <tr><td><code>ls -lt</code></td><td data-answer>حسب الزمن، الأحدث أولاً</td><td class="en">time</td></tr>
+   <tr><td><code>ls -lS</code></td><td data-answer>حسب الحجم، الأكبر أولاً. <b>S كبيرة حصراً</b></td><td class="en">Size</td></tr>
+   <tr><td><code>ls /</code></td><td data-answer>محتويات Root وليس المجلد الحالي</td><td></td></tr>
+   <tr><td><code>ls Desktop</code></td><td data-answer>محتويات Desktop بدون الدخول إليه</td><td></td></tr>
+  </tbody></table></div>
+  <div class="co memo"><span class="t">القاعدة</span>ما وضعت مسار؟ إذن أنت تتكلم عن المجلد الحالي. تريد غيره؟ ضع مساره بعد ls.</div>
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="target"></span>جرّب كل خيار وقارن</span></div><div class="row" id="lsB"></div><div id="t5"></div></div>
+</section>
+
+<section id="mkdir" title="mkdir: أنشئ مجلداً" group="التعليمات">
+  <div class="tw"><table><thead><tr><th>المطلوب</th><th>الأمر</th></tr></thead><tbody>
+   <tr><td>مجلد في المسار الحالي</td><td data-answer><code>mkdir Folder1</code></td></tr>
+   <tr><td>عدة مجلدات دفعة واحدة (فراغ بينها)</td><td data-answer><code>mkdir F2 F3 F4</code></td></tr>
+   <tr><td>مجلد داخل مجلد موجود</td><td data-answer><code>mkdir Folder1/F1</code></td></tr>
+   <tr><td>مجلدان بمكانين مختلفين بأمر واحد</td><td data-answer><code>mkdir F2 /home/student/Desktop/F3</code></td></tr>
+   <tr><td>مجلد مخفي</td><td data-answer><code>mkdir .F5</code></td></tr>
+   <tr><td>التأكد من المجلد المخفي</td><td data-answer><code>ls -a</code></td></tr>
+  </tbody></table></div>
+  <div class="co warn"><span class="t">المخفي = نقطة ملتصقة بالاسم</span><span class="en mono">mkdir .F5</span> صحيح. أما <span class="en mono">mkdir . F5</span> بفراغ، فيُنشئ <span class="en mono">F5</span> ظاهراً ويعطي خطأ على النقطة لأنها تعني المجلد الحالي.</div>
+  <p class="prose">مسار المجلد نضعه دائماً <b>قبل</b> اسمه، وبينهما <span class="en mono">/</span>.</p>
+</section>
+
+<section id="rmdir" title="rmdir: احذف مجلداً فارغاً" group="التعليمات">
+  <div class="tw"><table><thead><tr><th>المطلوب</th><th>الأمر</th></tr></thead><tbody>
+   <tr><td>حذف مجلد فارغ</td><td data-answer><code>rmdir F1</code></td></tr>
+   <tr><td>حذف مجلد ضمن مسار</td><td data-answer><code>rmdir Desktop/F1</code></td></tr>
+   <tr><td>حذف مجلد مخفي</td><td data-answer><code>rmdir .F1</code></td></tr></tbody></table></div>
+  <p class="prose">إذا كان داخل المجلد أي شي تظهر الرسالة:</p>
+  <pre class="code">rmdir: failed to remove 'F1': Directory not empty</pre>
+  <div class="co exam"><span class="t">سؤال صح أو خطأ من الملف</span>«تعليمة حذف مجلد rmdir»: <span data-answer><b>صح</b>. بالفحص إذا لم يُذكر أن المجلد ممتلئ نعتبره فارغاً. المجلد غير الفارغ له أمر آخر بالمحاضرة الثانية: <code>rm -r</code>.</span></div>
+</section>
+
+<section id="cd" title="cd: انتقل" group="التعليمات">
+  <div class="tw"><table><thead><tr><th>الأمر</th><th>إلى أين</th></tr></thead><tbody>
+   <tr><td><code>cd eng</code></td><td data-answer>مجلد eng داخل المجلد الحالي</td></tr>
+   <tr><td><code>cd /home/student/Desktop</code></td><td data-answer>مسار كامل مباشرة</td></tr>
+   <tr><td><code>cd ..</code></td><td data-answer>أعلى درجة واحدة</td></tr>
+   <tr><td><code>cd ../..</code></td><td data-answer>أعلى درجتين</td></tr>
+   <tr><td><code>cd ../../..</code></td><td data-answer>أعلى ثلاث درجات</td></tr>
+   <tr><td><code>cd -</code></td><td data-answer>المجلد السابق الذي كنت فيه، مثل زر الرجوع بالمتصفح</td></tr>
+  </tbody></table></div>
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="route"></span>وين بصير؟</span><span class="spacer"></span><span class="muted small" id="cdS"></span></div><div id="cdG"></div></div>
+</section>
+
+<section id="term" title="طبّق مثل الامتحان" group="التثبيت">
+  <p class="lead">المهمة التالية تفتح لما تنجح الحالية. الفحص على النتيجة، فأي أمر صحيح يوصل لها مقبول.</p>
+  <div class="lab"><div id="t9"></div></div>
+</section>
+
+<section id="fixes" title="أخطاء الملف الداعم" group="المراجعة">
+  <p class="lead">المؤكد فقط. جرّبنا الأوامر على Ubuntu حقيقي.</p>
+  <div class="fix"><h4>1. الأمر Ls بحرف كبير (جدول صفحة 6)</h4><div class="bd"><p><span class="lb2">الصحيح:</span> <code>ls</code> بحرفين صغيرين. النظام حساس لحالة الأحرف، و <span class="en mono">Ls</span> تعطي <span class="en mono">command not found</span>.</p></div></div>
+  <div class="fix"><h4>2. cd - «عودة لمجلد أعلى درجة واحدة» (جدول صفحة 6)</h4><div class="bd"><p><span class="lb2">الصحيح:</span> <code>cd -</code> ترجع إلى <b>المجلد السابق الذي كنت فيه</b> أينما كان. الصعود درجة واحدة هو <code>cd ..</code>.</p></div></div>
+  <div class="fix"><h4>3. «الأحرف الكبيرة أولاً ثم الصغيرة» (صفحة 3)</h4><div class="bd"><p>صورة الملف نفسه تخالفها: ظهر <span class="en mono">desktop.ini</span> قبل <span class="en mono">Public</span>. الترتيب يتبع لغة النظام: بالإعداد المعتاد (en_US) لا فرق بين كبير وصغير، وبإعداد C تأتي الكبيرة أولاً.</p><p>إذا جاء السؤال نظرياً فجواب المقرر: الكبيرة أولاً.</p></div></div>
+  <div class="fix"><h4>4. n- ليست للترتيب (صفحة 3)</h4><div class="bd"><p><span class="en mono">ls</span> ترتب حسب الاسم دائماً بدون أي خيار. الحرف <span class="en mono">n</span> يعرض رقم المستخدم والمجموعة (1000) بدل اسميهما. الأمر <span class="en mono">ls -ln</span> يعطي الترتيب المطلوب، فاكتبه كما بالمقرر.</p></div></div>
+  <div class="fix"><h4>5. mkdir home/folder1 /Desktop/folder2 (جدول صفحة 6)</h4><div class="bd"><p>الأول مسار نسبي والثاني يبدأ من Root حيث لا يوجد Desktop.</p><p><span class="lb2">الصحيح:</span> <code>mkdir folder1 Desktop/folder2</code> وأنت بمجلدك، أو المسار الكامل <code>/home/student/Desktop/folder2</code>.</p></div></div>
+  <div class="fix"><h4>6. فراغ بعد النقطة بالمجلد المخفي (صفحات 4 و 5)</h4><div class="bd"><p>مكتوبة <span class="en mono">mkdir . F1</span>. الصورة بصفحة 5 تكتبها صح: <code>mkdir .f5</code>.</p></div></div>
+  <div class="fix"><h4>7. «ls لعرض أسماء المجلدات فقط» (صفحة 2)</h4><div class="bd"><p>تعرض الملفات والمجلدات معاً. جدول صفحة 6 كتبها صح.</p></div></div>
+  <div class="fix"><h4>8. -t «حسب تاريخ الإنشاء»</h4><div class="bd"><p>الترتيب حسب زمن <b>آخر تعديل</b>، والأحدث أولاً. مجلد قديم عدّلت داخله الآن يطلع أول القائمة.</p></div></div>
+</section>
+
+<script data>
+const DATA={
+why:[
+['عرّف نظام التشغيل.','البرنامج الأساسي الذي يدير عتاد الحاسوب وموارده (الذاكرة والمعالج) ويوفر واجهة للمستخدم للتفاعل مع الجهاز وتشغيل التطبيقات.'],
+['عدد مهام نظام التشغيل.','نظام تخاطبي بين الحاسب والمستخدم، خدمة عدد كبير من المستخدمين (time sharing)، تعدد المهام (Multi-tasking)، دعم نظام الملفات، دعم التصفح والمشاركة بالذاكرة بين العمليات.'],
+['قارن بين النواة والقشرة.','النواة أخفض مستوى، تتصل بالعتاد مباشرة وتدير الموارد. القشرة واجهة بين المستخدم والنواة وتفسر أوامر المستخدم.'],
+['قارن بين Windows و Linux و Mac من حيث حق الاستخدام.','Windows: حق الاستخدام فقط. Linux: الاستخدام والتعديل (Open Source). Mac: من Apple ولا يعمل إلا على أجهزتها.'],
+['قارن بين time sharing و Multi-tasking.','time sharing خدمة عدة مستخدمين. Multi-tasking تنفيذ عدة مهام لنفس المستخدم.'],
+['قارن بين المجلد والملف.','المجلد ينظم الملفات بشكل شجري ويحوي مجلدات أو ملفات. الملف يحوي البيانات المقروءة أو غير المقروءة أو تعليمات تنفيذية.'],
+['كيف تنشئ مجلداً مخفياً وتتأكد من وجوده؟','`mkdir .F5` ثم `ls -a`. المخفي يبدأ بنقطة، و ls العادية لا تعرضه.'],
+['علّل: ظهرت الرسالة Directory not empty.','لأن `rmdir` تحذف المجلد الفارغ فقط، والمجلد داخله ملفات أو مجلدات.'],
+['ما الفرق بين `cd ..` و `cd -` ؟','الأولى تصعد إلى المجلد الأعلى بدرجة. الثانية ترجع إلى المجلد الذي كنت فيه قبل آخر انتقال.'],
+['ما الفرق بين `ls Desktop` و `ls /Desktop` ؟','الأولى تبحث عن Desktop داخل المجلد الحالي. الثانية تبحث عنه داخل Root.']
+],
+quiz:[
+['os','أي نظام يسمح بالتعديل على برمجته؟',['Linux','Windows','Mac','لا يوجد'],0,'لأنه Open Source.'],
+['os','خدمة عدد كبير من المستخدمين تسمى:',['time sharing','Multi-tasking','Open Source','Kernel'],0,'Multi-tasking لمهام مستخدم واحد.'],
+['os','تنفيذ أكثر من مهمة لنفس المستخدم يسمى:',['Multi-tasking','time sharing','Shell','script'],0,'مهام كثيرة لمستخدم واحد.'],
+['os','أين تُكتب الأوامر في Windows؟',['CMD','Terminal','Finder','Root'],0,'Terminal في Mac و Linux.'],
+['shell','من المسؤول عن الاتصال المباشر بالعتاد؟',['النواة Kernel','القشرة Shell','الـ Terminal','المستخدم'],0,'النواة أخفض مستوى.'],
+['shell','ما الاسم الآخر للقشرة؟',['مفسر الأوامر','مدير الذاكرة','مجلد الجذر','محرر النصوص'],0,'command interpreter.'],
+['path','ما رمز المجلد Root؟',['`/`','`~`','`..`','`-`'],0,'كل المسارات الكاملة تبدأ به.'],
+['path','ماذا يحوي المجلد boot؟',['ملفات إقلاع النظام','المستخدمين','سطح المكتب','الأوامر'],0,'boot تعني إقلاع.'],
+['path','أنت في /home/student. أي مسار يوصل إلى سطح المكتب؟',['`Desktop`','`/Desktop`','`student/Desktop`','`../Desktop`'],0,'مسار نسبي من المجلد الحالي.'],
+['path','أي زر يكمل لك اسم المجلد؟',['Tab','Enter','Esc','↑'],0,'↑ يرجع الأمر السابق.'],
+['pwd','ماذا تعمل pwd؟',['تطبع المسار الحالي','تغير كلمة السر','تعرض المحتويات','تنتقل للجذر'],0,'print working directory.'],
+['pwd','متى تفيدك pwd؟',['لتعرف أنت بأي مجلد','لحذف المجلد الحالي','لعرض المخفي','لإنشاء مسار'],0,'المسار النسبي يعتمد على مكانك.'],
+['ls','أي أمر يعرض الملفات المخفية بالتفصيل؟',['`ls -al`','`ls -l`','`ls -a`','`ls -lt`'],0,'a للمخفي و l للتفصيل.'],
+['ls','الترتيب حسب الحجم بالتفصيل:',['`ls -lS`','`ls -ls`','`ls -lt`','`ls -lnr`'],0,'S كبيرة حصراً.'],
+['ls','الترتيب من Z إلى A بالتفصيل:',['`ls -lnr`','`ls -ln`','`ls -lz`','`ls -al`'],0,'r من reverse.'],
+['ls','كيف تعرف كل خيارات ls؟',['`man ls`','`ls man`','`ls -a`','`help -ls`'],0,'man من manual.'],
+['mkdir','إنشاء ثلاثة مجلدات بأمر واحد:',['`mkdir F2 F3 F4`','`mkdir F2,F3,F4`','`mkdir F2/F3/F4`','`mkdir F2+F3+F4`'],0,'بينها فراغ. الشرطة تعني مساراً داخل بعضه.'],
+['mkdir','إنشاء مجلد مخفي اسمه F5:',['`mkdir .F5`','`mkdir -h F5`','`mkdir . F5`','`mkdir F5.`'],0,'النقطة ملتصقة ببداية الاسم.'],
+['mkdir','إنشاء f1 داخل folder الموجود بالمجلد الحالي:',['`mkdir folder/f1`','`mkdir f1 folder`','`mkdir f1/folder`','`mkdir /folder/f1`'],0,'المسار قبل اسم المجلد الجديد.'],
+['rmdir','rmdir تحذف:',['مجلداً فارغاً','أي مجلد','ملفاً','المجلد وما بداخله'],0,'وإلا تظهر Directory not empty.'],
+['rmdir','حذف المجلد المخفي F1:',['`rmdir .F1`','`rmdir -a F1`','`rmdir F1`','`rmdir . F1`'],0,'النقطة جزء من الاسم.'],
+['cd','أنت في /home/student/Desktop ونفذت cd ../.. أين أنت؟',['/home','/home/student','/','/home/student/Desktop'],0,'صعود درجتين.'],
+['cd','ماذا تعمل `cd -` ؟',['ترجع للمجلد السابق','تصعد درجة','تذهب إلى Root','تحذف المسار'],0,'مثل زر الرجوع.'],
+['cd','أي أمر يأخذك إلى Root؟',['`cd /`','`cd ..`','`cd -`','`cd root`'],0,'رمز Root هو الشرطة.'],
+['term','أنشأت .s ولم يظهر بـ ls. ماذا تعمل؟',['`ls -a`','`mkdir .s` من جديد','`ls -l`','`cd .s/..`'],0,'المجلد موجود لكنه مخفي.'],
+['term','طُلب إنشاء A وداخله B. ما الترتيب الصحيح؟',['`mkdir A` ثم `mkdir A/B`','`mkdir B/A`','`mkdir A/B` ثم `mkdir A`','`mkdir B` ثم `mkdir A`'],0,'المجلد الأب لازم يكون موجوداً أولاً.']
+],
+cards:[
+['`pwd`','تطبع المسار الحالي'],['`ls`','محتويات المجلد الحالي'],['`ls -a`','الظاهرة والمخفية'],['`ls -l`','بالتفصيل'],['`ls -al`','كل شيء مع المخفي بالتفصيل'],['`ls -ln`','بالتفصيل من A إلى Z'],['`ls -lnr`','بالتفصيل من Z إلى A'],['`ls -lt`','حسب الزمن'],['`ls -lS`','حسب الحجم، S كبيرة'],['`man ls`','خيارات ls'],
+['`mkdir f1 f2`','إنشاء عدة مجلدات'],['`mkdir .f`','مجلد مخفي'],['`rmdir f`','حذف مجلد فارغ'],['`cd ..`','أعلى درجة'],['`cd -`','المجلد السابق'],['`/`','Root'],['النواة','أخفض مستوى، تتصل بالعتاد وتدير الموارد'],['القشرة','واجهة بين المستخدم والنواة، مفسر الأوامر'],['مهام نظام التشغيل','تخاطب، time sharing، Multi-tasking، ملفات، تصفح ومشاركة الذاكرة'],['Open Source','Linux: تستخدم وتعدّل']
+]};
+</script>
+
+<script widgets>
+const L5=Term($('#t5'),{init(o){const h=o.has('Desktop');const f=(n,t)=>h.kids[n]=o.file(t);f('notes.txt','hello\n'.repeat(40));h.kids.eng=o.dir();f('big.txt','0123456789\n'.repeat(900));h.kids.Zeina=o.dir();f('.secret','x\n');h.kids['.hidden']=o.dir();f('apple.txt','a\n')},cwd:'/home/student/Desktop',intro:'اضغط أمراً من فوق أو اكتبه.'});
+$('#lsB').innerHTML=['ls','ls -l','ls -a','ls -al','ls -ln','ls -lnr','ls -lt','ls -lS','ls /','man ls'].map(c=>`<button class="btn"><span class="en mono">${c}</span></button>`).join('');
+$$('#lsB button').forEach(b=>b.onclick=()=>L5.run(b.textContent));
+{const Q=[];const D='/home/student';const add=(from,c,to,e)=>Q.push([`أنت في <span class="en mono">${from}</span> ونفذت <span class="en mono">${c}</span>`,to,e]);
+ add(D+'/Desktop/eng','cd ..',D+'/Desktop','درجة واحدة لفوق.');add(D+'/Desktop/eng','cd ../..',D,'درجتان لفوق.');add(D,'cd Desktop',D+'/Desktop','مسار نسبي.');add(D+'/Desktop','cd ../../..','/','ثلاث درجات: student ثم home ثم Root.');add(D+'/Desktop','cd /home','/home','مسار كامل، لا يهم أين أنت.');add(D+'/Desktop','cd ../Documents',D+'/Documents','صعدت ثم دخلت Documents.');add(D+'/Downloads','cd .',D+'/Downloads','النقطة هي المجلد الحالي.');
+ Q.push([`كنت في <span class="en mono">/home/student</span> ثم <span class="en mono">cd /boot</span> ثم <span class="en mono">cd -</span>`,D,'رجوع للمجلد السابق.']);
+ const all=[...new Set(Q.map(q=>q[1])),D+'/Desktop/eng','/boot'];miniGame($('#cdG'),$('#cdS'),Q,a=>shuffle([a,...shuffle(all.filter(x=>x!==a)).slice(0,3)]))}
+Term($('#t9'),{tasks:[
+ {t:'اطبع المسار الحالي.',sol:'pwd',ok:(o,s)=>s[0].log.includes('pwd')},
+ {t:'انتقل إلى سطح المكتب <span class="en mono">Desktop</span>.',sol:'cd Desktop',ok:(o,s)=>s[0].cwd==='/home/student/Desktop'},
+ {t:'أنشئ ثلاثة مجلدات <span class="en mono">A B C</span> بأمر واحد.',sol:'mkdir A B C',ok:(o,s)=>['A','B','C'].every(x=>o.has('Desktop/'+x))&&s[0].log.some(l=>/^mkdir( \S+){3}$/.test(l))},
+ {t:'أنشئ مجلد <span class="en mono">in</span> داخل A بدون أن تدخل إليه.',sol:'mkdir A/in',ok:(o,s)=>!!o.has('Desktop/A/in')&&s[0].cwd==='/home/student/Desktop'},
+ {t:'أنشئ مجلداً مخفياً اسمه <span class="en mono">F5</span> ثم اعرضه.',sol:'mkdir .F5\nls -a',ok:(o,s)=>!!o.has('Desktop/.F5')&&s[0].log.some(l=>/^ls -\w*a/.test(l))},
+ {t:'بأمر واحد: أنشئ <span class="en mono">D</span> هنا، و <span class="en mono">E</span> داخل Documents.',hint:'Documents بجانب Desktop وليس داخله.',sol:'mkdir D ../Documents/E\n\nأو\nmkdir D /home/student/Documents/E',ok:(o,s)=>o.has('Desktop/D')&&o.has('Documents/E')&&s[0].log.some(l=>/^mkdir \S+ \S+$/.test(l)&&/E$|E /.test(l))},
+ {t:'حاول حذف A واقرأ الرسالة، ثم احذف ما بداخله، ثم احذفه.',sol:'rmdir A\nrmdir A/in\nrmdir A',ok:(o,s)=>!o.has('Desktop/A')&&!!o.has('Desktop/B')},
+ {t:'احذف المجلد المخفي.',sol:'rmdir .F5',ok:o=>!o.has('Desktop/.F5')},
+ {t:'ادخل B، ثم اصعد درجتين بأمر واحد، ثم ارجع إلى B بأقصر أمر.',sol:'cd B\ncd ../..\ncd -',ok:(o,s)=>s[0].cwd==='/home/student/Desktop/B'&&s[0].log.slice(-4).includes('cd -')},
+ {t:'اعرض محتويات Root بالتفصيل حسب الزمن.',sol:'ls -lt /',ok:(o,s)=>s[0].log.some(l=>/^ls (-lt|-tl|-l -t|-t -l) \/$|^ls \/ -(lt|tl)$/.test(l))}]});
+</script>

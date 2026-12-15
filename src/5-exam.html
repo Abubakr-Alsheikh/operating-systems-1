@@ -1,0 +1,151 @@
+<script type="application/json" meta>
+{"out":"exams/practice-exam.html","lecture":"os1-exam","group":"قبل الامتحان","title":"الملخص والامتحان التجريبي","short":"الملخص والامتحان التجريبي",
+"desc":"كل أوامر المحاضرات الأربع بصفحة واحدة، وثلاثة نماذج امتحان عملي تُحل داخل Terminal وتُصحح تلقائياً.",
+"h1":"آخر مراجعة قبل الجهاز",
+"lead":"ملخص كل الأوامر، ثم ثلاثة نماذج من تأليفنا على شكل الامتحان: إنشاء وحذف وسماحيات وكود C مع fork وقتل عملية. لا يوجد بنك أسئلة رسمي للمادة.",
+"howto":["اقرأ الملخص مرة، ثم فعّل «تسميع» وغطِّ الأوامر.","حل النموذج الأول مع التلميحات، والثاني بدونها، والثالث مع مؤقت جوالك.","جرّب الأوامر أيضاً على Linux حقيقي مثل <a href='https://bellard.org/jslinux/vm.html?url=alpine-x86.cfg&mem=192'>jslinux</a>، لأن جهاز الامتحان حقيقي.","اقرأ قسم «وقت الامتحان» قبل ما تدخل."],
+"pic":"<svg viewBox='0 0 150 84' aria-hidden='true'><rect x='28' y='10' width='94' height='64' rx='6' class='o'/><path d='M42 28l10 9-10 9M60 48h22' class='o'/></svg>"}
+</script>
+
+<section id="sheet" title="كل الأوامر بصفحة واحدة" group="الملخص">
+  <div id="sh"></div>
+</section>
+
+<section id="ctable" title="برنامج fork بنظرة واحدة" group="الملخص">
+<pre class="code c">#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/wait.h>
+int main(){
+int n,x,y;
+n=fork();            // صار في عمليتين
+if(n==0){            // الابن: n = 0
+printf("My Id=%d\n",getpid());
+printf("My parent Id=%d\n",getppid());
+sleep(200);          // فقط إذا بدك تقتله
+exit(1);             // y = 256
+}
+else{                // الأب: n = رقم الابن
+x=wait(&y);          // أول سطر بالأب
+printf("x=%d , y=%d\n",x,y);
+}
+}</pre>
+  <div class="tw"><table><thead><tr><th>السؤال</th><th>الجواب</th></tr></thead><tbody>
+   <tr><td>عدد العمليات بعد n مرة fork</td><td class="en" data-answer>2ⁿ</td></tr>
+   <tr><td>قيمة fork عند الابن، الأب، الفشل</td><td data-answer>0، رقم الابن، ‎-1</td></tr>
+   <tr><td>x و y بعد <code>x=wait(&amp;y)</code></td><td data-answer>رقم الابن، وكيف انتهى</td></tr>
+   <tr><td>y بعد exit(0)، exit(1)، exit(2)</td><td data-answer>0، 256، 512</td></tr>
+   <tr><td>y بعد kill، و kill -9</td><td data-answer>15، 9</td></tr>
+   <tr><td>أبو الأب</td><td data-answer>bash (الـ Terminal)</td></tr></tbody></table></div>
+</section>
+
+<section id="pairs" title="أزواج تتلخبط" group="الملخص">
+  <div class="tw"><table><thead><tr><th>هذا</th><th>أم هذا</th><th>الفرق</th></tr></thead><tbody>
+   <tr><td><code>rmdir</code></td><td><code>rm -r</code></td><td data-answer>فارغ فقط، وغير فارغ</td></tr>
+   <tr><td><code>cat &gt;</code></td><td><code>cat &gt;&gt;</code></td><td data-answer>يحذف القديم، ويضيف عليه</td></tr>
+   <tr><td><code>cp -r</code></td><td><code>mv</code></td><td data-answer>نسخ مجلد يحتاج -r، ونقله لا</td></tr>
+   <tr><td><code>cd ..</code></td><td><code>cd -</code></td><td data-answer>المجلد الأعلى، والمجلد السابق</td></tr>
+   <tr><td><code>Desktop</code></td><td><code>/Desktop</code></td><td data-answer>من المجلد الحالي، ومن Root</td></tr>
+   <tr><td><code>u+rw</code></td><td><code>u=rw</code></td><td data-answer>يضيف ويترك x، ويمسح x</td></tr>
+   <tr><td><code>ls -l eng</code></td><td><code>ls -ld eng</code></td><td data-answer>ما بداخل eng، و eng نفسه</td></tr>
+   <tr><td><code>1&gt;</code></td><td><code>2&gt;</code></td><td data-answer>النتائج، والأخطاء</td></tr>
+   <tr><td><code>getpid()</code></td><td><code>getppid()</code></td><td data-answer>رقمي، ورقم أبي</td></tr>
+   <tr><td><code>gcc a.c</code></td><td><code>gcc -o k a.c</code></td><td data-answer>الخرج a.out، والخرج k</td></tr>
+   <tr><td><code>ps</code></td><td><code>ps -ef</code></td><td data-answer>عمليات هذا الـ Terminal، وكل العمليات مع آبائها</td></tr>
+   <tr><td><code>gedit a.c</code></td><td><code>gedit a.c &amp;</code></td><td data-answer>يمسك الـ Terminal، ويتركه</td></tr></tbody></table></div>
+</section>
+
+<section id="day" title="وقت الامتحان" group="الملخص">
+  <ol class="prose">
+   <li>ابدأ بـ <code>pwd</code> ثم <code>ls</code>. اعرف أين أنت.</li>
+   <li>بعد كل طلب تأكد: <code>ls</code> للإنشاء والحذف، <code>cat</code> للكتابة، <code>ls -ld</code> للصلاحيات.</li>
+   <li>استخدم <kbd>Tab</kbd> للأسماء و <kbd>↑</kbd> لتكرار gcc و ‎./a.out.</li>
+   <li>غيّرت الكود؟ <b>احفظ</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd>) ثم gcc من جديد. بدونها تشغّل النسخة القديمة.</li>
+   <li>الشاشة علقت: إما cat تنتظر كتابة، أو gedit بدون &amp;، أو الأب ينتظر. <kbd>Ctrl</kbd>+<kbd>C</kbd> يخرجك.</li>
+   <li>اطلب الخرج بـ <span class="en mono">\n</span> بآخر كل printf حتى لا تلتصق الأسطر.</li>
+  </ol>
+  <h3>اقرأ رسالة الخطأ</h3>
+  <div class="tw"><table><thead><tr><th>الرسالة</th><th>ماذا تعمل</th></tr></thead><tbody>
+   <tr><td class="en mono">command not found</td><td data-answer>اسم الأمر غلط، أو حرف كبير، أو نسيت الفراغ</td></tr>
+   <tr><td class="en mono">No such file or directory</td><td data-answer>المسار أو الاسم غلط. pwd ثم ls</td></tr>
+   <tr><td class="en mono">Directory not empty</td><td data-answer>استخدم rm -r</td></tr>
+   <tr><td class="en mono">Is a directory / omitting directory</td><td data-answer>أضف -r</td></tr>
+   <tr><td class="en mono">Permission denied</td><td data-answer>الصلاحية ناقصة. ls -ld ثم chmod</td></tr>
+   <tr><td class="en mono">expected ';' before ...</td><td data-answer>فاصلة منقوطة ناقصة بالسطر المذكور</td></tr>
+   <tr><td class="en mono">expected declaration or statement at end of input</td><td data-answer>قوس } ناقص</td></tr>
+   <tr><td class="en mono">undefined reference to 'slepp'</td><td data-answer>اسم التابع مكتوب غلط</td></tr>
+   <tr><td class="en mono">implicit declaration of function</td><td data-answer>مكتبة ناقصة. أضف المكتبات الأربع</td></tr></tbody></table></div>
+</section>
+
+<section id="m1" title="النموذج الأول" group="الامتحان التجريبي"><div class="lab"><div id="e1"></div></div></section>
+<section id="m2" title="النموذج الثاني" group="الامتحان التجريبي"><div class="lab"><div id="e2"></div></div></section>
+<section id="m3" title="النموذج الثالث" group="الامتحان التجريبي"><div class="lab"><div id="e3"></div></div></section>
+
+<section id="mix" title="أسئلة سريعة بلا نهاية" group="الامتحان التجريبي">
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="game"></span>fork و wait و kill</span></div><div id="d1"></div></div>
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="bits"></span>الصلاحيات</span></div><div id="d2"></div></div>
+</section>
+
+<script data>
+const DATA={
+why:[
+['خطوات قتل الابن بالإشارة 9 وقراءة y.','نضع sleep(200) قبل exit بكود الابن، نترجم ونشغّل، ننسخ رقم الابن، نفتح Terminal ثانياً ونكتب `kill -9 pid`، ونقرأ y = 9 بالأول.'],
+['رتّب مراحل برنامج C من الكتابة حتى التشغيل.','`gedit f.c &`، حفظ، `gcc f.c`، `./a.out`.'],
+['عدّلت الكود وبقي الخرج القديم. لماذا؟','إما لم تحفظ الملف أو لم تترجم من جديد بـ gcc بعد التعديل.'],
+['اذكر ثلاث طرق لإنشاء ملف.','`touch f` و `cat > f` و `cat >> f`.'],
+['اذكر طريقتين لإعطاء الكل صلاحية القراءة فقط.','`chmod a=r f` و `chmod 444 f`.']
+],
+quiz:[
+['sheet','حذف مجلد فيه ملفات:',['`rm -r d`','`rmdir d`','`rm d`','`mv d`'],0,'r تمر على المحتويات.'],
+['sheet','عرض المخفي بالتفصيل:',['`ls -al`','`ls -l`','`ls -lS`','`ls -h`'],0,'a و l.'],
+['ctable','ماذا ينطبع أخيراً: البرنامج بلا sleep و exit(1)؟',['x = رقم الابن و y = 256','x = 0 و y = 1','x = رقم الأب و y = 256','x = رقم الابن و y = 1'],0,'wait ترجع رقم الابن، و exit تضرب بـ 256.'],
+['ctable','حذفنا سطر wait وتركنا printf. قيمة y؟',['غير معرّفة','256','0 حتماً','15'],0,'لم يكتب أحد قيمة بالمتحول، فلا تعتمد عليها.'],
+['pairs','أي أمر لا يحتاج -r مع المجلدات؟',['mv','cp','rm','كلها تحتاج'],0,'النقل واحد للملفات والمجلدات.'],
+['pairs','`chmod u=r f` على rwx يترك للمالك:',['r--','rwx','rw-','r-x'],0,'= تستبدل.'],
+['day','ظهر: expected ; before return. أين المشكلة؟',['فاصلة منقوطة ناقصة قبلها','return ممنوعة','مكتبة ناقصة','قوس زائد'],0,'السطر السابق ينقصه ; .'],
+['day','cp: omitting directory تعني:',['نسيت -r','المجلد محذوف','لا صلاحية','الهدف غير موجود'],0,'cp -r.'],
+['m1','الكتابة على ملف مع الحفاظ على القديم:',['`cat >> f`','`cat > f`','`touch f`','`cat f`'],0,'سهمان.'],
+['m1','ما رقم `rw-r-----` ؟',['640','620','644','460'],0,'6 ثم 4 ثم 0.'],
+['m2','كم عملية مع ثلاث fork؟',['8','6','3','9'],0,'2 أس 3.'],
+['m2','حفظ أخطاء الأمر فقط بملف err:',['`cmd 2> err`','`cmd > err`','`cmd 1> err`','`cmd 2 > err`'],0,'2 ملتصقة بالسهم.'],
+['m3','y = 512 تعني:',['exit(2)','kill 512','exit(512)','exit(1)'],0,'512 ÷ 256 = 2.'],
+['m3','لماذا نطبع getpid بكود الابن قبل sleep؟',['لنعرف الرقم الذي سنقتله','لأن sleep تغيره','ليتوقف الأب','ليعمل wait'],0,'kill تحتاج الرقم.'],
+['mix','الأب طبع y = 9. ماذا حصل؟',['الابن قُتل بـ kill -9','exit(9)','9 أبناء','فشل fork'],0,'exit(9) كانت ستعطي 2304.'],
+['mix','m=3 قبل fork، الابن m=m*2. الأب يطبع:',['3','6','9','0'],0,'نسخة الأب لم تتغير.']
+],
+cards:[
+['حذف مجلد غير فارغ','`rm -r d`'],['نسخ مجلد','`cp -r d1 d2`'],['تغيير اسم','`mv old new`'],['إضافة سطر لملف','`cat >> f`'],['صلاحيات مجلد واحد','`ls -ld d`'],['مالك كل شي وباقي لا شيء','`chmod 700 f`'],['حفظ النتيجة والخطأ','`cmd 1> a 2> b`'],['ترجمة باسم','`gcc -o k k.c`'],['قتل قسري','`kill -9 pid`'],['العمليات مع الآباء','`ps -ef`'],['المكتبات الأربع','stdio، stdlib، unistd، sys/wait']
+]};
+</script>
+
+<script widgets>
+const SH=[['المجلدات',[['pwd','المسار الحالي'],['ls','المحتويات'],['ls -a','مع المخفي'],['ls -l','بالتفصيل'],['ls -al','الكل مع المخفي بالتفصيل'],['ls -ln / ls -lnr','من A إلى Z، ومن Z إلى A'],['ls -lt / ls -lS','حسب الزمن، وحسب الحجم'],['man ls','خيارات الأمر'],['mkdir a b','إنشاء مجلدات'],['mkdir .a','مجلد مخفي'],['rmdir a','حذف فارغ'],['cd a','دخول'],['cd .. / cd -','أعلى، وسابق']]],
+['الملفات',[['touch f','إنشاء فارغ'],['cat f','قراءة'],['cat > f','كتابة مع حذف القديم'],['cat >> f','إضافة'],['cp f D/g','نسخ باسم جديد'],['cp -r d D','نسخ مجلد'],['mv f D','نقل'],['mv a b','تغيير اسم'],['rm f','حذف ملف'],['rm -r d','حذف مجلد وما فيه']]],
+['الصلاحيات والمخارج',[['ls -ld d','سطر صلاحيات d'],['chmod u-r d','إلغاء'],['chmod g+w,o-x d','أكثر من تعديل'],['chmod a=r d','استبدال للكل'],['chmod 654 d','rw-r-xr--'],['cmd 1> a 2> b','النتيجة في a والخطأ في b']]],
+['C والعمليات',[['gedit f.c &','فتح المحرر مع بقاء الـ Terminal'],['gcc f.c','ترجمة إلى a.out'],['gcc -o k f.c','ترجمة إلى k'],['./a.out','تشغيل'],['ps','العمليات'],['ps -ef','كل العمليات مع الآباء'],['kill pid','إنهاء بالإشارة 15'],['kill -9 pid','إنهاء قسري'],['kill -l','قائمة الإشارات']]]];
+$('#sh').innerHTML=SH.map(([h,r])=>`<h3>${h}</h3><div class="tw"><table><tbody>${r.map(([c,d])=>`<tr><td style="width:55%">${d}</td><td data-answer><code>${esc(c)}</code></td></tr>`).join('')}</tbody></table></div>`).join('');
+if(document.body.classList.contains('recall'))setRecall(true);
+const H='#include <stdio.h>\n#include <stdlib.h>\n#include <unistd.h>\n#include <sys/wait.h>\n',last=s=>s.map(x=>x.lastM).filter(Boolean),txt=m=>m.out.map(o=>o.t).join('');
+const K=(mid,k)=>`${H}int main(){\nint n,x,y;\nn=fork();\nif(n==0){\nprintf("My Id=%d\\n",getpid());\nprintf("My parent Id=%d\\n",getppid());\n${mid}exit(${k});\n}\nelse{\nx=wait(&y);\nprintf("x=%d , y=%d\\n",x,y);\n}\n}`;
+Term($('#e1'),{tasks:[
+ {t:'على سطح المكتب أنشئ مجلد <span class="en mono">os</span> وداخله مجلدين <span class="en mono">src</span> و <span class="en mono">out</span>.',sol:'cd Desktop\nmkdir os os/src os/out',ok:o=>!!o.has('Desktop/os/src')&&!!o.has('Desktop/os/out')},
+ {t:'أنشئ داخل src ملف <span class="en mono">a.txt</span> واكتب فيه اسمك.',sol:'cat > os/src/a.txt\nnour\n(Ctrl+C)',ok:(o,s)=>(o.text('Desktop/os/src/a.txt')||'').trim().length>0&&!s.some(x=>x.read)},
+ {t:'انسخه إلى out باسم <span class="en mono">b.txt</span>، ثم احذف المجلد src كاملاً.',sol:'cp os/src/a.txt os/out/b.txt\nrm -r os/src',ok:o=>!!(o.text('Desktop/os/out/b.txt')||'').trim()&&!o.has('Desktop/os/src')},
+ {t:'اجعل صلاحيات b.txt: المالك قراءة وكتابة، المجموعة قراءة، الباقي لا شيء.',sol:'chmod 640 os/out/b.txt',ok:o=>o.mode('Desktop/os/out/b.txt')==='640'},
+ {t:'اكتب برنامجاً يستدعي fork مرة ويطبع <span class="en mono">we are two</span> مرتين. سمِّ الخرج <span class="en mono">two</span>.',sol:'gedit two.c &\n\n'+H+'int main(){\nfork();\nprintf("we are two \\n");\n}\n\ngcc -o two two.c\n./two',ok:(o,s)=>last(s).some(m=>m.name==='two'&&m.procs.length===2&&m.out.length===2)}]});
+Term($('#e2'),{init(o){const d=o.has('Desktop');d.kids.lab=o.dir();d.kids.lab.kids['old.txt']=o.file('first line\n');d.kids.lab.kids['.tmp']=o.file('x\n');d.kids.lab.kids.junk=o.dir();d.kids.lab.kids.junk.kids.z=o.file('')},tasks:[
+ {t:'سطح المكتب فيه مجلد <span class="en mono">lab</span>. ادخل إليه واعرض كل محتوياته مع المخفية بالتفصيل.',sol:'cd Desktop/lab\nls -al',ok:(o,s)=>s[0].cwd.endsWith('/lab')&&s[0].log.some(l=>/^ls -(al|la)/.test(l))},
+ {t:'أضف سطراً ثانياً إلى <span class="en mono">old.txt</span> بدون حذف الأول.',sol:'cat >> old.txt\nsecond line\n(Ctrl+C)',ok:(o,s)=>/^first line\n.+\n/.test(o.text('Desktop/lab/old.txt')||'')&&!s.some(x=>x.read)},
+ {t:'غيّر اسم <span class="en mono">old.txt</span> إلى <span class="en mono">new.txt</span>، واحذف الملف المخفي والمجلد <span class="en mono">junk</span>.',sol:'mv old.txt new.txt\nrm .tmp\nrm -r junk',ok:o=>!!o.has('Desktop/lab/new.txt')&&!o.has('Desktop/lab/old.txt')&&!o.has('Desktop/lab/.tmp')&&!o.has('Desktop/lab/junk')},
+ {t:'نفّذ <span class="en mono">ls new.txt nofile</span> واحفظ النتيجة في <span class="en mono">ok</span> والخطأ في <span class="en mono">err</span>.',sol:'ls new.txt nofile 1> ok 2> err',ok:o=>/new\.txt/.test(o.text('Desktop/lab/ok')||'')&&/cannot access/.test(o.text('Desktop/lab/err')||'')},
+ {t:'امنع الجميع من الكتابة على new.txt بأمر واحد بالحروف.',sol:'chmod a-w new.txt',ok:o=>{const m=o.mode('Desktop/lab/new.txt');return m==='444'}},
+ {t:'برنامج: الابن يطبع رقمه ورقم أبيه وينتهي بـ exit(1). الأب ينتظر ويطبع x و y.',sol:'gedit k.c &\n\n'+K('',1)+'\n\ngcc k.c\n./a.out',ok:(o,s)=>last(s).some(m=>m.procs.length===2&&/\b256\b/.test(txt(m))&&txt(m).includes(String(m.procs[1].pid))&&txt(m).includes(String(m.procs[0].pid)))}]});
+Term($('#e3'),{tasks:[
+ {t:'بأمر واحد أنشئ مجلداً مخفياً <span class="en mono">.s</span> بمجلدك ومجلد <span class="en mono">p</span> على سطح المكتب.',sol:'mkdir .s Desktop/p',ok:(o,s)=>!!o.has('.s')&&!!o.has('Desktop/p')&&s[0].log.some(l=>/^mkdir \S+ \S+$/.test(l))},
+ {t:'اجعل المجلد p: المالك كل شي، المجموعة قراءة ودخول، الباقي دخول فقط. بالأرقام.',sol:'chmod 751 Desktop/p',ok:o=>o.mode('Desktop/p')==='751'},
+ {t:'داخل p اكتب برنامجاً فيه ثلاث fork ثم طباعة، وتأكد من عدد الأسطر.',sol:'cd Desktop/p\ngedit f.c &\n\n'+H+'int main(){\nfork();\nfork();\nfork();\nprintf("hi \\n");\n}\n\ngcc f.c\n./a.out',ok:(o,s)=>last(s).some(m=>m.procs.length===8&&m.out.length===8)},
+ {t:'برنامج فيه <span class="en mono">int m=10;</span> قبل fork. الابن يزيده ويطبعه، والأب ينقصه بعد انتظار الابن ويطبعه.',sol:'gedit m.c &\n\n'+H+'int main(){\nint n,x,y;\nint m=10;\nn=fork();\nif(n==0){\nm++;\nprintf("son m=%d\\n",m);\nexit(2);\n}\nelse{\nx=wait(&y);\nm--;\nprintf("Dad m=%d\\n",m);\n}\n}\n\ngcc m.c\n./a.out',ok:(o,s)=>last(s).some(m=>m.procs.length===2&&/11[\s\S]*\b9\b/.test(txt(m)))},
+ {t:'برنامج الابن فيه ينام 200 ثانية. شغّله واقتل الابن من Terminal ثاني بالإشارة 9، حتى يطبع الأب y = 9.',sol:'gedit k.c &\n\n'+K('sleep(200);\n',1)+'\n\ngcc k.c\n./a.out\n\n(Terminal 2)\nkill -9 2655',ok:(o,s)=>last(s).some(m=>m.procs[1]&&m.procs[1].status===9&&/\b9\b/.test(txt(m).split('\n').slice(-2).join(' ')))},
+ {t:'اعرض كل العمليات مع أرقام آبائها.',sol:'ps -ef',ok:(o,s)=>s.some(x=>x.log.includes('ps -ef'))}]});
+ForkDrill($('#d1'),['procs','lines','y','kill','rev','m','ids']);PermDrill($('#d2'));
+</script>

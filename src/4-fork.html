@@ -1,0 +1,536 @@
+<script type="application/json" meta>
+{"out":"practical/4-fork.html","lecture":"os1-p4","group":"المحاضرات العملية","title":"عملي 4: لغة C والتابع fork","short":"لغة C والتابع fork",
+"desc":"ترجمة برنامج C، إنشاء عملية بـ fork، التمييز بين الأب والابن، wait و exit، وقتل عملية بـ kill.",
+"h1":"التابع fork خطوة بخطوة",
+"lead":"هذه المحاضرة كلها برنامج واحد يكبر سطراً سطراً. كل قسم يضيف فكرة واحدة فوق التي قبلها، وتقدر تشغّل الكود هنا وتشوف الأب والابن كيف يمشوا.",
+"howto":["امشِ بالأقسام <b>بالترتيب</b>. القسم 04 مبني على 03، والقسم 10 مبني على 09.","بكل محاكي: توقّع الخرج بصوتك <b>قبل</b> ما تضغط «نفّذ سطر».","القسم 10 (قيمة y) والقسم 11 (kill) أكثر شي ينسأل عنه. لا تتركهم حتى تحل 10 أسئلة صح من مولّد الأسئلة.","القسم 13 يحفّظك البرنامج النهائي على أربع مراحل. كرّره ثلاث مرات بأوقات مختلفة.","القسم 14 نفس جو الامتحان: Terminal ومهام."],
+"pic":"<svg viewBox='0 0 150 84' aria-hidden='true'><circle cx='75' cy='18' r='11' class='p'/><path d='M75 29v10M75 39L42 56M75 39l33 17' class='o'/><circle cx='42' cy='64' r='10' class='o'/><circle cx='108' cy='64' r='10' class='o'/></svg>"}
+</script>
+
+<section id="proc" title="العملية process: ps و kill" group="الأساس">
+  <p class="prose">الملف على القرص ساكن. لما تشغّله يصير <b>عملية</b> (<span class="en">process</span>): برنامج شغّال بالذاكرة. نظام التشغيل يعطي كل عملية رقماً اسمه <b class="en">PID</b>، ويتعامل معها بالرقم وليس بالاسم.</p>
+  <div class="tw"><table><thead><tr><th>الأمر</th><th>ماذا يعمل</th></tr></thead><tbody>
+   <tr><td><code>ps</code></td><td data-answer>يعرض العمليات التي تعمل، ومعها رقم كل واحدة (PID) على اليسار.</td></tr>
+   <tr><td><code>ps -ef</code></td><td data-answer>يعرض معلومات جميع العمليات قيد العمل، ومعها أرقام آبائها (العمود PPID).</td></tr>
+   <tr><td><code>kill pid</code></td><td data-answer>ينهي العملية التي رقمها pid.</td></tr>
+   <tr><td><code>kill -9 pid</code></td><td data-answer>ينهيها قسراً بالإشارة رقم 9.</td></tr>
+   <tr><td><code>kill -l</code></td><td data-answer>يعرض قائمة أنواع الإشارات («الأسلحة») وأرقامها.</td></tr>
+  </tbody></table></div>
+  <p class="prose">إذا كان gedit مفتوحاً وكتبت <code>ps</code> تظهر <b>3 عمليات</b>: <span class="en mono">bash</span> (الـ Terminal نفسه)، و <span class="en mono">gedit</span>، و <span class="en mono">ps</span> نفسها لأنها هي أيضاً برنامج شغّال لحظتها.</p>
+  <div class="co exam"><span class="t">الفرق بين عملية انتهت وعملية قُتلت</span><span data-answer>العملية التي <b>انتهت</b> أنجزت مهمتها. العملية التي أُنهيت بـ <span class="mono">kill</span> لم تنجز المهمة. النظام لازم يعرف أي الحالتين صارت، ورح نشوف كيف بالقسم 10.</span></div>
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="target"></span>جرّب: افتح gedit واقتله</span></div><div id="t1"></div></div>
+</section>
+
+<section id="gedit" title="gedit والرمز &amp;" group="الأساس">
+  <p class="prose"><span class="en mono">gedit</span> هو محرر النصوص الذي نكتب فيه الكود. عنده مشكلة واحدة: إذا فتحته من الـ Terminal يمسك الـ Terminal ولا تقدر تكتب أوامر حتى تغلقه.</p>
+  <div class="tw"><table><thead><tr><th>الأمر</th><th>الـ Terminal بعده</th></tr></thead><tbody>
+   <tr><td><code>gedit file1.c</code></td><td data-answer>لم يعد فعالاً. gedit استحوذ عليه.</td></tr>
+   <tr><td><code>gedit file1.c &amp;</code></td><td data-answer>يبقى فعالاً. الاثنان يعملان معاً.</td></tr>
+  </tbody></table></div>
+  <div class="co memo"><span class="t">للحفظ</span>الرمز <span class="en mono">&amp;</span> يعني «و»: gedit <b>و</b> الـ Terminal معاً. بدونه: واحد منهم فقط.</div>
+  <p class="prose">إذا نسيت <span class="en mono">&amp;</span> بالامتحان: أغلق gedit، أو افتح Terminal ثانياً.</p>
+</section>
+
+<section id="compile" title="اكتب، ترجم، شغّل" group="الأساس">
+  <p class="prose">ثلاث خطوات بهذا الترتيب كل مرة:</p>
+  <div class="steps3">
+   <div><b>1. اكتب</b><code>gedit file1.c &amp;</code>احفظ الملف بامتداد <span class="en mono">.c</span>. عندها يتلوّن الكود لأن المحرر فهم أنها لغة C.</div>
+   <div><b>2. ترجم</b><code>gcc file1.c</code>يسرد الأخطاء إن وجدت، ويصنع ملفاً تنفيذياً اسمه <span class="en mono">a.out</span>. <b>لا يطبع شيئاً من برنامجك.</b></div>
+   <div><b>3. شغّل</b><code>./a.out</code>هنا فقط تظهر الجملة التي يطبعها البرنامج.</div>
+  </div>
+  <div class="co memo"><span class="t">للحفظ</span><span class="en mono">gcc</span> يطبخ، و <span class="en mono">./a.out</span> يأكل. إذا طبخت وما أكلت، ما رح تشوف شي على الشاشة.</div>
+  <h3>برنامجك الأول</h3>
+<pre class="code c">#include <stdio.h>
+int main(){
+printf("I am alone \n");
+}</pre>
+  <h3>اسم آخر لملف الخرج</h3>
+  <p class="prose">الاسم الافتراضي <span class="en mono">a.out</span> يُستبدل كل مرة تترجم. لتحتفظ بخرج كل برنامج أعطه اسماً بالخيار <span class="en mono">-o</span>:</p>
+  <div class="tw"><table><thead><tr><th>المطلوب</th><th>الأوامر</th></tr></thead><tbody>
+   <tr><td>ترجم file1.c وشغّله</td><td data-answer><code>gcc file1.c</code> ثم <code>./a.out</code></td></tr>
+   <tr><td>ترجم file1.c وسمِّ الخرج exam وشغّله</td><td data-answer><code>gcc -o exam file1.c</code> ثم <code>./exam</code></td></tr>
+  </tbody></table></div>
+  <div class="co warn"><span class="t">انتبه للترتيب</span>بعد <span class="en mono">-o</span> مباشرة يأتي <b>اسم الخرج</b>، وبعده ملف الكود. ولا تضع <span class="en mono">.out</span> بعد الاسم الذي اخترته: تكتب <span class="en mono">./exam</span> فقط.</div>
+  <h3>warning أو error؟</h3>
+  <ul class="prose" data-answer>
+   <li><b class="en">warning</b>: تحذير. البرنامج تُرجم و <span class="en mono">a.out</span> موجود. مع fork يظهر تحذير طبيعي لأننا لم نكتب مكتبته.</li>
+   <li><b class="en">error</b>: خطأ بالبرنامج نفسه. لا يُصنع ملف خرج. صلّحه وترجم من جديد.</li>
+  </ul>
+  <div class="co exam"><span class="t">اكتب المكتبات الأربع وترتاح من التحذيرات</span>
+   <span class="en mono">stdio.h</span> لـ printf، <span class="en mono">stdlib.h</span> لـ exit، <span class="en mono">unistd.h</span> لـ fork و getpid و getppid و sleep، <span class="en mono">sys/wait.h</span> لـ wait. الملف الداعم يكتب الأولى فقط، وهذا يعمل مع تحذيرات. لكن من إصدار <span class="en mono">gcc 14</span> وما بعد صار نقصها <b>خطأ يمنع الترجمة</b>، وأنت لا تعرف أي جهاز يطلع لك.</div>
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="target"></span>طبّق الخطوات الثلاث</span></div><div id="t3"></div></div>
+</section>
+
+<section id="fork1" title="fork واحد: صار في اثنين" group="قلب المحاضرة">
+  <p class="prose"><span class="en mono">fork()</span> هو التابع المسؤول عن <b>إنشاء process</b> جديدة. العملية التي نادته اسمها <b class="cp">الأب</b> (<span class="en">Dad / parent</span>)، والجديدة اسمها <b class="cc">الابن</b> (<span class="en">child / son</span>).</p>
+  <div class="co memo"><span class="t">الصورة التي تحل كل شي</span>تخيّل إنك تنسخ دفتر بالمكتبة وأنت واقف بنص الصفحة. صار في <b>دفترين متطابقين</b> مع طالبين، والتنين واقفين <b>عند نفس السطر</b>. كل واحد يكمّل لحاله من مكانه. ما حدا يرجع لأول الدفتر.</div>
+  <ol class="prose" data-answer>
+   <li>الابن نسخة كاملة عن كود الأب وعن قيم متحولاته.</li>
+   <li>الابن <b>لا يبدأ من main</b>. يبدأ تنفيذه من بعد <span class="en mono">fork()</span>.</li>
+   <li>كل سطر بعد <span class="en mono">fork()</span> ينفذه الاثنان، فالطباعة تظهر مرتين.</li>
+  </ol>
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="play"></span>شغّلها سطراً سطراً</span></div><div id="f1"></div></div>
+  <div class="co exam"><span class="t">علّل: تُطبع «we are two» مرتين مع أن printf مكتوبة مرة واحدة</span><span data-answer>لأن <span class="mono">fork()</span> أنشأ عملية ثانية فيها نسخة من الكود، وتنفيذها يبدأ بعد <span class="mono">fork()</span>. الأب يطبع العبارة والابن يطبعها.</span></div>
+</section>
+
+<section id="pow" title="أكثر من fork: القانون 2ⁿ" group="قلب المحاضرة">
+  <p class="prose">كل <span class="en mono">fork()</span> تنفذها <b>كل العمليات الموجودة</b> وقتها، فالعدد يتضاعف كل مرة.</p>
+  <div class="tw"><table><thead><tr><th class="c">عدد مرات fork</th><th class="c">عدد العمليات</th></tr></thead><tbody>
+   <tr><td class="c">1</td><td class="c" data-answer>2</td></tr><tr><td class="c">2</td><td class="c" data-answer>4</td></tr><tr><td class="c">3</td><td class="c" data-answer>8</td></tr><tr><td class="c"><b>n</b></td><td class="c" data-answer><b class="en">2ⁿ</b></td></tr></tbody></table></div>
+  <p class="prose">الرقم يشمل الأب الأصلي. عدد <b>الأبناء الجدد</b> فقط هو <span class="en">2ⁿ - 1</span>.</p>
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="tree"></span>شوف التضاعف</span></div><div id="f2"></div></div>
+  <div class="co warn"><span class="t">فخ: طباعة بين الـ fork</span>القانون يحسب عدد <b>العمليات</b>، وليس عدد الأسطر المطبوعة. إذا في <span class="en mono">printf</span> بين كل fork، اسأل عند كل واحدة: «كم واحد موجود الآن؟» ثم اجمع. مثال: طباعة، fork، طباعة، fork، طباعة تعطي <span class="en">1 + 2 + 4 = 7</span>.</div>
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="game"></span>مولّد أسئلة العد</span></div><div id="d2"></div></div>
+</section>
+
+<section id="nval" title="n = fork(): مين الأب ومين الابن؟" group="قلب المحاضرة">
+  <p class="prose">الاثنان ينفذان نفس الكود، فكيف نعطي كل واحد شغلاً مختلفاً؟ <span class="en mono">fork()</span> <b>ترجّع قيمة مختلفة لكل واحد</b>. نخزنها بمتحول <span class="en mono">n</span> ونفحصه.</p>
+  <div class="tw"><table><thead><tr><th class="c">قيمة n</th><th>مين يقرأها</th><th>السبب</th></tr></thead><tbody>
+   <tr><td class="c en mono"><b>n == 0</b></td><td data-answer><b class="cc">الابن</b> (العملية الجديدة)</td><td data-answer>صفر لأنه جديد وليس عنده أبناء.</td></tr>
+   <tr><td class="c en mono"><b>n &gt; 0</b></td><td data-answer><b class="cp">الأب</b> (العملية الأساسية)</td><td data-answer>الرقم هو PID الابن، حتى يعرف الأب رقم ابنه.</td></tr>
+   <tr><td class="c en mono"><b>n == -1</b></td><td data-answer>العملية الأساسية</td><td data-answer>فشل إنشاء عملية جديدة لأي سبب. لا يوجد ابن.</td></tr>
+  </tbody></table></div>
+  <div class="co memo"><span class="t">للحفظ</span>الأب يستلم <b>هوية ابنه</b>. الابن يستلم <b>صفر</b>. الفشل <b>ناقص واحد</b>. تذكّر: «صفر = صغير = ابن».</div>
+  <div class="co warn"><span class="t">أكثر شي يلخبط: كيف يتنفذ if و else سوا؟</span>بالبرنامج العادي مستحيل. هنا <b>برنامجين مستقلين</b>: عند الابن n = 0 فيدخل <span class="en mono">if</span>، وعند الأب n ليست صفراً فيدخل <span class="en mono">else</span>. كل واحد دخل باباً واحداً فقط.</div>
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="play"></span>راقب قيمة n داخل كل بطاقة</span></div><div id="f3"></div></div>
+</section>
+
+<section id="ids" title="getpid و getppid" group="قلب المحاضرة">
+  <div class="tw"><table><thead><tr><th>التابع</th><th>يعيد</th><th>إذا ناداه الابن</th><th>إذا ناداه الأب</th></tr></thead><tbody>
+   <tr><td><code>getpid()</code></td><td data-answer>رقم العملية <b>التي نادته</b></td><td data-answer>رقم الابن</td><td data-answer>رقم الأب</td></tr>
+   <tr><td><code>getppid()</code></td><td data-answer>رقم <b>أبي</b> العملية التي نادته</td><td data-answer>رقم الأب</td><td data-answer>رقم الـ Terminal أي bash</td></tr>
+  </tbody></table></div>
+  <div class="co memo"><span class="t">للحفظ</span>حرف p الزائد بـ <span class="en mono">get<b>p</b>pid</span> يعني <b class="en">parent</b>.</div>
+  <p class="prose"><b>مين أبو الأب؟</b> أنت كتبت <span class="en mono">./a.out</span> داخل الـ Terminal، فالـ Terminal (<span class="en mono">bash</span>) هو سبب وجود الأب. تتأكد بالأمر <code>ps</code>: رقم bash هناك (مثلاً 4796) هو نفسه الرقم الذي يطبعه الأب من <span class="en mono">getppid()</span>.</p>
+  <div class="tw"><table><thead><tr><th>العملية</th><th class="c"><span class="en">getpid</span></th><th class="c"><span class="en">getppid</span></th><th class="c">n</th></tr></thead><tbody>
+   <tr><td><b>bash</b></td><td class="c en mono">4796</td><td class="c">-</td><td class="c">-</td></tr>
+   <tr><td><b class="cp">الأب</b></td><td class="c en mono">5301</td><td class="c en mono">4796</td><td class="c en mono">5302</td></tr>
+   <tr><td><b class="cc">الابن</b></td><td class="c en mono">5302</td><td class="c en mono">5301</td><td class="c en mono">0</td></tr></tbody></table></div>
+  <p class="prose">لاحظ: <b>n عند الأب = getpid() عند الابن</b>. نفس الرقم من جهتين.</p>
+  <p class="prose">وداخل printf: المتحول <span class="en mono">%d</span> تأتي مكانه القيمة التي بعد الفاصلة. و <span class="en mono">\n</span> ينزل سطراً.</p>
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="play"></span>كود الأرقام كما في الملف</span></div><div id="f4"></div></div>
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="game"></span>مين عنده أي رقم؟</span></div><div id="d4"></div></div>
+</section>
+
+<section id="mem" title="لكل عملية متحولاتها: مسألة m" group="قلب المحاضرة">
+  <p class="prose">قبل fork كتبنا <span class="en mono">int m = 10;</span>. الابن يعمل <span class="en mono">m++</span> والأب يعمل <span class="en mono">m--</span>. كم يطبع كل واحد؟</p>
+  <p class="prose" data-answer>الابن يطبع <b>11</b>، والأب يطبع <b>9</b> (وليس 10). كل واحد بدأ من 10 بنسخته الخاصة.</p>
+  <div class="co memo"><span class="t">للحفظ</span>كل واحد يكتب <b>بدفتره</b>. شخبطتك بدفترك ما بتطلع بدفتر رفيقك.</div>
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="play"></span>صندوقان منفصلان</span></div><div id="f5"></div></div>
+  <div class="co exam"><span class="t">علّل: متحولات الابن لا تؤثر على متحولات الأب</span><span data-answer>لأن fork نسخت المتحولات، فصار لكل عملية قيم مستقلة. أي تغيير بعد fork يحصل بنسخة العملية التي نفذته فقط، والعكس صحيح.</span></div>
+</section>
+
+<section id="orphan" title="الأب مات قبل الابن، والحل wait" group="النهاية: wait و exit و kill">
+  <p class="prose">الأب والابن يتسابقان. غالباً الأب يسبق ويخلص أولاً. إذا سأل الابن بعدها <span class="en mono">getppid()</span> يطلع رقم غريب، ليس رقم أبيه.</p>
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="play"></span>بدّل بين الحالتين وقارن السطر الذي يطبعه الابن</span></div><div id="f6"></div></div>
+  <p class="prose"><b>ليش طلع رقم غريب؟</b> <span data-answer>الأب انتهى تنفيذه ومات، فلم يعد رقمه متاحاً. النظام يعطي الابن اليتيم أباً جديداً، و <span class="mono">getppid()</span> تطبع رقم هذا الأب الجديد.</span></p>
+  <p class="prose"><b>الحل:</b> نجبر الأب ينتظر. نضع تعليمة الانتظار <b>أول سطر بكود الأب</b> (داخل else):</p>
+<pre class="code c">x = wait(&y);</pre>
+  <div class="tw"><table><thead><tr><th>الرمز</th><th>ماذا يحمل</th></tr></thead><tbody>
+   <tr><td><code>wait(&amp;y)</code></td><td data-answer>الأب يتوقف هنا حتى ينتهي الابن، ثم يكمل.</td></tr>
+   <tr><td><code>x</code></td><td data-answer>رقم الابن (PID) الذي انتهى.</td></tr>
+   <tr><td><code>y</code></td><td data-answer>معلومة كيف انتهى الابن: لحاله أو بالقتل.</td></tr>
+  </tbody></table></div>
+  <div class="co memo"><span class="t">للحفظ</span>سؤالين عند باب البيت: <b>x = مين مات؟</b> و <b>y = كيف مات؟</b></div>
+  <p class="prose">لا تنسَ تعريف المتحولين: <span class="en mono">int n,x,y;</span>. يمكن أيضاً تأخير الأب بـ <span class="en mono">sleep(3)</span> بدل wait، لكنه تخمين للوقت. wait مضمونة وتعطيك x و y.</p>
+</section>
+
+<section id="exit" title="exit وقيمة y: ضرب 256" group="النهاية: wait و exit و kill">
+  <p class="prose">للابن طريقتان بالموت: <b>يخلّص شغله</b> ويوصل إلى <span class="en mono">exit</span>، أو <b>ينقتل</b> بـ kill قبل ما يخلص. الأب يعرف من <span class="en mono">y</span>.</p>
+  <p class="prose"><span class="en mono">y</span> فيها <b>بايتان</b>، مثل جارورين:</p>
+  <ul class="prose" data-answer>
+   <li><b>البايت الأول</b> (الأقل أهمية، على اليمين) مخصص لـ <span class="en mono">kill</span>: فيه رقم الإشارة.</li>
+   <li><b>البايت الثاني</b> (الأعلى) مخصص لـ <span class="en mono">exit</span>: فيه الرقم الذي وضعته بين القوسين.</li>
+  </ul>
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="bits"></span>الجارورين</span></div><div id="w1"></div></div>
+  <div class="tw"><table><thead><tr><th>ماذا صار للابن</th><th class="c">y</th></tr></thead><tbody>
+   <tr><td>لا يوجد exit، أو <code>exit(0)</code></td><td class="c" data-answer>0</td></tr>
+   <tr><td><code>exit(1)</code></td><td class="c" data-answer>256</td></tr>
+   <tr><td><code>exit(2)</code></td><td class="c" data-answer>512</td></tr>
+   <tr><td>انقتل بـ <code>kill pid</code></td><td class="c" data-answer>15</td></tr>
+   <tr><td>انقتل بـ <code>kill -9 pid</code></td><td class="c" data-answer>9</td></tr>
+  </tbody></table></div>
+  <div class="co memo"><span class="t">للحفظ</span><b>exit: اضرب بـ 256. kill: الرقم كما هو.</b> ليش 256؟ لأن الرقم بالبايت الثاني، والبايت الأول 8 بتات، و <span class="en">2⁸ = 256</span>.</div>
+  <h3>اقرأ y بالعكس</h3>
+  <p class="prose">إذا كان y يقبل القسمة على 256 (0 أو 256 أو 512 ...) فالابن انتهى طبيعياً. أي قيمة أخرى مثل 9 أو 15 تعني أنه قُتل.</p>
+  <div class="co exam"><span class="t">لماذا نستخدم exit؟</span><span data-answer>ليستطيع نظام التشغيل التمييز بين العمليات وكيف انتهت. مثلاً ظهور y = 256 يعني أن الابن وصل إلى <span class="mono">exit(1)</span> وأنهى عمله. إذا توقف التنفيذ قبل exit فالعملية أُوقفت ولم تُنهِ عملها.</span></div>
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="play"></span>البرنامج الكامل مع wait و exit</span></div><div id="f7"></div></div>
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="game"></span>مولّد أسئلة y</span></div><div id="d7"></div></div>
+</section>
+
+<section id="kill" title="اقتل الابن من Terminal ثاني" group="النهاية: wait و exit و kill">
+  <p class="prose">الابن يخلص بسرعة البرق، فما تلحق تقتله. لازم <b>نعطّله قبل exit</b>. بالملف طريقتان:</p>
+  <div class="tw"><table><thead><tr><th>الطريقة</th><th>ماذا تعمل</th></tr></thead><tbody>
+   <tr><td><code>sleep(200);</code></td><td data-answer>الابن ينام 200 ثانية. إذا لم تقتله يصحى ويكمل إلى exit.</td></tr>
+   <tr><td><code>for(;;);</code></td><td data-answer>حلقة لا نهائية (prog8). الابن لا يصل إلى exit أبداً، فلا بد من kill.</td></tr>
+  </tbody></table></div>
+  <h3>الخطوات بالترتيب</h3>
+  <ol class="prose" data-answer>
+   <li>ضع <span class="en mono">sleep(200);</span> أو <span class="en mono">for(;;);</span> بكود الابن <b>قبل</b> <span class="en mono">exit</span>.</li>
+   <li>ترجم وشغّل: <code>gcc file1.c</code> ثم <code>./a.out</code>. يُطبع رقم الابن، ثم تقف الشاشة لأن الأب ينتظر.</li>
+   <li>افتح <b>Terminal ثانياً</b>: كليك يمين ثم <span class="en">Open in Terminal</span>.</li>
+   <li>اكتب هناك <code>kill 5317</code> (رقم الابن الذي ظهر بالشاشة الأولى).</li>
+   <li>ارجع للشاشة الأولى: الأب صحي وطبع <b class="en">y = 15</b>.</li>
+   <li>أعد التشغيل وجرّب <code>kill -9 pid</code>: تظهر <b class="en">y = 9</b>.</li>
+  </ol>
+  <div class="co exam"><span class="t">لماذا ظهرت y بالقيمة 15؟</span><span data-answer>ليست قيمة عشوائية. هي رقم «السلاح» الذي مات به الابن. <span class="mono">kill</span> بدون رقم تستخدم الإشارة الافتراضية <b>15</b>.</span></div>
+  <div class="tw"><table><thead><tr><th class="c">الرقم</th><th>الاسم</th><th>المعنى</th></tr></thead><tbody>
+   <tr><td class="c">15</td><td class="en mono">SIGTERM</td><td data-answer>الافتراضي. إنهاء لطيف (<span class="en">Graceful Shutdown</span>).</td></tr>
+   <tr><td class="c">9</td><td class="en mono">SIGKILL</td><td data-answer>إيقاف قاسٍ وقسري. لا يمكن للعملية أن ترفضه.</td></tr></tbody></table></div>
+  <p class="prose"><code>kill -l</code> يعرض كل الأنواع مرقمة حتى 64، والافتراضي هو 15.</p>
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="play"></span>اضغط kill على الابن وهو نائم</span></div><div id="f8"></div></div>
+</section>
+
+<section id="progs" title="برامج الملف الثلاثة وفكّ الأسماء" group="التثبيت">
+  <p class="prose">الملف يعيد <b>نفس البرنامج</b> ثلاث مرات بأسماء متحولات مختلفة. هذا الذي يضيّعك: <span class="en mono">n</span> بالبرنامج الأول ليست <span class="en mono">n</span> بـ prog7.</p>
+  <div class="tw"><table><thead><tr><th>الدور</th><th>البرنامج الأساسي</th><th>first_project</th><th>prog7 و prog8</th></tr></thead><tbody>
+   <tr><td>قيمة fork</td><td class="en mono">n</td><td class="en mono">n</td><td data-answer>لا تُخزّن، تُفحص مباشرة <code>if(fork()==0)</code></td></tr>
+   <tr><td>رقم الابن من wait</td><td class="en mono">x</td><td>لا يوجد</td><td class="en mono" data-answer>m</td></tr>
+   <tr><td>كيف انتهى الابن</td><td class="en mono">y</td><td>لا يوجد</td><td class="en mono" data-answer>n</td></tr>
+  </tbody></table></div>
+  <div class="co memo"><span class="t">القاعدة</span>لا تحفظ الاسم، شوف المكان. الذي <b>قبل</b> <span class="en mono">= wait</span> هو رقم الابن. الذي <b>داخل</b> القوسين مع <span class="en mono">&amp;</span> هو كيف مات.</div>
+  <h3>first_project: فحص الحالات الثلاث</h3>
+  <p class="prose">يضع fork داخل الشرط نفسه: <span class="en mono">if ((n = fork()) == -1)</span>. تنفذ fork، تخزن القيمة بـ n، ثم تقارنها بـ ‎-1. إذا ليست ‎-1 يفحص هل n == 0 (الابن)، وإلا فهو الأب.</p>
+  <div class="lab"><div class="lab-h"><span class="ttl"><span data-i="play"></span>البرامج الثلاثة</span></div><div id="f9"></div></div>
+  <h3>كيف تقرأ خرج first_project من صورة الملف</h3>
+<pre class="code">in the parent process,fork value = 2404       <- n عند الأب = رقم الابن
+ parent process identification : 2403          <- getpid() عند الأب
+parent process identification of parent process :2279   <- bash
+end of the parent process
+ the son process,fork value = 0                <- n عند الابن
+process son identification : 2404              <- getpid() عند الابن
+parent process identification :2403            <- getppid() عند الابن
+end of the son process</pre>
+  <p class="prose">بصورة أخرى بالملف طلع السطر قبل الأخير <span class="en mono">1365</span> بدل رقم الأب. هذه حالة اليتيم من القسم 09. وقد يختلف <b>ترتيب</b> الأسطر بين تشغيل وآخر، وهذا طبيعي لأن العمليتين تتسابقان.</p>
+</section>
+
+<section id="write" title="احفظ البرنامج النهائي" group="التثبيت">
+  <p class="lead">هذا البرنامج يجاوب على معظم أسئلة C بالامتحان. احفظه ست حركات: <b>فرّخ، افحص، عرّف، نام، اطلع، استنّى</b>.</p>
+  <div class="lab"><div id="wr"></div></div>
+  <div class="co exam"><span class="t">كيف تعدّله حسب السؤال</span>
+   <ul style="margin:4px 0"><li>«اطبع مرتين / أربع مرات»: احذف كل شي واترك fork مكررة ثم printf.</li><li>«الابن ينتهي بالقيمة 2»: غيّر رقم exit.</li><li>«اقتل الابن»: اترك sleep أو ضع <span class="en mono">for(;;);</span>.</li><li>«بدون قتل»: احذف sleep.</li><li>«متحول لكل عملية»: أضف <span class="en mono">int m=10;</span> قبل fork.</li></ul></div>
+</section>
+
+<section id="term" title="طبّق مثل الامتحان" group="التثبيت">
+  <p class="lead">جهاز وهمي كامل. اكتب الأوامر بيدك، وافتح Terminal ثانياً من الزر <span class="en mono">+ Terminal</span> وقت القتل.</p>
+  <div class="lab"><div id="t9"></div></div>
+</section>
+
+<section id="fixes" title="أخطاء الملف الداعم" group="المراجعة">
+  <p class="lead">الأمور المؤكدة فقط، جرّبناها على Ubuntu حقيقي. أرقام الصفحات هي المطبوعة أسفل الصفحة.</p>
+  <div class="fix"><h4>1. أمر gcc -o ناقص (صفحة 2)</h4><div class="bd"><p><span class="lb2">بالملف:</span> <code>gcc -o abdo.c</code></p><p><span class="lb2">النتيجة:</span> <span class="en mono">gcc: fatal error: no input files</span>، لأن gcc اعتبر abdo.c اسم الخرج.</p><p><span class="lb2">الصحيح:</span> <code>gcc -o abdo abc.c</code>. صفحة 3 والجدول كتبوها صح.</p></div></div>
+  <div class="fix"><h4>2. فاصلة منقوطة وأقواس ناقصة (صفحات 1 و 7)</h4><div class="bd"><p>سطر <span class="en mono">printf("I am alone \n")</span> بصفحة 1 بلا <span class="en mono">;</span>. وكذلك <span class="en mono">int m = 10</span> بصفحة 7. وبكودي صفحة 7 ينقص قوس <span class="en mono">}</span> أخير لإغلاق main. كما هي، لا تترجم.</p></div></div>
+  <div class="fix"><h4>3. ‎.a/.out بدل ‎./a.out (صفحة 3)</h4><div class="bd"><p><span class="lb2">الصحيح:</span> <code>./a.out</code>: نقطة، شرطة، ثم اسم الملف كاملاً.</p></div></div>
+  <div class="fix"><h4>4. slepp(200) (صفحة 6)</h4><div class="bd"><p><span class="lb2">الصحيح:</span> <code>sleep(200);</code>. الكود نفسه بصفحة 7 كتبها صح.</p></div></div>
+  <div class="fix"><h4>5. «عند kill قيمة n دائماً 15» (صفحة 12)</h4><div class="bd"><p>الملف يناقض نفسه: الصورة فوق الجملة تعرض <span class="en mono">kill -9 2925</span> ثم <span class="en mono">wait 9</span>.</p><p><span class="lb2">الصحيح:</span> 15 فقط إذا لم تحدد رقماً. مع <span class="en mono">-9</span> تكون 9.</p></div></div>
+  <div class="fix"><h4>6. «رقم عشوائي» عند موت الأب (صفحتا 5 و 9)</h4><div class="bd"><p><span class="lb2">الصحيح:</span> ليس عشوائياً. هو رقم العملية التي تبنّت الابن اليتيم. لذلك تكرر الرقم 1365 نفسه بصورتين مختلفتين بالملف.</p><p>بالامتحان اكتب السبب الأساسي: الأب انتهى قبل الابن.</p></div></div>
+  <div class="fix"><h4>7. «يجب أن تكون pid الأب = pid الابن - 1» (صفحة 9)</h4><div class="bd"><p>يحصل كثيراً لأن الأرقام تُعطى بالتسلسل، لكنه ليس قاعدة: إذا وُلدت عملية أخرى بينهما يختلف الفرق. الطريقة المضمونة هي <span class="en mono">getppid()</span>.</p></div></div>
+  <div class="fix"><h4>8. wait(3) داخل كود الابن (صفحة 8، السطر 12)</h4><div class="bd"><p>الابن ليس عنده أبناء، فـ wait ترجع ‎-1 فوراً ولا تنتظر. والأب بذلك الكود لا ينتظر أصلاً.</p><p><span class="lb2">الصحيح:</span> الانتظار يوضع <b>بكود الأب</b>، أول سطر داخل else. هكذا كتبتها صفحة 5.</p></div></div>
+  <div class="fix"><h4>9. «getpid يجلب رقم الابن و getppid يجلب رقم الأب» (صفحتا 5 و 8)</h4><div class="bd"><p>صحيح فقط إذا ناداهما الابن. بالعام: <span class="en mono">getpid</span> رقم العملية التي نادته، و <span class="en mono">getppid</span> رقم أبيها. أسفل صفحة 8 كتبها صح.</p></div></div>
+  <div class="fix"><h4>10. ps «تعرض جميع العمليات» (صفحتا 1 و 2)</h4><div class="bd"><p><code>ps</code> وحدها تعرض عمليات الـ Terminal الحالي، لذلك تظهر 3 فقط. لعرض الكل: <code>ps -ef</code>.</p></div></div>
+  <div class="fix"><h4>11. شرح حالة الفشل مخلوط بالأب (صفحة 9، البند 1)</h4><div class="bd"><p><span class="lb2">الصحيح:</span> إذا n = ‎-1 فشل fork، فيطبع رسالة الخطأ وينفذ exit(1). طباعة قيمة fork ورقم الابن تخص الحالة الثالثة (الأب).</p></div></div>
+</section>
+
+<script data>
+const DATA={
+why:[
+['ما هو التابع fork؟','التابع المسؤول عن إنشاء process جديدة (الابن). الابن نسخة عن الأب بالكود والمتحولات، ويبدأ تنفيذه بعد `fork()`.'],
+['كيف نميز العملية الأساسية عن الجديدة؟','بقيمة fork: صفر عند الابن، ورقم الابن عند الأب، و `-1` إذا فشل الإنشاء.'],
+['علّل: يتنفذ if و else معاً في برنامج fork.','لأنه ليس كوداً واحداً بل عمليتان مستقلتان. عند الابن n = 0 فيدخل if، وعند الأب n لا تساوي صفراً فيدخل else.'],
+['علّل: عدد العمليات 8 عند استدعاء fork ثلاث مرات.','كل fork تنفذها كل العمليات الموجودة فيتضاعف العدد: 1 ثم 2 ثم 4 ثم 8، أي 2 أس n.'],
+['ما الفرق بين getpid و getppid؟','`getpid()` تعيد رقم العملية الحالية، و `getppid()` تعيد رقم أبيها.'],
+['من هو أبو الأب؟ وكيف تتأكد؟','الـ Terminal أي bash، لأننا شغّلنا البرنامج منه. نكتب `ps` ونقارن رقم bash مع ما يطبعه الأب من `getppid()`.'],
+['علّل: الابن طبع رقم أب غير صحيح.','لأن الأب انتهى تنفيذه ومات قبل الابن. النظام أعطى الابن أباً آخر فطبع رقمه. الحل أن ينتظر الأب بـ `wait`.'],
+['ما فائدة `x = wait(&y)`؟ وماذا تعني x و y؟','توقف الأب حتى ينتهي الابن. x رقم الابن، و y معلومة كيف انتهى الابن.'],
+['اشرح محتوى المتحول y.','بايتان: الأول لرقم إشارة kill، والثاني لرقم exit. لذلك exit(1) تعطي 256، و exit(2) تعطي 512، و kill العادي يعطي 15.'],
+['لماذا نستخدم exit؟','ليميز نظام التشغيل كيف انتهت العملية. الوصول إلى exit يعني أنها أنهت عملها، والتوقف قبلها يعني أنها أُوقفت.'],
+['علّل: ظهرت y بالقيمة 15.','لأن الابن قُتل بـ `kill pid` بدون تحديد نوع، والإشارة الافتراضية رقمها 15 (SIGTERM).'],
+['قارن بين kill و kill -9.','`kill` ترسل 15 (SIGTERM) وهي إنهاء لطيف. `kill -9` ترسل SIGKILL وهي إيقاف قسري. عند الأب: y = 15 أو y = 9.'],
+['لماذا وضعنا sleep(200) قبل exit؟','حتى يبقى الابن حياً وقتاً يكفي لفتح Terminal ثانٍ وكتابة `kill` مع رقمه قبل أن ينتهي.'],
+['ما الفرق بين gedit و gedit& ؟','الأول يستحوذ على الـ Terminal حتى يُغلق. الثاني يعمل بالخلفية ويبقى الـ Terminal فعالاً.'],
+['قارن: عملية انتهت وعملية أُنهيت بـ kill.','الأولى أنجزت مهمتها، والثانية لم تنجزها.'],
+['اكتب خطوات تنفيذ برنامج C باسم خرج exam.','`gedit file1.c &` ثم نحفظ، ثم `gcc -o exam file1.c`، ثم `./exam`.'],
+['علّل: m عند الأب بقيت 9 مع أن الابن زادها.','لكل عملية نسخة مستقلة من m. زيادة الابن أثرت على نسخته فقط، والأب أنقص نسخته من 10 إلى 9.']
+],
+quiz:[
+['proc','ما الذي يتعامل معه نظام التشغيل لتمييز العملية؟',['رقمها PID','اسم الملف','مسار الملف','حجمها بالذاكرة'],0,'كل عملية لها رقم PID، و kill تأخذ هذا الرقم.'],
+['proc','أي أمر يعرض العمليات مع أرقام آبائها؟',['`ps -ef`','`ps`','`kill -l`','`ls -l`'],0,'العمود PPID بخرج ps -ef هو رقم الأب.'],
+['proc','كتبت ps و gedit مفتوح بالخلفية. ماذا يظهر؟',['bash و gedit و ps','gedit فقط','bash و gedit فقط','ps فقط'],0,'ps نفسها عملية شغّالة لحظة التنفيذ.'],
+['proc','عملية أُنهيت بـ kill، يعني أنها:',['لم تنجز مهمتها','أنجزت مهمتها','وصلت إلى exit','صارت أباً'],0,'الوصول إلى النهاية يعني أنجزت. القتل يعني توقفت قبلها.'],
+['gedit','كيف تفتح gedit وتبقى قادراً على كتابة أوامر؟',['`gedit &`','`gedit -o`','`./gedit`','`gedit > out`'],0,'الرمز & يشغل البرنامج بالخلفية.'],
+['gedit','فتحت gedit بدون & فماذا يحصل للـ Terminal؟',['لا يقبل أوامر حتى يُغلق gedit','يُغلق الـ Terminal','يعمل بشكل عادي','يظهر error'],0,'gedit يستحوذ على الـ Terminal.'],
+['compile','ماذا يظهر بعد gcc file1.c إذا كان الكود صحيحاً؟',['لا شيء، ويُصنع a.out','جملة printf','file1.out','رقم PID'],0,'gcc تترجم فقط. الطباعة عند ./a.out.'],
+['compile','ترجمة file1.c مع خرج اسمه exam:',['`gcc -o exam file1.c`','`gcc -o file1.c exam.c`','`gcc exam file1.c`','`gcc -o file1.c`'],0,'اسم الخرج بعد -o مباشرة.'],
+['compile','كيف تشغّل الخرج exam؟',['`./exam`','`./exam.out`','`exam.c`','`gcc exam`'],0,'لا نضيف .out إلى الاسم الذي اخترناه.'],
+['compile','ظهر warning عند ترجمة برنامج فيه fork. ماذا تعمل؟',['أتابع، a.out موجود','أحذف fork','الملف لم يُترجم أبداً','أغيّر الامتداد'],0,'التحذير لا يمنع الترجمة. سببه عدم كتابة unistd.h.'],
+['fork1','من أين يبدأ الابن التنفيذ؟',['من بعد fork','من أول main','من include','من exit'],0,'الابن يأخذ نفس مكان الأب بالكود.'],
+['fork1','printf("A") ثم fork() ثم printf("B"). كم مرة تُطبع B؟',['2','1','3','4'],0,'B بعد fork فينفذها الاثنان. A مرة واحدة.'],
+['fork1','ما وظيفة fork؟',['إنشاء عملية جديدة','إنهاء عملية','انتظار عملية','فتح Terminal'],0,'fork تنشئ، exit تنهي، wait تنتظر.'],
+['pow','كم عملية تنتج من 4 استدعاءات fork متتالية؟',['16','8','4','15'],0,'2 أس 4 = 16 مع الأب.'],
+['pow','طباعة ثم fork ثم طباعة ثم fork ثم طباعة. كم سطراً؟',['7','4','3','12'],0,'1 + 2 + 4 = 7.'],
+['pow','عدد العمليات صار 8. كم مرة استُدعيت fork؟',['3','8','4','2'],0,'2 أس 3 = 8.'],
+['nval','ما قيمة n = fork() عند الابن؟',['0','-1','رقم الأب','رقمه هو'],0,'الابن يستلم صفراً دائماً.'],
+['nval','ما قيمة n = fork() عند الأب؟',['رقم الابن PID','0','رقم الأب PID','-1'],0,'الأب يستلم رقم ابنه.'],
+['nval','متى تكون n = -1؟',['عند فشل إنشاء العملية','عند الابن','عند الأب','عند القتل'],0,'لا يوجد ابن بهذه الحالة.'],
+['nval','بـ if(n==0){...}else{...} ما كود else؟',['كود الأب','كود الابن','كود الفشل فقط','لا يتنفذ أبداً'],0,'n عند الأب رقم موجب فلا يحقق الشرط.'],
+['ids','الأب ينادي getppid(). ماذا يحصل؟',['رقم bash','رقم الابن','0','رقمه هو'],0,'أبو الأب هو الـ Terminal.'],
+['ids','أي قيمتين متساويتان دائماً؟',['n عند الأب و getpid عند الابن','n عند الابن و getpid عند الابن','getpid عند الأب و getpid عند الابن','n عند الأب و getppid عند الأب'],0,'كلاهما رقم الابن.'],
+['ids','ماذا يعني %d داخل printf؟',['تحل مكانه القيمة بعد الفاصلة','سطر جديد','رقم العملية','نهاية النص'],0,'printf("My Id=%d",getpid()) تضع رقم العملية مكان %d.'],
+['mem','m = 10 قبل fork. الابن m++ والأب m--. ماذا يطبع الأب؟',['9','10','11','12'],0,'الأب ينقص نسخته: 10 - 1 = 9.'],
+['mem','m = 5 قبل fork. الابن يكتب m = 100 ثم ينتهي، والأب بعد wait يطبع m:',['5','100','105','0'],0,'تغيير الابن لا يصل للأب.'],
+['orphan','أين نضع wait؟',['أول سطر بكود الأب','أول سطر بكود الابن','قبل fork','بعد exit'],0,'الأب هو الذي ينتظر.'],
+['orphan','بعد x = wait(&y) ماذا تحوي x؟',['رقم الابن','كيفية انتهاء الابن','رقم الأب','دائماً 0'],0,'x = مين مات، y = كيف مات.'],
+['orphan','الابن طبع رقم أب غريباً. ما السبب؟',['الأب انتهى قبله','الابن انتهى قبله','fork فشلت','نسينا %d'],0,'الابن صار يتيماً وأخذ أباً آخر.'],
+['exit','exit(2) بكود الابن تعطي y:',['512','2','256','15'],0,'2 × 256 = 512.'],
+['exit','y = 256 تعني أن الابن:',['نفذ exit(1)','قُتل بالإشارة 256','نفذ exit(256)','لم يبدأ'],0,'256 ÷ 256 = 1.'],
+['exit','الابن بدون exit وانتهى طبيعياً. ما y؟',['0','256','15','-1'],0,'البايتان أصفار.'],
+['exit','أي بايت من y مخصص لـ kill؟',['الأول (الأقل أهمية)','الثاني (الأعلى)','الاثنان','لا يوجد'],0,'لذلك رقم الإشارة يظهر كما هو بلا ضرب.'],
+['exit','exit(3) تعطي y:',['768','3','512','300'],0,'3 × 256 = 768.'],
+['kill','قتلت الابن بـ kill pid. ما y؟',['15','9','256','0'],0,'الإشارة الافتراضية SIGTERM رقمها 15.'],
+['kill','قتلت الابن بـ kill -9 pid. ما y؟',['9','15','2304','0'],0,'رقم الإشارة كما هو.'],
+['kill','لماذا نحتاج Terminal ثانياً عند القتل؟',['الأول مشغول بالبرنامج','kill لا تعمل إلا بنافذة جديدة','حتى يموت الأب','لتغيير PID'],0,'./a.out ماسك الأول لأن الأب ينتظر.'],
+['kill','أي تعليمة تمنع الابن من الوصول إلى exit نهائياً؟',['`for(;;);`','`sleep(200);`','`getpid();`','`printf();`'],0,'sleep تنتهي بعد 200 ثانية، أما الحلقة فلا تنتهي.'],
+['kill','أي أمر يعرض أنواع الإشارات؟',['`kill -l`','`kill -9`','`ps -l`','`ls -kill`'],0,'الحرف l من list.'],
+['progs','في prog7: m = wait(&n). ماذا تحوي n؟',['كيفية انتهاء الابن','رقم الابن','قيمة fork','رقم الأب'],0,'المتحول مع & هو الحالة، مثل y بالبرنامج الأساسي.'],
+['progs','في prog7 شغّلناه مع exit(0). ماذا يُطبع كقيمة wait؟',['0','256','15','رقم الابن'],0,'0 × 256 = 0، انتهى طبيعياً.'],
+['progs','في if((n=fork())==-1) ماذا يحصل أولاً؟',['تنفيذ fork وتخزين القيمة بـ n','مقارنة n بـ -1','تنفيذ exit','انتظار الابن'],0,'القوس الداخلي أولاً، ثم المقارنة.'],
+['write','أي مكتبة نحتاجها لـ wait؟',['`sys/wait.h`','`stdio.h`','`stdlib.h`','`math.h`'],0,'و unistd.h لـ fork، و stdlib.h لـ exit.'],
+['write','ما ترتيب كود الابن الذي سنقتله؟',['طباعة الرقم ثم sleep ثم exit','exit ثم sleep ثم طباعة','sleep ثم exit ثم طباعة الرقم','wait ثم exit'],0,'الرقم أولاً حتى تعرف من تقتل، والنوم قبل exit.'],
+['term','شغّلت ./k وعلقت الشاشة بعد طباعة رقم الابن. لماذا؟',['الأب ينتظر بـ wait والابن نائم','خطأ بالترجمة','الابن مات','نسيت &'],0,'هذا المطلوب. اذهب للنافذة الثانية واقتل الابن.'],
+['term','طُلب قتل الابن وقراءة y = 9. ماذا تكتب بالنافذة الثانية؟',['`kill -9` ثم رقم الابن','`kill` ثم رقم الابن','`kill -9` ثم رقم الأب','`exit(9)`'],0,'قتل الأب لا يترك أحداً يطبع y.']
+],
+cards:[
+['`fork()`','تنشئ process جديدة. الابن يكمل من بعدها.'],
+['عدد العمليات بعد n مرة fork','`2^n` مع الأب'],
+['n = fork() عند الابن','0'],
+['n = fork() عند الأب','رقم الابن (PID)'],
+['n = -1','فشل إنشاء عملية جديدة'],
+['`getpid()`','رقم العملية التي نادتها'],
+['`getppid()`','رقم أبيها. حرف p الزائد = parent'],
+['أبو الأب','bash أي الـ Terminal'],
+['`x = wait(&y)`','الأب ينتظر. x = مين مات، y = كيف مات'],
+['مكان wait','أول سطر داخل else (كود الأب)'],
+['exit(1)','y = 256'],
+['exit(2)','y = 512'],
+['exit(0) أو بلا exit','y = 0'],
+['kill pid','y = 15 (SIGTERM، لطيف، الافتراضي)'],
+['kill -9 pid','y = 9 (SIGKILL، قسري)'],
+['بايتات y','الأول kill، والثاني exit (× 256)'],
+['`sleep(200)` قبل exit','تعطي وقتاً لقتل الابن من Terminal ثاني'],
+['`for(;;);`','حلقة لا نهائية، لا يخرج منها الابن إلا بـ kill'],
+['m=10، الابن ++ والأب --','الابن 11، الأب 9'],
+['`gedit file.c &`','يفتح المحرر ويبقى الـ Terminal فعالاً'],
+['`gcc file.c`','يترجم ويصنع a.out'],
+['`gcc -o exam file.c`','يترجم والخرج اسمه exam'],
+['`./exam`','يشغل ملف الخرج'],
+['`ps` و `ps -ef`','عمليات الـ Terminal، وكل العمليات مع PPID'],
+['`kill -l`','قائمة الإشارات وأرقامها'],
+['الحركات الست','فرّخ، افحص، عرّف، نام، اطلع، استنّى']
+]};
+</script>
+
+<script widgets>
+const IDS=String.raw`#include <stdio.h>
+int main(){
+int n;
+n=fork();
+if(n==0){
+printf("I am son n=%d\n",n);
+printf("My Id=%d\n",getpid());
+printf("My parent Id=%d\n",getppid());
+}
+else{
+printf("I am Dad n=%d\n",n);
+printf("My Id=%d\n",getpid());
+printf("My parent Id=%d\n",getppid());
+}
+}`;
+const FULL=(mid='',k=1)=>String.raw`#include <stdio.h>
+int main(){
+int n,x,y;
+n=fork();
+if(n==0){
+printf("I am son n=%d\n",n);
+printf("My Id=%d\n",getpid());
+printf("My parent Id=%d\n",getppid());
+${mid?mid+'\n':''}exit(${k});
+}
+else{
+x=wait(&y);
+printf("I am Dad n=%d\n",n);
+printf("My Id=%d\n",getpid());
+printf("x=%d , y=%d\n",x,y);
+}
+}`;
+Term($('#t1'),{intro:'اكتب الأوامر هنا. زر Tab يكمل، والسهم ↑ يرجّع آخر أمر.',tasks:[
+ {t:'افتح gedit بحيث يبقى الـ Terminal فعالاً.',sol:'gedit &',ok:(o,s)=>s[0].log.some(l=>/^gedit.*&$/.test(l))},
+ {t:'اعرض العمليات، واقرأ رقم gedit من العمود الأيسر.',sol:'ps',ok:(o,s)=>s[0].log.includes('ps')},
+ {t:'أنهِ gedit باستخدام رقمه.',sol:'kill 2650     (ضع الرقم الذي ظهر عندك)',hint:'اقتله بالأمر، وليس بزر Close. منطقة الأوامر تبقى تحت المحرر.',ok:(o,s)=>!o.jobs.length&&s[0].log.some(l=>/^kill( -\d+)? \d+/.test(l))},
+ {t:'اعرض كل العمليات مع أرقام آبائها، ثم قائمة الإشارات.',sol:'ps -ef\nkill -l',ok:(o,s)=>s[0].log.includes('ps -ef')&&s[0].log.includes('kill -l')}]});
+Term($('#t3'),{tasks:[
+ {t:'اكتب برنامجاً يطبع <span class="en mono">I am alone</span> واحفظه باسم <span class="en mono">file1.c</span>.',sol:'gedit file1.c &\n\n#include <stdio.h>\nint main(){\nprintf("I am alone \\n");\n}',ok:o=>/printf/.test(o.text('file1.c')||'')},
+ {t:'ترجمه بدون تحديد اسم للخرج.',sol:'gcc file1.c',ok:o=>!!(o.has('a.out')||{}).bin},
+ {t:'شغّله.',sol:'./a.out',ok:(o,s)=>s.some(x=>x.lastM&&x.lastM.name==='a.out'&&x.lastM.out.length)},
+ {t:'ترجمه من جديد باسم خرج <span class="en mono">exam</span> وشغّله.',sol:'gcc -o exam file1.c\n./exam',ok:(o,s)=>s.some(x=>x.lastM&&x.lastM.name==='exam')}]});
+ForkLab($('#f1'),{hideKill:true,presets:[
+ {n:'fork ثم طباعة',src:String.raw`#include <stdio.h>
+int main(){
+fork();
+printf("we are two \n");
+}`,say:'الأب لحاله الآن. توقّع: كم مرة تظهر العبارة؟'},
+ {n:'طباعة قبل fork',src:String.raw`#include <stdio.h>
+int main(){
+int n;
+printf("I am alone \n");
+n=fork();
+printf("we are two \n");
+}`,say:'سؤال: هل الابن يطبع I am alone؟ جاوب قبل ما تشغّل.'}]});
+ForkLab($('#f2'),{hideKill:true,order:'alt',presets:[
+ {n:'اثنتان',src:String.raw`#include <stdio.h>
+int main(){
+fork();
+fork();
+printf("we are two \n");
+}`,say:'اثنتان fork، إذن توقّع 4 أسطر.'},
+ {n:'ثلاث',src:String.raw`#include <stdio.h>
+int main(){
+fork();
+fork();
+fork();
+printf("we are two \n");
+}`,say:'ثلاث fork: 8 عمليات و 8 أسطر.'},
+ {n:'طباعة بينها',src:String.raw`#include <stdio.h>
+int main(){
+printf("A\n");
+fork();
+printf("B\n");
+fork();
+printf("C\n");
+}`,say:'عدّ: A مرة، B مرتين، C أربع مرات.'}]});
+ForkDrill($('#d2'),['procs','lines','lines']);
+ForkLab($('#f3'),{hideKill:true,src:String.raw`#include <stdio.h>
+int main(){
+int n;
+n=fork();
+if(n==0){
+printf("I am son n=%d\n",n);
+}
+else{
+printf("I am Dad n=%d\n",n);
+}
+}`,say:'بعد السطر 4 طلّع على n بالبطاقتين: نفس الاسم، قيمتان مختلفتان.'});
+ForkLab($('#f4'),{hideKill:true,order:'child',src:IDS,say:'الابن يمشي أولاً هنا. قارن كل رقم مطبوع مع البطاقات.'});
+ForkDrill($('#d4'),['ids']);
+ForkLab($('#f5'),{hideKill:true,src:String.raw`#include <stdio.h>
+int main(){
+int n,x,y;
+int m=10;
+n=fork();
+if(n==0){
+m++;
+printf("son m=%d\n",m);
+exit(2);
+}
+else{
+x=wait(&y);
+m--;
+printf("Dad m=%d\n",m);
+}
+}`,say:'راقب m داخل كل بطاقة. وبالنهاية راقب y: كم رح تكون مع exit(2)؟'});
+ForkLab($('#f6'),{hideKill:true,presets:[{n:'بدون wait',src:String.raw`#include <stdio.h>
+int main(){
+int n;
+n=fork();
+if(n==0){
+printf("son, my parent=%d\n",getppid());
+}
+else{
+printf("Dad, my id=%d\n",getpid());
+}
+}`,say:'الأب يسبق ويخلص. بعدها شوف أي رقم أب يطبع الابن.'},{n:'مع wait',src:String.raw`#include <stdio.h>
+int main(){
+int n,x,y;
+n=fork();
+if(n==0){
+printf("son, my parent=%d\n",getppid());
+}
+else{
+x=wait(&y);
+printf("Dad, my id=%d\n",getpid());
+}
+}`,say:'الأب يوقف عند السطر 9 حتى ينتهي الابن. الآن رقم الأب صحيح.'}]});
+WaitBox($('#w1'));
+ForkLab($('#f7'),{hideKill:true,presets:[{n:'exit(1)',src:FULL(),say:'توقّع قيمة y قبل النهاية.'},{n:'exit(2)',src:FULL('',2),say:'نفس البرنامج مع exit(2).'}]});
+ForkDrill($('#d7'),['y','y','kill','rev','rev']);
+ForkLab($('#f8'),{presets:[{n:'sleep(200)',src:FULL('sleep(200);'),say:'شغّل حتى ينام الابن، ثم اضغط kill أو kill -9 على بطاقته، وراقب y.'},{n:'for(;;)',src:FULL('for(;;);'),say:'الابن يعلق بالحلقة. لن يصل إلى exit إلا إذا قتلته.'}]});
+ForkLab($('#f9'),{presets:[{n:'first_project',src:String.raw`#include <stdio.h>
+#include <stdlib.h>
+int main() {
+int n ;
+if ((n = fork( )) == -1) {
+printf("stderr,fork has failed \n");
+exit (1);
+}
+else if (n == 0)
+{
+printf(" the son process,fork value = %d \n",n);
+printf("process son identification : %d \n",getpid( ));
+printf("parent process identification :%d \n",getppid());
+printf("end of the son process \n");
+}else {
+printf("in the parent process,fork value = %d \n",n);
+printf(" parent process identification : %d \n",getpid( ));
+printf("parent process identification of parent process :%d \n",getppid());
+printf("end of the parent process \n");
+}
+}`,say:'لا يوجد wait، فالابن يطلع يتيماً إذا سبق الأب. بدّل «دور مين؟» إلى «الابن أولاً» وقارن.'},{n:'prog7',src:String.raw`# include <stdio.h>
+int main() {
+if (fork()==0)
+{
+printf( "son process pid %d \n ",getpid());
+exit(0);
+}else{
+int n,m;
+m= wait(&n);
+printf("end of process %d with return value of wait %d \n ",m,n);
+}
+}`,say:'prog7: جرّب زر «عدّل الكود» وغيّر exit(0) إلى exit(1) ثم exit(2).'},{n:'prog8',src:String.raw`# include <stdio.h>
+int main() {
+if (fork()==0)
+{
+printf( "son process pid %d \n ",getpid());
+for(;;);
+exit(0);
+}else{
+int n,m;
+m= wait(&n);
+printf("end of process %d with return value of wait %d \n ",m,n);
+}
+}`,say:'prog8 = prog7 مع حلقة لا نهائية قبل exit. اقتل الابن من بطاقته.'}]});
+Writer($('#wr'),{src:String.raw`#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/wait.h>
+int main(){
+int n,x,y;
+n=fork();
+if(n==0){
+printf("My Id=%d\n",getpid());
+printf("My parent Id=%d\n",getppid());
+sleep(200);
+exit(1);
+}
+else{
+x=wait(&y);
+printf("x=%d , y=%d\n",x,y);
+}
+}`,blanks:['<unistd.h>','int n,x,y;','fork()','n==0','getpid()','getppid()','sleep(200);','exit(1);','else','wait(&y)',',x,y'],
+ chunks:['<b>المكتبات الأربع</b>: طباعة، خروج، fork، wait.','<b>فرّخ</b>: <code>n=fork();</code>','<b>افحص</b>: <code>if(n==0)</code> هذا الابن.','<b>عرّف</b>: اطبع getpid و getppid.','<b>نام ثم اطلع</b>: <code>sleep</code> ثم <code>exit</code>.','<b>استنّى</b>: بكود الأب <code>x=wait(&amp;y)</code> ثم اطبع x و y.'],
+ ask:'اكتب برنامجاً: الابن يطبع رقمه ورقم أبيه، ينام 200 ثانية، ثم ينتهي بـ exit(1). الأب ينتظره ويطبع x و y.',
+ need:[[/=\s*fork\s*\(/,'خزّن قيمة fork بمتحول'],[/==\s*0/,'افحص الابن: if(n==0)'],[/getpid/,'اطبع رقم الابن getpid()'],[/getppid/,'اطبع رقم أبيه getppid()'],[/sleep\s*\(/,'sleep(200) قبل exit'],[/exit\s*\(\s*1\s*\)/,'أنهِ الابن بـ exit(1)'],[/\w+\s*=\s*wait\s*\(\s*&\s*\w+/,'انتظر الابن: x=wait(&y)']]});
+Term($('#t9'),{cwd:'/home/student/Desktop',tasks:[
+ {t:'اكتب ملف <span class="en mono">two.c</span> فيه استدعاءان لـ fork ثم طباعة كلمة، وسمِّ الخرج <span class="en mono">two</span> وشغّله. كم سطراً ظهر؟',sol:'gedit two.c &\n\n#include <stdio.h>\n#include <unistd.h>\nint main(){\nfork();\nfork();\nprintf("hi \\n");\n}\n\ngcc -o two two.c\n./two',ok:(o,s)=>s.some(x=>x.lastM&&x.lastM.name==='two'&&x.lastM.procs.length===4&&x.lastM.out.length===4)},
+ {t:'اكتب <span class="en mono">k.c</span>: الابن يطبع رقمه وينتهي بـ exit(2)، والأب ينتظره ويطبع y. ترجمه وشغّله. لازم تظهر 512.',sol:'gedit k.c &\n\n#include <stdio.h>\n#include <stdlib.h>\n#include <unistd.h>\n#include <sys/wait.h>\nint main(){\nint n,x,y;\nn=fork();\nif(n==0){\nprintf("My Id=%d\\n",getpid());\nexit(2);\n}\nelse{\nx=wait(&y);\nprintf("x=%d , y=%d\\n",x,y);\n}\n}\n\ngcc k.c\n./a.out',ok:(o,s)=>s.some(x=>x.lastM&&x.lastM.procs.length===2&&/\b512\b/.test(x.lastM.out.map(z=>z.t).join('')))},
+ {t:'عدّل <span class="en mono">k.c</span>: أضف <span class="en mono">sleep(200);</span> قبل exit، ترجم وشغّل، ثم اقتل الابن من Terminal ثاني بالإشارة الافتراضية. لازم تظهر 15.',hint:'زر + Terminal أعلى الشاشة. رقم الابن مطبوع بالنافذة الأولى.',sol:'gedit k.c &\n\n#include <stdio.h>\n#include <stdlib.h>\n#include <unistd.h>\n#include <sys/wait.h>\nint main(){\nint n,x,y;\nn=fork();\nif(n==0){\nprintf("My Id=%d\\n",getpid());\nsleep(200);\nexit(2);\n}\nelse{\nx=wait(&y);\nprintf("x=%d , y=%d\\n",x,y);\n}\n}\n\ngcc k.c\n./a.out\n\n(بالنافذة الثانية)\nkill 2655',ok:(o,s)=>s.some(x=>x.lastM&&/\b15\b/.test(x.lastM.out.map(z=>z.t).join('').split('\n').slice(-2).join(''))&&x.lastM.procs[1]&&x.lastM.procs[1].status===15)},
+ {t:'شغّله مرة ثانية واقتل الابن قسرياً. لازم تظهر 9.',sol:'./a.out\n\n(بالنافذة الثانية)\nkill -9 2660',ok:(o,s)=>s.some(x=>x.lastM&&x.lastM.procs[1]&&x.lastM.procs[1].status===9&&x.lastM.out.length>1)}]});
+</script>
